@@ -27,7 +27,7 @@ let christmasSongs = [];
 try { christmasSongs = JSON.parse(fs.readFileSync(SONG_DB, "utf8")); if (!Array.isArray(christmasSongs)) christmasSongs = []; } catch { christmasSongs = []; }
 function saveChristmasSongs(){ fs.writeFileSync(SONG_DB, JSON.stringify(christmasSongs, null, 2)); }
 const songStorage = multer.diskStorage({ destination: (_req,_file,cb)=>cb(null,SONG_DIR), filename: (_req,file,cb)=>{const ext=(path.extname(file.originalname||"").toLowerCase().replace(/[^.a-z0-9]/g,"")||".mp3").slice(0,8);cb(null,crypto.randomUUID()+ext)} });
-const songUpload = multer({storage:songStorage,limits:{fileSize:100*1024*1024},fileFilter:(_req,file,cb)=>{const ok=/^audio\\//i.test(file.mimetype)||/\\.(mp3|m4a|wav|ogg|aac|flac|opus)$/i.test(file.originalname||"");cb(ok?null:new Error("Please upload an audio file."),ok)}});
+const songUpload = multer({storage:songStorage,limits:{fileSize:100*1024*1024},fileFilter:(_req,file,cb)=>{const ok=/^audio\//i.test(file.mimetype)||/\.(mp3|m4a|wav|ogg|aac|flac|opus)$/i.test(file.originalname||"");cb(ok?null:new Error("Please upload an audio file."),ok)}});
 
 if (!fs.existsSync(PUBLIC_DIR)) {
     fs.mkdirSync(PUBLIC_DIR, { recursive: true });
