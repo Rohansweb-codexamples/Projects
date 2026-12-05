@@ -65,11 +65,11 @@ main{min-height:0;overflow:hidden;padding:10px 12px}.page{height:100%;display:no
 </div>
 </section>
 </main><div class="footer">Rohans Web TV • All controls update the connected display</div></div>
-<script src="/socket.io/socket.io.js"></script>
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js" onerror="this.onerror=null;this.src='/socket.io/socket.io.js'"></script>
 <script>
 const modes=["Galaxy","Fireworks","Neon Tunnel","Sun","Starfield","Aurora","Cosmic Waves","Meteor","Plasma","Hyperspace","Matrix","Ocean","Lava","Electric","Rainbow Rings","Bubbles","Laser Grid","Snow","Confetti","Vortex"];
 const colors=["#ff1744","#ff6d00","#ffd600","#76ff03","#00e676","#00b8d4","#00e5ff","#2979ff","#651fff","#d500f9","#ff4081","#ffffff"];
-const $=id=>document.getElementById(id),socket=io({transports:["websocket","polling"]});
+const $=id=>document.getElementById(id),socket=io({reconnection:true,reconnectionAttempts:Infinity,reconnectionDelay:1000,reconnectionDelayMax:5000,timeout:20000});
 let state={mode:0,auto:true,speed:1,intensity:1,brightness:1,color:"#ff9800",effect:"none",audioReactive:true,lights:true,beamEnabled:true,beamColor:"#ff3d81",beamBrightness:.75,beamSpeed:.6,beamCount:6,beamWidth:.14,beamMotion:"sweep",strobeEnabled:false,discoTheme:"auto",discoColor:"",discoBrightness:0.85,discoSpeed:0.6,scale:1,rotation:0,image:null,mediaQueue:[],mediaIndex:0,mediaRepeat:true,imageDuration:10,imageMode:true,mediaPlaying:false,christmasCountdown:false,christmasLights:true,christmasSnow:true,christmasTheme:"classic",christmasFormat:"all",christmasTarget:"2026-12-25",christmasTitle:"CHRISTMAS IS COMING",christmasGreeting:"",christmasGreetingVisible:false,light:1,glow:1,message:"",messageVisible:false,announcement:"",announcementVisible:false,screensaver:false,timerMode:"none",timerRunning:false,timerDuration:0,timerStartedAt:0,timerElapsed:0};
 function send(){socket.emit("display-settings",state);localStorage.setItem("rwTV",JSON.stringify(state))}
 socket.on("connect",()=>{socket.emit("identify","controller");$("connection").textContent="Connected";$("connection").classList.add("ok")});
