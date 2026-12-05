@@ -9,7 +9,7 @@ socket.on("connect",()=>socket.emit("identify","viewer"));
 socket.on("music-game-session",d=>{box.style.display=d.active?"flex":"none";if(d.active){$("mqTvTitle").textContent="SCAN TO JOIN";$("mqTvPrompt").textContent="Join on your phone";$("mqTvQr").src="https://api.qrserver.com/v1/create-qr-code/?size=500x500&data="+encodeURIComponent(location.origin+"/join.html?code="+d.code);$("mqTvCode").textContent=d.code;$("mqTvAnswer").textContent=""}});
 socket.on("music-game-state",d=>{if(d.active){box.style.display="flex";$("mqTvPlayers").textContent=(d.players?.length||0)+" players joined"}});
 socket.on("music-game-player-joined",d=>{$("mqTvPlayers").textContent=d.name+" joined!"});
-socket.on("music-game-question",d=>{box.style.display="flex";$("mqTvTitle").textContent=d.title;$("mqTvPrompt").textContent="Listen carefully and choose on your phone";$("mqTvAnswer").textContent="";stop();audio=new Audio(d.url);if(enabled)audio.play().catch(()=>{$("mqTvSound").textContent="Tap to enable TV sound"});ends=d.startedAt+d.duration*1000;tick()});
+socket.on("music-game-question",d=>{box.style.display="flex";$("mqTvTitle").textContent="GUESS THE SONG!";$("mqTvPrompt").textContent="Listen carefully and choose on your phone";$("mqTvAnswer").textContent="";stop();audio=new Audio(d.url);if(enabled)audio.play().catch(()=>{$("mqTvSound").textContent="Tap to enable TV sound"});ends=d.startedAt+d.duration*1000;tick()});
 socket.on("music-game-reveal",d=>{stop();$("mqTvTimer").textContent="TIME";$("mqTvAnswer").textContent="Correct answer: "+d.correctAnswer;$("mqTvPrompt").textContent="Next question coming up…"});
 socket.on("music-game-ended",()=>{stop();box.style.display="none"});
 })();
