@@ -34,6 +34,14 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 #christmasCountdown.snow-on:after{content:"";position:absolute;inset:-100% 0 0;z-index:1;pointer-events:none;background-image:radial-gradient(3px 3px at 30px 40px,#fff 98%,transparent),radial-gradient(2px 2px at 100px 130px,#fff 98%,transparent),radial-gradient(4px 4px at 190px 80px,#fff 98%,transparent),radial-gradient(2px 2px at 260px 210px,#fff 98%,transparent),radial-gradient(3px 3px at 340px 160px,#fff 98%,transparent);background-size:390px 280px;opacity:.75;animation:christmasSnowfall 12s linear infinite}
 @keyframes christmasSnowfall{from{transform:translateY(0)}to{transform:translateY(100%)}}
 #christmasCountdown.lights-off .xmas-lights{display:none}
+
+/* Festive TV bingo backdrop */
+body.december-theme #bingoTv{background:radial-gradient(ellipse at 50% 10%,#3d8957 0%,#1b573c 35%,#0a2c24 78%,#061b19 100%);border:16px solid #9b2434;outline:5px solid #e2c16a;outline-offset:-23px;box-shadow:inset 0 0 0 7px #e2c16a,inset 0 0 110px #0009,0 0 90px #000b}
+body.december-theme #bingoTv::before{inset:0;opacity:.72;background-image:radial-gradient(2px 2px at 8% 15%,#fff 99%,transparent),radial-gradient(3px 3px at 22% 68%,#fff 99%,transparent),radial-gradient(2px 2px at 45% 30%,#fff 99%,transparent),radial-gradient(3px 3px at 72% 18%,#fff 99%,transparent),radial-gradient(2px 2px at 88% 76%,#fff 99%,transparent),radial-gradient(2px 2px at 65% 84%,#fff 99%,transparent);background-size:180px 160px;animation:christmasSnow 16s linear infinite}
+body.december-theme #bingoTv::after{content:"";position:absolute;z-index:0;top:0;left:0;right:0;height:clamp(48px,9vh,100px);pointer-events:none;background:radial-gradient(ellipse at 50% -90%,#0c3c27 0 70%,transparent 72%),radial-gradient(circle at 5% 40%,#ff4b4b 0 5px,transparent 8px),radial-gradient(circle at 15% 54%,#ffe08a 0 5px,transparent 8px),radial-gradient(circle at 25% 39%,#55e58b 0 5px,transparent 8px),radial-gradient(circle at 35% 53%,#ff4b4b 0 5px,transparent 8px),radial-gradient(circle at 45% 38%,#ffe08a 0 5px,transparent 8px),radial-gradient(circle at 55% 53%,#55e58b 0 5px,transparent 8px),radial-gradient(circle at 65% 38%,#ff4b4b 0 5px,transparent 8px),radial-gradient(circle at 75% 53%,#ffe08a 0 5px,transparent 8px),radial-gradient(circle at 85% 38%,#55e58b 0 5px,transparent 8px),radial-gradient(circle at 95% 53%,#ff4b4b 0 5px,transparent 8px);filter:drop-shadow(0 3px 7px #0008)}
+body.december-theme #bingoTv>*{position:relative;z-index:1}
+body.december-theme #bingoTv .title{margin-top:3vh}
+@keyframes christmasSnow{from{background-position:0 -160px}to{background-position:0 320px}}
 </style></style>
 <style>
 #halloweenScoreScreen{position:fixed;inset:0;z-index:100;display:none;background:#130b18 url("https://raw.githubusercontent.com/Rohansweb-codexamples/Projects/main/Cast/Create%20me%20a%20Halloween%20Finish%20the%20song%20backround.jpg.png") center/cover no-repeat}
