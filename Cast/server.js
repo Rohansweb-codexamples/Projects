@@ -1,7 +1,7 @@
 const express = require("express");
 const http = require("http");
 const path = require("path");
-const fs = require("fs");
+const fs = require("fs");\nconst crypto = require("crypto");\nconst multer = require("multer");
 const { Server } = require("socket.io");
 
 const app = express();
@@ -20,6 +20,14 @@ const io = new Server(server, {
 const PORT = process.env.PORT || 3000;
 const ROOT_DIR = __dirname;
 const PUBLIC_DIR = path.join(ROOT_DIR, "public");
+const SONG_DIR = process.env.SONGS_DIR || path.join(ROOT_DIR, "uploads", "christmas-songs");
+const SONG_DB = path.join(SONG_DIR, "playlist.json");
+fs.mkdirSync(SONG_DIR, { recursive: true });
+let christmasSongs = [];
+try { christmasSongs = JSON.parse(fs.readFileSync(SONG_DB, "utf8")); if (!Array.isArray(christmasSongs)) christmasSongs = []; } catch { christmasSongs = []; }
+function saveChristmasSongs(){ fs.writeFileSync(SONG_DB, JSON.stringify(christmasSongs, null, 2)); }
+const songStorage = multer.diskStorage({ destination: (_req,_file,cb)=>cb(null,SONG_DIR), filename: (_req,file,cb)=>{const ext=(path.extname(file.originalname||"").toLowerCase().replace(/[^.a-z0-9]/g,"")||".mp3").slice(0,8);cb(null,crypto.randomUUID()+ext)} });
+const songUpload = multer({storage:songStorage,limits:{fileSize:100*1024*1024},fileFilter:(_req,file,cb)=>{const ok=/^audio\\//i.test(file.mimetype)||/\\.(mp3|m4a|wav|ogg|aac|flac|opus)$/i.test(file.originalname||"");cb(ok?null:new Error("Please upload an audio file."),ok)}});
 
 if (!fs.existsSync(PUBLIC_DIR)) {
     fs.mkdirSync(PUBLIC_DIR, { recursive: true });
@@ -32,6 +40,20 @@ console.log("Files:", fs.existsSync(PUBLIC_DIR) ? fs.readdirSync(PUBLIC_DIR) : [
 
 app.use(express.json({ limit: "100mb" }));
 app.use(express.urlencoded({ extended: true, limit: "100mb" }));
+
+// Set SONGS_DIR to a mounted Render disk path (for example /var/data/christmas-songs) for durable song storage.
+app.get("/api/christmas-songs",(_req,res)=>res.json(christmasSongs.map(({id,title,options,url,filename})=>({id,title,options,url,filename}))));
+app.post("/api/christmas-songs",songUpload.single("audio"),(req,res)=>{
+ if(!req.file)return res.status(400).json({error:"Choose an audio file first."});
+ const title=String(req.body.title||req.file.originalname||"Christmas song").trim().slice(0,100);
+ let options=[];try{options=JSON.parse(req.body.options||"[]")}catch{}
+ options=Array.isArray(options)?options.slice(0,4).map(x=>String(x||"").trim().slice(0,80)):[];
+ const correctIndex=Math.max(0,Math.min(3,Number(req.body.correctIndex)||0));
+ if(options.length!==4||options.some(x=>!x)){fs.unlinkSync(req.file.path);return res.status(400).json({error:"Add four answer choices before uploading this song."})}
+ const song={id:crypto.randomUUID(),title,options,correctIndex,filename:req.file.filename,url:"/songs/"+encodeURIComponent(req.file.filename),uploadedAt:new Date().toISOString()};
+ christmasSongs.push(song);saveChristmasSongs();res.json({song:{id:song.id,title:song.title,options:song.options,url:song.url,filename:song.filename}});
+});
+app.use("/songs",express.static(SONG_DIR,{fallthrough:false,maxAge:"1h"}));
 
 // Serve every file inside Cast/public
 app.use(express.static(PUBLIC_DIR, {
@@ -152,7 +174,7 @@ io.on("connection", (socket) => {
             controllers++;
             console.log("Controller connected:", socket.id);
             socket.emit("bingo-state", currentState);
-        } else if (role === "viewer") {
+        } else if(role==="music-controller"){socket.role="music-controller";socket.emit("music-game-state",musicPublicState())}\n        else if(role==="music-player"){socket.role="music-player"}\n        else if (role === "viewer") {
             socket.role = "viewer";
             viewers++;
             console.log("TV viewer connected:", socket.id);
@@ -220,7 +242,13 @@ io.on("connection", (socket) => {
         io.emit("display-settings", currentState);
     });
 
-    socket.on("bingo-claim", (data) => {
+    socket.on("music-game-start",()=>{if(socket.role!=="music-controller")return;if(musicQuestionTimer)clearTimeout(musicQuestionTimer);musicQuestionTimer=null;musicQuestion=null;const code=String(Math.floor(100000+Math.random()*900000));musicSession={code,players:new Map()};io.emit("music-game-session",{active:true,code});emitMusicState()});
+socket.on("music-game-end",()=>{if(socket.role!=="music-controller")return;if(musicQuestionTimer)clearTimeout(musicQuestionTimer);musicQuestionTimer=null;musicQuestion=null;musicSession=null;io.emit("music-game-ended");emitMusicState()});
+socket.on("music-game-join",data=>{if(socket.role!=="music-player"||!musicSession||String(data?.code||"")!==musicSession.code){socket.emit("music-game-join-error",{message:"That game code is not active. Scan the TV QR code again."});return}const name=String(data?.name||"Player").trim().slice(0,22)||"Player";musicSession.players.set(socket.id,{id:socket.id,name,score:0,answered:false});socket.emit("music-game-joined",{name,code:musicSession.code});io.emit("music-game-player-joined",{name});emitMusicState();if(musicQuestion)socket.emit("music-game-question",{title:musicQuestion.title,url:musicQuestion.url,options:musicQuestion.options,duration:musicQuestion.duration,startedAt:musicQuestion.startedAt})});
+socket.on("music-game-question",data=>{if(socket.role!=="music-controller"||!musicSession)return;const song=christmasSongs.find(x=>x.id===String(data?.songId||""));if(!song)return;if(musicQuestionTimer)clearTimeout(musicQuestionTimer);const duration=Math.max(5,Math.min(90,Number(data?.duration)||15));musicQuestion={title:song.title,url:song.url,options:song.options,correctIndex:song.correctIndex,duration,startedAt:Date.now()};musicSession.players.forEach(p=>p.answered=false);io.emit("music-game-question",{title:song.title,url:song.url,options:song.options,duration,startedAt:musicQuestion.startedAt});musicQuestionTimer=setTimeout(finishMusicQuestion,duration*1000);emitMusicState()});
+socket.on("music-game-answer",data=>{if(socket.role!=="music-player"||!musicSession||!musicQuestion)return;const player=musicSession.players.get(socket.id);if(!player||player.answered)return;const answer=Number(data?.answerIndex);if(!Number.isInteger(answer)||answer<0||answer>3)return;player.answered=true;const elapsed=Math.max(0,Date.now()-musicQuestion.startedAt),correct=answer===musicQuestion.correctIndex,points=correct?Math.max(100,Math.round(1000*(1-elapsed/(musicQuestion.duration*1000)))):0;player.score+=points;socket.emit("music-game-answer-received",{correct,points});io.emit("music-game-score-update",musicPublicState().players);emitMusicState()});
+socket.on("music-game-skip",()=>{if(socket.role==="music-controller")finishMusicQuestion()});
+socket.on("bingo-claim", (data) => {
         if (socket.role !== "player" || currentState.bingoWinner) return;
         const name = String(data && data.name || "A player").trim().slice(0,32) || "A player";
         const card = data && data.card;
