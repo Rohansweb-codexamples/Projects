@@ -164,6 +164,32 @@ let currentState = {
 let controllers = 0;
 let viewers = 0;
 
+// Christmas Song Quiz session state. Keep this in memory while the Cast server is running.
+let musicSession = null;
+let musicQuestion = null;
+let musicQuestionTimer = null;
+
+function musicPublicState() {
+    const players = musicSession ? Array.from(musicSession.players.values())
+        .map(({id, name, score, answered}) => ({id, name, score, answered}))
+        .sort((a, b) => b.score - a.score) : [];
+    return { active: !!musicSession, code: musicSession ? musicSession.code : "", players };
+}
+
+function emitMusicState() {
+    io.emit("music-game-state", musicPublicState());
+}
+
+function finishMusicQuestion() {
+    if (!musicQuestion) return;
+    if (musicQuestionTimer) clearTimeout(musicQuestionTimer);
+    musicQuestionTimer = null;
+    const correctAnswer = musicQuestion.options[musicQuestion.correctIndex] || musicQuestion.title;
+    io.emit("music-game-reveal", { correctAnswer, title: musicQuestion.title });
+    musicQuestion = null;
+    emitMusicState();
+}
+
 io.on("connection", (socket) => {
     console.log("Socket connected:", socket.id);
 
