@@ -1,0 +1,12 @@
+(()=>{
+const $=id=>document.getElementById(id),socket=io({transports:["websocket","polling"]});let joined=false,score=0,ends=0,tick=0,answered=false;
+const params=new URLSearchParams(location.search);if(params.get("code"))$("code").value=params.get("code");
+socket.on("connect",()=>socket.emit("identify","music-player"));
+$("join").onclick=()=>{const name=$("name").value.trim(),code=$("code").value.trim();if(!name||!code){$("notice").textContent="Enter your name and game code.";return}socket.emit("music-game-join",{name,code})};
+socket.on("music-game-join-error",d=>{$("notice").textContent=d.message});
+socket.on("music-game-joined",d=>{joined=true;$("joinPanel").classList.add("hidden");$("gamePanel").classList.remove("hidden");$("welcome").textContent="You're in, "+d.name+"! Listen to the TV.";$("notice").textContent="You're ready — good luck!"});
+socket.on("music-game-question",d=>{if(!joined)return;answered=false;$("notice").textContent="Choose the correct song before time runs out!";$("timer").textContent="Listen and choose";$("choices").innerHTML=d.options.map((x,i)=>'<button class="choice" data-index="'+i+'">'+String.fromCharCode(65+i)+". "+String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</button>').join("");$("choices").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;socket.emit("music-game-answer",{answerIndex:Number(b.dataset.index)});$("choices").querySelectorAll("button").forEach(x=>x.disabled=true);b.classList.add("selected");$("notice").textContent="Answer locked in!"});ends=d.startedAt+d.duration*1000;clearInterval(tick);tick=setInterval(()=>{const left=Math.max(0,Math.ceil((ends-Date.now())/1000));$("timer").textContent=left+" seconds left";if(!left)clearInterval(tick)},200)});
+socket.on("music-game-answer-received",d=>{score+=d.points;$("score").textContent=score;$("notice").textContent=d.correct?"Correct! +"+d.points+" points":"Not quite — keep playing!"});
+socket.on("music-game-reveal",d=>{$("notice").textContent="The answer was: "+d.correctAnswer;$("choices").querySelectorAll("button").forEach((b,i)=>{b.disabled=true;if(i===d.correctIndex)b.classList.add("correct")})});
+socket.on("music-game-ended",()=>{$("timer").textContent="The game has ended";$("choices").innerHTML="";$("notice").textContent="Thanks for playing!"});
+})();
