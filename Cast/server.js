@@ -1,7 +1,9 @@
 const express = require("express");
 const http = require("http");
 const path = require("path");
-const fs = require("fs");\nconst crypto = require("crypto");\nconst multer = require("multer");
+const fs = require("fs");
+const crypto = require("crypto");
+const multer = require("multer");
 const { Server } = require("socket.io");
 
 const app = express();
@@ -174,12 +176,16 @@ io.on("connection", (socket) => {
             controllers++;
             console.log("Controller connected:", socket.id);
             socket.emit("bingo-state", currentState);
-        } else if(role==="music-controller"){socket.role="music-controller";socket.emit("music-game-state",musicPublicState())}\n        else if(role==="music-player"){socket.role="music-player"}\n        else if (role === "viewer") {
+        } else if(role==="music-controller"){socket.role="music-controller";socket.emit("music-game-state",musicPublicState())}
+        else if(role==="music-player"){socket.role="music-player"}
+        else if (role === "viewer") {
             socket.role = "viewer";
             viewers++;
             console.log("TV viewer connected:", socket.id);
 
-            socket.emit("initial-state", currentState);\n            socket.emit("music-game-state", musicPublicState());\n            if(musicSession) socket.emit("music-game-session", {active:true,code:musicSession.code});
+            socket.emit("initial-state", currentState);
+            socket.emit("music-game-state", musicPublicState());
+            if(musicSession) socket.emit("music-game-session", {active:true,code:musicSession.code});
         } else {
             return;
         }
