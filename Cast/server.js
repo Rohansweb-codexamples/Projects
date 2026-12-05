@@ -358,6 +358,7 @@ socket.on("bingo-claim", (data) => {
         if (socket.role === "viewer") {
             viewers = Math.max(0, viewers - 1);
         }
+        if(socket.role==="music-player"&&musicSession){musicSession.players.delete(socket.id);emitMusicState();}
 
         sendConnectionStatus();
     });
