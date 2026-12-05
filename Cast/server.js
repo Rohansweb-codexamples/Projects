@@ -179,7 +179,7 @@ io.on("connection", (socket) => {
             viewers++;
             console.log("TV viewer connected:", socket.id);
 
-            socket.emit("initial-state", currentState);
+            socket.emit("initial-state", currentState);\n            socket.emit("music-game-state", musicPublicState());\n            if(musicSession) socket.emit("music-game-session", {active:true,code:musicSession.code});
         } else {
             return;
         }
