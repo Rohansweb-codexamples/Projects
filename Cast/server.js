@@ -203,7 +203,7 @@ io.on("connection", (socket) => {
             console.log("Controller connected:", socket.id);
             socket.emit("bingo-state", currentState);
             socket.emit("controller-initial-state", currentState);
-        } else if(role==="music-controller"){socket.role="music-controller";socket.emit("music-game-state",musicPublicState())}
+        } else if(role==="music-controller"){socket.role="music-controller";socket.emit("music-game-state",musicPublicState());socket.emit("music-library",christmasSongs.map(({id,title,options,correctIndex,url,filename})=>({id,title,options,correctIndex,url,filename})))}
         else if(role==="music-player"){socket.role="music-player"}
         else if (role === "viewer") {
             socket.role = "viewer";
