@@ -56,6 +56,7 @@ app.post("/api/christmas-songs",songUpload.single("audio"),(req,res)=>{
  christmasSongs.push(song);saveChristmasSongs();res.json({song:{id:song.id,title:song.title,options:song.options,url:song.url,filename:song.filename}});
 });
 app.use("/songs",express.static(SONG_DIR,{fallthrough:false,maxAge:"1h"}));
+app.get("/guess-song-background.png",(_req,res)=>res.sendFile(path.join(ROOT_DIR,"Canva - download (1).png")));
 
 // Serve every file inside Cast/public
 app.use(express.static(PUBLIC_DIR, {
