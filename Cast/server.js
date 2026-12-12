@@ -131,7 +131,7 @@ app.get("/health", (req, res) => {
 
 let currentState = {
     image: null,
-    mediaQueue: [], mediaIndex: 0, mediaRepeat: true, imageDuration: 10, mediaPlaying: false, christmasCountdown: false, christmasDisplay: "countdown", christmasLights: true, christmasSnow: true, christmasTheme: "classic", christmasFormat: "all", christmasTarget: "2026-12-25", christmasTitle: "CHRISTMAS IS COMING", christmasGreeting: "", christmasGreetingVisible: false,
+    mediaQueue: [], mediaIndex: 0, mediaRepeat: true, imageDuration: 10, mediaPlaying: false, christmasCountdown: false, christmasDisplay: "elf-band", elfBandInstruments: ["bass","drums","bell","guitar","synth","vox"], christmasLights: true, christmasSnow: true, christmasTheme: "classic", christmasFormat: "all", christmasTarget: "2026-12-25", christmasTitle: "CHRISTMAS IS COMING", christmasGreeting: "", christmasGreetingVisible: false,
     audioLevel: 0,
     scale: 1,
     rotation: 0,
@@ -267,9 +267,17 @@ io.on("connection", (socket) => {
         socket.broadcast.emit("image-rotation", { rotation });
     });
 
+    socket.on("elf-band-control", (data) => {
+        if (socket.role !== "controller" || !data || typeof data !== "object") return;
+        const allowed = ["bass","drums","bell","guitar","synth","sax","boombox","rap","tamb","vox","xylo"];
+        const instruments = Array.isArray(data.instruments) ? data.instruments.filter(id => allowed.includes(id)).slice(0,6) : [];
+        if (Array.isArray(data.instruments)) currentState.elfBandInstruments = instruments;
+        io.emit("elf-band-control", { action: String(data.action || ""), instruments });
+    });
+
     socket.on("display-settings", (data) => {
         if (socket.role !== "controller" || !data || typeof data !== "object") return;
-        const allowed = ["mediaQueue","mediaIndex","mediaRepeat","imageDuration","imageMode","mediaPlaying","christmasCountdown","christmasDisplay","christmasLights","christmasSnow","christmasTheme","christmasFormat","christmasTarget","christmasTitle","christmasGreeting","christmasGreetingVisible","mode","auto","speed","intensity","brightness","color","effect","audioReactive","lights","beamEnabled","beamColor","beamBrightness","beamSpeed","beamCount","beamWidth","beamMotion","strobeEnabled","message","messageVisible","announcement","announcementVisible","screensaver","timerMode","timerRunning","timerDuration","timerStartedAt","timerElapsed","halloweenActive","halloweenScores","halloweenSides","halloweenNames","bingoActive","bingoNumber","bingoCalled","bingoWinner","bingoWinnerType","bingoRound","bingoLastCall"];
+        const allowed = ["mediaQueue","mediaIndex","mediaRepeat","imageDuration","imageMode","mediaPlaying","christmasCountdown","christmasDisplay","elfBandInstruments","christmasLights","christmasSnow","christmasTheme","christmasFormat","christmasTarget","christmasTitle","christmasGreeting","christmasGreetingVisible","mode","auto","speed","intensity","brightness","color","effect","audioReactive","lights","beamEnabled","beamColor","beamBrightness","beamSpeed","beamCount","beamWidth","beamMotion","strobeEnabled","message","messageVisible","announcement","announcementVisible","screensaver","timerMode","timerRunning","timerDuration","timerStartedAt","timerElapsed","halloweenActive","halloweenScores","halloweenSides","halloweenNames","bingoActive","bingoNumber","bingoCalled","bingoWinner","bingoWinnerType","bingoRound","bingoLastCall"];
         for (const key of allowed) {
             if (Object.prototype.hasOwnProperty.call(data,key)) currentState[key]=data[key];
         }
