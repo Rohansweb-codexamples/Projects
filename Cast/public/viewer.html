@@ -159,13 +159,13 @@ body.display-only .stage-caption,body.display-only .stage-empty{display:none!imp
 #djSessionDisplay{position:fixed;inset:0;z-index:230;display:none;overflow:hidden;background:#071329}
 #djSessionDisplay.show{display:block}
 #djSessionDisplay .dj-scene{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#244a9b 0%,#101c49 55%,#080b1b 100%)}
-#djSessionDisplay .dj-speakers{position:absolute;inset:0;background:url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/wrapbattle/img/scene/speaker-left-corner.svg') left top/auto 58% no-repeat,url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/wrapbattle/img/scene/speaker-right-corner.svg') right top/auto 58% no-repeat}
-#djSessionDisplay .dj-laser{position:absolute;left:50%;top:0;height:85%;width:4px;transform-origin:top center;background:#00ffd0;box-shadow:0 0 18px 5px #00ffd099;animation:djLaser 3s ease-in-out infinite alternate}
+#djSessionDisplay .dj-speakers{position:absolute;inset:0;z-index:1;background:url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/wrapbattle/img/scene/speaker-left-corner.svg') left top/auto 58% no-repeat,url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/wrapbattle/img/scene/speaker-right-corner.svg') right top/auto 58% no-repeat}
+#djSessionDisplay .dj-laser{position:absolute;z-index:1;left:50%;top:0;height:85%;width:4px;transform-origin:top center;background:#00ffd0;box-shadow:0 0 18px 5px #00ffd099;animation:djLaser 3s ease-in-out infinite alternate}
 #djSessionDisplay .dj-laser.two{background:#ffea00;box-shadow:0 0 18px 5px #ffea0099;animation-delay:-1.4s;transform:rotate(22deg)}
-#djSessionDisplay .dj-table{position:absolute;left:0;right:0;bottom:7%;height:36%;background:url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/wrapbattle/img/scene/table.svg') center bottom/auto 100% repeat-x}
-#djSessionDisplay .dj-turntables{position:absolute;left:50%;bottom:40%;width:min(55vw,700px);height:36px;transform:translateX(-50%);background:url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/wrapbattle/img/scene/turn-tables.svg') center/contain no-repeat}
-#djSessionDisplay .dj-character{position:absolute;left:50%;bottom:24%;width:min(56vw,760px);height:auto;aspect-ratio:4/3;transform:translateX(-50%);pointer-events:none}#djSessionDisplay .dj-character-back{z-index:3;filter:drop-shadow(0 18px 20px #0009)}#djSessionDisplay .dj-character-front{z-index:5}
-#djSessionDisplay .dj-crowd{position:absolute;bottom:-3%;left:50%;width:min(130vw,1800px);height:27%;transform:translateX(-50%);background:url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/wrapbattle/img/scene/crowd-background.png') center bottom/contain repeat-x;pointer-events:none}
+#djSessionDisplay .dj-character{position:absolute;z-index:2;left:50%;bottom:22%;width:min(54vw,720px);height:auto;aspect-ratio:4/3;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 12px 18px #0008)}
+#djSessionDisplay .dj-table{position:absolute;z-index:4;left:0;right:0;bottom:7%;height:36%;background:url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/wrapbattle/img/scene/table.svg') center bottom/auto 100% repeat-x}
+#djSessionDisplay .dj-turntables{position:absolute;z-index:5;left:50%;bottom:40%;width:min(55vw,700px);height:36px;transform:translateX(-50%);background:url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/wrapbattle/img/scene/turn-tables.svg') center/contain no-repeat}
+#djSessionDisplay .dj-crowd{position:absolute;z-index:6;bottom:-3%;left:50%;width:min(130vw,1800px);height:27%;transform:translateX(-50%);background:url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/wrapbattle/img/scene/crowd-background.png') center bottom/contain repeat-x;pointer-events:none}
 @keyframes djLaser{0%{opacity:.25;rotate:-18deg}100%{opacity:.95;rotate:18deg}}
 </style></head>
 <body>
@@ -557,59 +557,78 @@ document.addEventListener('pointerup',e=>{
 </script>
 <script src="/music-quiz-viewer.js"></script>\n<script>if(new Date().getMonth()===11)document.body.classList.add("december-theme");</script>
 <div id="djSessionDisplay" aria-label="Google Santa Tracker rap battle DJ display">
- <div class="dj-scene"><div class="dj-speakers"></div><div class="dj-laser"></div><div class="dj-laser two"></div><div class="dj-table"></div><div class="dj-turntables"></div><canvas id="djSessionBack" class="dj-character dj-character-back" width="400" height="300" aria-hidden="true"></canvas><canvas id="djSessionFront" class="dj-character dj-character-front" width="400" height="300" aria-label="Animated Santa Tracker DJ"></canvas><div class="dj-crowd"></div></div>
+ <div class="dj-scene"><div class="dj-speakers"></div><div class="dj-laser"></div><div class="dj-laser two"></div><div class="dj-table"></div><div class="dj-turntables"></div><canvas id="djSessionBack" class="dj-character" width="400" height="300" aria-label="Animated Google Santa Tracker rap battle DJ"></canvas><div class="dj-crowd"></div></div>
  <audio id="djSessionAudio" preload="auto" loop crossorigin="anonymous"></audio>
 </div>
 <script>
 (()=>{
  const root="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/wrapbattle/";
- const songs={"mix87":"https://raw.githubusercontent.com/Rohansweb-codexamples/Xmasgames/main/public/santa-audio/10433_83bd43b698e1b4a0e305af1f4fb7340a_wrapbattle_87_2_loop.mp3","mix80":"https://raw.githubusercontent.com/Rohansweb-codexamples/Xmasgames/main/public/santa-audio/10438_f5d20dd491e804a3d6285f85ee587d25_wrapbattle_80_loop.mp3","mix110":"https://raw.githubusercontent.com/Rohansweb-codexamples/Xmasgames/main/public/santa-audio/10439_074aeed2b4feb9b73bafdf705ffb2156_wrapbattle_110_loop.mp3"};
- const screen=document.getElementById("djSessionDisplay"),back=document.getElementById("djSessionBack"),front=document.getElementById("djSessionFront"),backCtx=back.getContext("2d"),frontCtx=front.getContext("2d"),audio=document.getElementById("djSessionAudio");
- const files=["idle_1_0.png","idle_2_0.png","wrap_back_blue_0.png","wrap_front_blue_0.png","wrap_back_green_0.png","wrap_front_green_0.png","wrap_back_red_0.png","wrap_front_red_0.png"];
- const images={};files.forEach(file=>{const img=new Image();img.src=root+"img/steps/boy/"+file;images[file]=img;});
- const moves=[
-  {back:"idle_1_0.png",front:null},
-  {back:"idle_2_0.png",front:null},
-  {back:"wrap_back_blue_0.png",front:"wrap_front_blue_0.png"},
-  {back:"wrap_back_green_0.png",front:"wrap_front_green_0.png"},
-  {back:"wrap_back_red_0.png",front:"wrap_front_red_0.png"}
- ];
- let active=false,frame=0,elapsed=0,last=0,moveIndex=0,currentTrack="mix87",bpm=87;
+ const songs={
+  mix87:"https://raw.githubusercontent.com/Rohansweb-codexamples/Xmasgames/main/public/santa-audio/10433_83bd43b698e1b4a0e305af1f4fb7340a_wrapbattle_87_2_loop.mp3",
+  mix80:"https://raw.githubusercontent.com/Rohansweb-codexamples/Xmasgames/main/public/santa-audio/10438_f5d20dd491e804a3d6285f85ee587d25_wrapbattle_80_loop.mp3",
+  mix110:"https://raw.githubusercontent.com/Rohansweb-codexamples/Xmasgames/main/public/santa-audio/10439_074aeed2b4feb9b73bafdf705ffb2156_wrapbattle_110_loop.mp3"
+ };
+ const screen=document.getElementById("djSessionDisplay");
+ const canvas=document.getElementById("djSessionBack");
+ const ctx=canvas.getContext("2d");
+ const audio=document.getElementById("djSessionAudio");
+ const files=["idle_1_0.png","idle_2_0.png"];
+ const images={};
+ files.forEach(file=>{
+  const img=new Image();
+  img.onload=()=>{if(active)drawFrame();};
+  img.src=root+"img/steps/boy/"+file;
+  images[file]=img;
+ });
+ let active=false,playing=false,frame=0,elapsed=0,last=0,move=0,currentTrack="mix87",bpm=87,raf=0;
  const frameDuration=()=>1000/24*(60/bpm*2);
- function drawLayer(ctx,file){
-  ctx.clearRect(0,0,400,300);
-  if(!file)return;
+ function drawFrame(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const file=move===0?"idle_1_0.png":"idle_2_0.png";
   const img=images[file];
-  if(img&&img.complete&&img.naturalWidth>=400&&img.naturalHeight>=300){
-   ctx.drawImage(img,frame*400,0,400,300,0,0,400,300);
-  }
+  if(!img||!img.complete||img.naturalWidth<9600||img.naturalHeight<300)return;
+  // Google's original Wrap Battle sprite sheets contain 24 frames, each 400×300.
+  ctx.drawImage(img,frame*400,0,400,300,0,0,400,300);
  }
- function draw(now){
-  if(active){
-   const dt=Math.min(100,now-(last||now));last=now;elapsed+=dt;
+ function animate(now){
+  if(active&&playing){
+   if(!last)last=now;
+   elapsed+=Math.min(100,now-last);last=now;
    const duration=frameDuration();
    while(elapsed>=duration){
     elapsed-=duration;frame++;
-    if(frame>=24){frame=0;moveIndex=(moveIndex+1)%moves.length;}
+    if(frame>=24){frame=0;move=1-move;}
    }
-   const move=moves[moveIndex];drawLayer(backCtx,move.back);drawLayer(frontCtx,move.front);
+   drawFrame();
   }else{last=0;}
-  requestAnimationFrame(draw);
+  raf=requestAnimationFrame(animate);
  }
- requestAnimationFrame(draw);
+ function setTrack(track){
+  const id=Object.prototype.hasOwnProperty.call(songs,track)?track:"mix87";
+  if(id===currentTrack&&audio.src)return;
+  currentTrack=id;bpm=id==="mix80"?80:id==="mix110"?110:87;
+  audio.src=songs[id];audio.load();
+ }
  window.applyDJSession=session=>{
   if(!session||typeof session!=="object")return;
-  active=!!session.active;screen.classList.toggle("show",active);
-  const track=Object.prototype.hasOwnProperty.call(songs,session.track)?session.track:"mix87";
-  if(track!==currentTrack){
-   currentTrack=track;bpm=track==="mix80"?80:track==="mix110"?110:87;
-   audio.src=songs[track];audio.load();frame=0;elapsed=0;moveIndex=0;
+  active=!!session.active;
+  playing=!!session.playing;
+  screen.classList.toggle("show",active);
+  setTrack(session.track);
+  if(active){drawFrame();}
+  if(playing&&active){
+   const promise=audio.play();
+   if(promise&&promise.catch)promise.catch(()=>{});
+  }else{
+   audio.pause();
+   if(session.stopped)audio.currentTime=0;
   }
-  if(session.playing&&active){const p=audio.play();if(p&&p.catch)p.catch(()=>{document.documentElement.dataset.djAudioBlocked="true"});}
-  else{audio.pause();if(session.stopped)audio.currentTime=0;}
+  if(!active){ctx.clearRect(0,0,canvas.width,canvas.height);}
  };
- window.addEventListener("beforeunload",()=>audio.pause());
+ raf=requestAnimationFrame(animate);
+ window.addEventListener("beforeunload",()=>{audio.pause();cancelAnimationFrame(raf);});
 })();
 </script>
+
 </body>
 </html>
