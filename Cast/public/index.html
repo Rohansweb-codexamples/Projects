@@ -123,7 +123,6 @@ $("elfBandTrumpet").onclick=()=>sendElfBand("trumpet");
 $("elfBandClear").onclick=()=>{elfBandSelection=[];renderElfBandControls();sendElfBand("set-band")};
 $("elfBandRandom").onclick=()=>{elfBandSelection=Object.keys(elfBandNames).sort(()=>Math.random()-.5).slice(0,6);renderElfBandControls();sendElfBand("set-band")};
 renderElfBandControls();
-$("christmasGreetingHide").onclick=()=>{state.christmasGreetingVisible=false;send()};
 function formatTimer(ms){ms=Math.max(0,Math.floor(ms));let h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000);return [h,m,sec].map(x=>String(x).padStart(2,"0")).join(":")}
 function timerNow(){if(state.timerMode==="timer"&&state.timerRunning)return Math.max(0,state.timerDuration-(Date.now()-state.timerStartedAt));if(state.timerMode==="stopwatch"&&state.timerRunning)return state.timerElapsed+(Date.now()-state.timerStartedAt);return state.timerElapsed||state.timerDuration||0}
 function updateTimerUI(){let v=timerNow();$("timerDisplay").textContent=formatTimer(state.timerMode==="timer"?v:state.timerDuration);$("stopwatchDisplay").textContent=formatTimer(state.timerMode==="stopwatch"?v:state.timerElapsed)+".00";if(state.timerMode==="timer"&&state.timerRunning&&v<=0){state.timerRunning=false;state.timerElapsed=0;state.timerDuration=0;send()}}
@@ -149,5 +148,5 @@ document.querySelectorAll("button.tab[data-page]").forEach(t=>t.addEventListener
 }));
 showPage("display");
 sync(false);
-$("christmasLights").checked=state.christmasLights!==false;$("christmasSnow").checked=state.christmasSnow!==false;$("christmasTheme").value=state.christmasTheme||"classic";$("christmasTarget").value=state.christmasTarget||"2026-12-25";$("christmasTitleInput").value=state.christmasTitle||"CHRISTMAS IS COMING";$("christmasGreetingInput").value=state.christmasGreeting||"";
+
 </script><script src="/music-quiz-controller.js"></script></body></html>
