@@ -270,7 +270,7 @@ setInterval(()=>document.getElementById("clock").textContent=new Date().toLocale
   vox:{name:'Choir / voice',image:'voice.svg',a:'https://raw.githubusercontent.com/google/santa-tracker-web/main/static/audio/5455_3aba93f3f6c4051722d87c83cb761d83_Vox_L1.mp3',b:'https://raw.githubusercontent.com/google/santa-tracker-web/main/static/audio/5456_6330597dae3dd91019a2dae49e0aa13c_Vox_L2.mp3',gain:.34}
  };
  const elfBase='https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/jamband/img/instruments/';
- const elfAsset=file=>file.startsWith('./')?file:elfBase+file;
+ const elfAsset=file=>file.startsWith('./google-assets/')?root+file.slice('./google-assets/'.length):file.startsWith('./')?new URL(file,location.href).href:elfBase+file;
  const elfRatios={bass:'215.4 / 270',drums:'201.2 / 271.8',bell:'132.1 / 270',boombox:'146.7 / 270',guitar:'205 / 270',rap:'148.4 / 269.6',sax:'118.8 / 270',synth:'146.7 / 270',tamb:'198 / 270',xylo:'228.9 / 270',vox:'1 / 1'};
  const elfParts={
  bass:[['body','bass-body.svg','body'],['guitar','bass-guitar.svg','instrument'],['foot','bass-foot.svg','foot'],['head','bass-head.svg','head']],
