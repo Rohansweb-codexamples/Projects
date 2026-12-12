@@ -158,10 +158,15 @@ body.display-only .stage-caption,body.display-only .stage-empty{display:none!imp
 </style><style>
 #djSessionDisplay{position:fixed;inset:0;z-index:230;display:none;overflow:hidden;background:#071329}
 #djSessionDisplay.show{display:block}
-#djSessionDisplay .dj-scene{position:absolute;inset:0;background:linear-gradient(180deg,#07132922,#07132955),url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/wrapbattle_2x.png') center/cover no-repeat}
-#djSessionDisplay .dj-character{position:absolute;left:50%;bottom:2%;height:min(91vh,1000px);width:auto;max-width:88vw;object-fit:contain;transform:translateX(-50%);transform-origin:50% 88%;filter:drop-shadow(0 22px 28px #0009);animation:djBounce .72s ease-in-out infinite alternate}
-@keyframes djBounce{0%{translate:0 0;rotate:-2deg;scale:1}100%{translate:0 -2.2vh;rotate:2deg;scale:1.035}}
-@media(prefers-reduced-motion:reduce){#djSessionDisplay .dj-character{animation:none}}
+#djSessionDisplay .dj-scene{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#244a9b 0%,#101c49 55%,#080b1b 100%)}
+#djSessionDisplay .dj-speakers{position:absolute;inset:0;background:url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/wrapbattle/img/scene/speaker-left-corner.svg') left top/auto 58% no-repeat,url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/wrapbattle/img/scene/speaker-right-corner.svg') right top/auto 58% no-repeat}
+#djSessionDisplay .dj-laser{position:absolute;left:50%;top:0;height:85%;width:4px;transform-origin:top center;background:#00ffd0;box-shadow:0 0 18px 5px #00ffd099;animation:djLaser 3s ease-in-out infinite alternate}
+#djSessionDisplay .dj-laser.two{background:#ffea00;box-shadow:0 0 18px 5px #ffea0099;animation-delay:-1.4s;transform:rotate(22deg)}
+#djSessionDisplay .dj-table{position:absolute;left:0;right:0;bottom:7%;height:36%;background:url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/wrapbattle/img/scene/table.svg') center bottom/auto 100% repeat-x}
+#djSessionDisplay .dj-turntables{position:absolute;left:50%;bottom:40%;width:min(55vw,700px);height:36px;transform:translateX(-50%);background:url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/wrapbattle/img/scene/turn-tables.svg') center/contain no-repeat}
+#djSessionDisplay .dj-character{position:absolute;left:50%;bottom:24%;width:min(56vw,760px);height:auto;aspect-ratio:4/3;transform:translateX(-50%);filter:drop-shadow(0 18px 20px #0009)}
+#djSessionDisplay .dj-crowd{position:absolute;bottom:-3%;left:50%;width:min(130vw,1800px);height:27%;transform:translateX(-50%);background:url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/wrapbattle/img/scene/crowd-background.png') center bottom/contain repeat-x;pointer-events:none}
+@keyframes djLaser{0%{opacity:.25;rotate:-18deg}100%{opacity:.95;rotate:18deg}}
 </style></head>
 <body>
 <div id="bingoTv"><div class="brand">ROHANS WEB • LIVE BINGO</div><div class="title">BINGO</div><div class="calledNumber" id="bingoTvNumber">—</div><div class="round" id="bingoTvRound">Waiting for game</div><div class="history" id="bingoTvHistory">Numbers called will appear here</div><div class="claimBanner" id="bingoTvClaim"><div><strong>BINGO!</strong><span id="bingoTvWinner"></span><span id="bingoTvWinnerType"></span></div></div></div><button id="bingoSoundEnable" type="button">Enable winner sound</button><button id="bingoVoiceEnable" type="button">Enable number voice</button><audio id="bingoWinAudio" src="/bingo-win.mp3" preload="auto"></audio><div id="halloweenScoreScreen"><div id="halloweenScoreCards"><div class="halloween-score" id="halloweenSide0"><div class="side">SIDE 1</div><div class="points">0</div></div><div class="halloween-score" id="halloweenSide1"><div class="side">SIDE 2</div><div class="points">0</div></div><div class="halloween-score" id="halloweenSide2"><div class="side">SIDE 3</div><div class="points">0</div></div></div></div><div id="scene"><div id="discoBackdrop"><div class="truss" aria-hidden="true"><div class="trussRail"></div><div class="trussLights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><img class="stage" alt="" src="https://raw.githubusercontent.com/Rohansweb-codexamples/Projects/main/Cast/Neon%20Mosaic%20Disco%20Stage.png"><img class="ball" alt="" src="https://raw.githubusercontent.com/Rohansweb-codexamples/Projects/main/Cast/Rainbow%20Disco%20Ball%20with%20Hanging%20Chain.png"></div><canvas id="bgCanvas"></canvas><div id="glow"></div><canvas id="fxCanvas"></canvas><img id="picture"><video id="mediaVideo" playsinline muted></video></div><div id="messagePanel"><div class="messageBox" id="messageText"></div></div><div id="announcementPanel"><div class="announcementBox" id="announcementText"></div></div><div id="christmasCountdown"><div class="xmas-lights" aria-hidden="true"><div class="xmas-wire"></div><div class="xmas-bulbs"><i style="--delay:0s;--tilt:-6deg"></i><i style="--delay:0.19s;--tilt:6deg"></i><i style="--delay:0.38s;--tilt:-6deg"></i><i style="--delay:0.5700000000000001s;--tilt:6deg"></i><i style="--delay:0.76s;--tilt:-6deg"></i><i style="--delay:0.95s;--tilt:6deg"></i><i style="--delay:1.1400000000000001s;--tilt:-6deg"></i><i style="--delay:0s;--tilt:6deg"></i><i style="--delay:0.19s;--tilt:-6deg"></i><i style="--delay:0.38s;--tilt:6deg"></i><i style="--delay:0.5700000000000001s;--tilt:-6deg"></i><i style="--delay:0.76s;--tilt:6deg"></i><i style="--delay:0.95s;--tilt:-6deg"></i><i style="--delay:1.1400000000000001s;--tilt:6deg"></i><i style="--delay:0s;--tilt:-6deg"></i><i style="--delay:0.19s;--tilt:6deg"></i><i style="--delay:0.38s;--tilt:-6deg"></i><i style="--delay:0.5700000000000001s;--tilt:6deg"></i><i style="--delay:0.76s;--tilt:-6deg"></i><i style="--delay:0.95s;--tilt:6deg"></i><i style="--delay:1.1400000000000001s;--tilt:-6deg"></i><i style="--delay:0s;--tilt:6deg"></i></div></div><div class="christmas-content"><div class="christmas-title" id="christmasTitle">CHRISTMAS IS COMING</div><div class="christmas-clock" id="christmasClockUnits"><div class="christmas-time-unit" id="christmasDaysUnit"><div class="christmas-time-number" id="christmasDays">00</div><div class="christmas-label">DAYS</div></div><div class="christmas-time-unit" id="christmasHoursUnit"><div class="christmas-time-number" id="christmasHours">00</div><div class="christmas-label">HOURS</div></div><div class="christmas-time-unit" id="christmasMinutesUnit"><div class="christmas-time-number" id="christmasMinutes">00</div><div class="christmas-label">MINUTES</div></div><div class="christmas-time-unit" id="christmasSecondsUnit"><div class="christmas-time-number" id="christmasSeconds">00</div><div class="christmas-label">SECONDS</div></div></div><div class="christmas-date" id="christmasDate">25 DECEMBER 2026</div><div class="christmas-greeting" id="christmasGreeting"></div></div></div><div id="elfBandNative" aria-label="Elf Jam Band TV stage"><div class="page"><main class="scene" id="elfBandScene"><div class="mountains"></div><div class="trees"></div><img class="stage-art stage-back" src="https://raw.githubusercontent.com/Rohansweb-codexamples/Xmasgames/main/public/elf-jam-band/google-assets/stage.svg" alt=""><div class="performers" id="performers"></div><img class="stage-art stage-front" src="https://raw.githubusercontent.com/Rohansweb-codexamples/Xmasgames/main/public/elf-jam-band/google-assets/stage-front.svg" alt=""><div class="stage-empty" id="stageEmpty"></div><div class="crowd crowd-one"></div><div class="crowd crowd-two"></div><div class="lights"></div><div class="stage-caption"><span>THE NORTH POLE LIVE STAGE</span><span id="stageState">STAGE READY</span></div></main><section class="drawer" aria-hidden="true"><div class="mixer" id="mixer">
@@ -552,29 +557,34 @@ document.addEventListener('pointerup',e=>{
 </script>
 <script src="/music-quiz-viewer.js"></script>\n<script>if(new Date().getMonth()===11)document.body.classList.add("december-theme");</script>
 <div id="djSessionDisplay" aria-label="Google Santa Tracker rap battle DJ display">
- <div class="dj-scene"></div>
- <img id="djSessionCharacter" class="dj-character" src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/wrapbattle/img/steps/boy/idle_1_0.png" alt="Animated Google Santa Tracker rap battle DJ">
+ <div class="dj-scene"><div class="dj-speakers"></div><div class="dj-laser"></div><div class="dj-laser two"></div><div class="dj-table"></div><div class="dj-turntables"></div><canvas id="djSessionCharacter" class="dj-character" width="400" height="300" aria-label="Animated Santa Tracker DJ"></canvas><div class="dj-crowd"></div></div>
  <audio id="djSessionAudio" preload="auto" loop crossorigin="anonymous"></audio>
 </div>
 <script>
 (()=>{
- const root="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/wrapbattle/img/steps/boy/";
+ const root="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/wrapbattle/";
  const songs={"mix87":"https://raw.githubusercontent.com/Rohansweb-codexamples/Xmasgames/main/public/santa-audio/10433_83bd43b698e1b4a0e305af1f4fb7340a_wrapbattle_87_2_loop.mp3","mix80":"https://raw.githubusercontent.com/Rohansweb-codexamples/Xmasgames/main/public/santa-audio/10438_f5d20dd491e804a3d6285f85ee587d25_wrapbattle_80_loop.mp3","mix110":"https://raw.githubusercontent.com/Rohansweb-codexamples/Xmasgames/main/public/santa-audio/10439_074aeed2b4feb9b73bafdf705ffb2156_wrapbattle_110_loop.mp3"};
- const frames=["idle_1_0.png","idle_2_0.png","wrap_front_blue_0.png","wrap_back_blue_0.png","wrap_front_red_0.png","wrap_back_red_0.png","wrap_front_green_0.png","wrap_back_green_0.png"].map(x=>root+x);
- const screen=document.getElementById("djSessionDisplay");
- const character=document.getElementById("djSessionCharacter");
- const audio=document.getElementById("djSessionAudio");
- let frame=0,active=false,currentTrack="";
- audio.loop=true;
- setInterval(()=>{if(!active)return;frame=(frame+1)%frames.length;character.src=frames[frame]},520);
+ const screen=document.getElementById("djSessionDisplay"),canvas=document.getElementById("djSessionCharacter"),ctx=canvas.getContext("2d"),audio=document.getElementById("djSessionAudio");
+ const sprites=["idle_1_0.png","idle_2_0.png"].map(file=>{const img=new Image();img.src=root+"img/steps/boy/"+file;return img});
+ let active=false,frame=0,elapsed=0,last=0,currentTrack="",currentSprite=0;
+ const frameDuration=1000/24;
+ function draw(now){
+  if(active){
+   const dt=Math.min(80,now-(last||now));last=now;elapsed+=dt;
+   while(elapsed>=frameDuration){elapsed-=frameDuration;frame++;if(frame>=24){frame=0;currentSprite=1-currentSprite}}
+   const img=sprites[currentSprite];
+   if(img.complete&&img.naturalWidth>=400){ctx.clearRect(0,0,400,300);ctx.drawImage(img,frame*400,0,400,300,0,0,400,300)}
+  }else{last=0}
+  requestAnimationFrame(draw);
+ }
+ requestAnimationFrame(draw);
  window.applyDJSession=(session)=>{
   if(!session||typeof session!=="object")return;
-  active=!!session.active;
-  screen.classList.toggle("show",active);
+  active=!!session.active;screen.classList.toggle("show",active);
   const track=Object.prototype.hasOwnProperty.call(songs,session.track)?session.track:"mix87";
   if(track!==currentTrack){currentTrack=track;audio.src=songs[track];audio.load()}
   if(session.playing&&active){const p=audio.play();if(p&&p.catch)p.catch(()=>{document.documentElement.dataset.djAudioBlocked="true"})}
-  else {audio.pause();if(session.stopped)audio.currentTime=0}
+  else{audio.pause();if(session.stopped)audio.currentTime=0}
  };
  window.addEventListener("beforeunload",()=>audio.pause());
 })();
