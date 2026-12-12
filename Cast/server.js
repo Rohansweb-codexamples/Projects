@@ -131,7 +131,7 @@ app.get("/health", (req, res) => {
 
 let currentState = {
     image: null,
-    mediaQueue: [], mediaIndex: 0, mediaRepeat: true, imageDuration: 10, mediaPlaying: false, christmasCountdown: false, christmasDisplay: "countdown", elfBandInstruments: ["bass","drums","bell","guitar","synth","vox"], christmasLights: true, christmasSnow: true, christmasTheme: "classic", christmasFormat: "all", christmasTarget: "2026-12-25", christmasTitle: "CHRISTMAS IS COMING", christmasGreeting: "", christmasGreetingVisible: false,
+    mediaQueue: [], mediaIndex: 0, mediaRepeat: true, imageDuration: 10, mediaPlaying: false, christmasCountdown: false, christmasDisplay: "countdown", elfBandInstruments: ["bass","drums","bell","guitar","synth","vox"], djSession: {active:false,playing:false,track:"mix87"}, christmasLights: true, christmasSnow: true, christmasTheme: "classic", christmasFormat: "all", christmasTarget: "2026-12-25", christmasTitle: "CHRISTMAS IS COMING", christmasGreeting: "", christmasGreetingVisible: false,
     audioLevel: 0,
     scale: 1,
     rotation: 0,
@@ -274,10 +274,27 @@ io.on("connection", (socket) => {
         if (Array.isArray(data.instruments)) currentState.elfBandInstruments = instruments;
         io.emit("elf-band-control", { action: String(data.action || ""), instruments });
     });
+    
+    socket.on("dj-session-control", (data) => {
+        if (socket.role !== "controller" || !data || typeof data !== "object") return;
+        const allowedTracks = ["mix87","mix80","mix110"];
+        const allowedActions = ["show","play","pause","stop","hide","select"];
+        const action = String(data.action || "");
+        if (!allowedActions.includes(action)) return;
+        const track = allowedTracks.includes(data.track) ? data.track : (currentState.djSession?.track || "mix87");
+        const session = {...(currentState.djSession || {active:false,playing:false,track:"mix87"}), track, stopped:false};
+        if (action === "show") { session.active = true; session.playing = false; }
+        if (action === "play") { session.active = true; session.playing = true; }
+        if (action === "pause") session.playing = false;
+        if (action === "stop") { session.playing = false; session.stopped = true; }
+        if (action === "hide") { session.active = false; session.playing = false; session.stopped = true; }
+        currentState.djSession = session;
+        io.emit("dj-session-control", { action, track, session });
+    });
 
     socket.on("display-settings", (data) => {
         if (socket.role !== "controller" || !data || typeof data !== "object") return;
-        const allowed = ["mediaQueue","mediaIndex","mediaRepeat","imageDuration","imageMode","mediaPlaying","christmasCountdown","christmasDisplay","elfBandInstruments","christmasLights","christmasSnow","christmasTheme","christmasFormat","christmasTarget","christmasTitle","christmasGreeting","christmasGreetingVisible","mode","auto","speed","intensity","brightness","color","effect","audioReactive","lights","beamEnabled","beamColor","beamBrightness","beamSpeed","beamCount","beamWidth","beamMotion","strobeEnabled","message","messageVisible","announcement","announcementVisible","screensaver","timerMode","timerRunning","timerDuration","timerStartedAt","timerElapsed","halloweenActive","halloweenScores","halloweenSides","halloweenNames","bingoActive","bingoNumber","bingoCalled","bingoWinner","bingoWinnerType","bingoRound","bingoLastCall"];
+        const allowed = ["mediaQueue","mediaIndex","mediaRepeat","imageDuration","imageMode","mediaPlaying","christmasCountdown","christmasDisplay","elfBandInstruments","djSession","christmasLights","christmasSnow","christmasTheme","christmasFormat","christmasTarget","christmasTitle","christmasGreeting","christmasGreetingVisible","mode","auto","speed","intensity","brightness","color","effect","audioReactive","lights","beamEnabled","beamColor","beamBrightness","beamSpeed","beamCount","beamWidth","beamMotion","strobeEnabled","message","messageVisible","announcement","announcementVisible","screensaver","timerMode","timerRunning","timerDuration","timerStartedAt","timerElapsed","halloweenActive","halloweenScores","halloweenSides","halloweenNames","bingoActive","bingoNumber","bingoCalled","bingoWinner","bingoWinnerType","bingoRound","bingoLastCall"];
         for (const key of allowed) {
             if (Object.prototype.hasOwnProperty.call(data,key)) currentState[key]=data[key];
         }
