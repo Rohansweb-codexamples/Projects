@@ -94,9 +94,12 @@ function hsla(h,s,l,a=1){return `hsla(${h},${s}%,${l}%,${a})`}
 socket.on("connect",()=>{statusText.textContent="TV Connected";dot.style.background="#32d74b";socket.emit("identify","viewer")});
 socket.on("disconnect",()=>{statusText.textContent="Disconnected - reconnecting...";dot.style.background="#f33"});
 socket.on("connect_error",e=>{statusText.textContent="Connection error"});
-socket.on("initial-state",s=>{if(s){applyState(s);if(s.mediaQueue?.length)applyMediaState(s);else if(s.image)showImage(s.image)}});
+const elfBandFrame=document.getElementById("christmasBandFrame");let queuedElfBandMessage=null;
+function sendElfBandMessage(d){queuedElfBandMessage={type:"RW_ELF_BAND",action:d.action,instruments:d.instruments||[]};if(elfBandFrame&&elfBandFrame.contentWindow)elfBandFrame.contentWindow.postMessage(queuedElfBandMessage,"*")}
+elfBandFrame.addEventListener("load",()=>{if(queuedElfBandMessage)elfBandFrame.contentWindow.postMessage(queuedElfBandMessage,"*")});
+socket.on("initial-state",s=>{if(s){applyState(s);if(s.mediaQueue?.length)applyMediaState(s);else if(s.image)showImage(s.image);if(s.christmasCountdown&&s.christmasDisplay==="elf-band")sendElfBandMessage({action:"show",instruments:s.elfBandInstruments||[]})}});
 socket.on("controller-image",d=>{if(d?.image)showImage(d.image)});
-socket.on("elf-band-control",d=>{const frame=document.getElementById("christmasBandFrame");if(frame&&frame.contentWindow&&d)frame.contentWindow.postMessage({type:"RW_ELF_BAND",action:d.action,instruments:d.instruments||[]}, "*")});
+socket.on("elf-band-control",d=>{if(d)sendElfBandMessage(d)});
 
 socket.on("audio-level",d=>{audioLevel=Number(d?.level)||0});
 socket.on("image-scale",d=>{if(Number.isFinite(Number(d?.scale))){scale=Number(d.scale);applyPicture()}});
