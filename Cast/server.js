@@ -270,9 +270,25 @@ io.on("connection", (socket) => {
     socket.on("elf-band-control", (data) => {
         if (socket.role !== "controller" || !data || typeof data !== "object") return;
         const allowed = ["bass","drums","bell","guitar","synth","sax","boombox","rap","tamb","vox","xylo"];
-        const instruments = Array.isArray(data.instruments) ? data.instruments.filter(id => allowed.includes(id)).slice(0,6) : [];
-        if (Array.isArray(data.instruments)) currentState.elfBandInstruments = instruments;
-        io.emit("elf-band-control", { action: String(data.action || ""), instruments });
+        const allowedActions = ["show","set-band","start","stop","hide","clear","trumpet","toggle-instrument"];
+        const action = String(data.action || "");
+        if (!allowedActions.includes(action)) return;
+        let instruments = Array.isArray(currentState.elfBandInstruments)
+            ? currentState.elfBandInstruments.filter(id => allowed.includes(id)).slice(0,6)
+            : [];
+        if (action === "toggle-instrument" && allowed.includes(data.instrument)) {
+            if (instruments.includes(data.instrument)) {
+                instruments = instruments.filter(id => id !== data.instrument);
+            } else if (instruments.length < 6) {
+                instruments.push(data.instrument);
+            } else {
+                return;
+            }
+        } else if (Array.isArray(data.instruments) && ["show","set-band","start","clear"].includes(action)) {
+            instruments = data.instruments.filter(id => allowed.includes(id)).slice(0,6);
+        }
+        currentState.elfBandInstruments = instruments;
+        io.emit("elf-band-control", { action, instrument: allowed.includes(data.instrument) ? data.instrument : null, instruments });
     });
     
     socket.on("dj-session-control", (data) => {
