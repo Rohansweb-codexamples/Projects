@@ -492,7 +492,10 @@ document.addEventListener('pointerup',e=>{
  }
  window.addEventListener('rw-elf-band-control',async event=>{
   const data=event.detail||{},command=data.action;
-  if(Array.isArray(data.instruments)&&['show','set-band','start'].includes(command))setRemoteBand(data.instruments);
+  if(command==='toggle-instrument'&&tracks[data.instrument]){
+   if(selected.has(data.instrument))removePerformer(data.instrument);
+   else addPerformer(data.instrument);
+  }else if(Array.isArray(data.instruments)&&['show','set-band','start'].includes(command))setRemoteBand(data.instruments);
   if(command==='start'){await start();}
   else if(command==='stop'||command==='hide'){stop();}
   else if(command==='clear'){if(playing)stop();selected.clear();performers.replaceChildren();refresh();}
