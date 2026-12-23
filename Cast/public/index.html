@@ -179,6 +179,8 @@ document.querySelectorAll("button.tab[data-page]").forEach(t=>t.addEventListener
   e.stopPropagation();
   showPage(t.dataset.page);
 }));
+$("openMusicTab").onclick=e=>{e.preventDefault();showPage("music")};
+if(location.hash==="#music")showPage("music");
 showPage("display");
 sync(false);
 
