@@ -325,6 +325,20 @@ io.on("connection", (socket) => {
         currentState.codeBoogieProgram=steps;
         io.emit("codeboogie-control",{action:"run",steps,random:!!data.random});
     });
+    socket.on("codeboogie-kiosk-program", (data) => {
+        if(socket.role!=="codeboogie-kiosk"||!data||!Array.isArray(data.steps))return;
+        const allowed=["left-arm","right-arm","left-foot","right-foot","jump","split","shake","clap","floss","pony"];
+        const clean=(items,depth=0)=>!Array.isArray(items)||depth>2?[]:items.slice(0,24).map(item=>{
+            if(typeof item==="string"&&allowed.includes(item))return item;
+            if(item&&typeof item==="object"&&Number.isInteger(Number(item.repeat))&&Number(item.repeat)>=2&&Number(item.repeat)<=5)return{repeat:Number(item.repeat),steps:clean(item.steps,depth+1)};
+            return null;
+        }).filter(Boolean);
+        const steps=clean(data.steps);
+        if(!steps.length){socket.emit("codeboogie-kiosk-status",{message:"Add some valid dance blocks first."});return;}
+        currentState.codeBoogieProgram=steps;
+        io.emit("codeboogie-control",{action:"run",steps,random:false});
+        socket.emit("codeboogie-kiosk-status",{message:"Your coded dance is on the big screen!"});
+    });
     socket.on("codeboogie-kiosk-request", () => {
         if(socket.role!=="codeboogie-kiosk")return;
         if(Array.isArray(currentState.codeBoogieProgram)&&currentState.codeBoogieProgram.length){
