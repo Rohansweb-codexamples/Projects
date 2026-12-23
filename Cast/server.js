@@ -24,12 +24,22 @@ const ROOT_DIR = __dirname;
 const PUBLIC_DIR = path.join(ROOT_DIR, "public");
 const SONG_DIR = process.env.SONGS_DIR || path.join(ROOT_DIR, "uploads", "christmas-songs");
 const SONG_DB = path.join(SONG_DIR, "playlist.json");
+const MUSIC_DIR = process.env.MUSIC_DIR || path.join(ROOT_DIR, "uploads", "music-library");
+const MUSIC_DB = path.join(MUSIC_DIR, "library.json");
+const MUSIC_CATALOG_FILE = path.join(PUBLIC_DIR, "santa-tracker-library.json");
 fs.mkdirSync(SONG_DIR, { recursive: true });
+fs.mkdirSync(MUSIC_DIR, { recursive: true });
 let christmasSongs = [];
 try { christmasSongs = JSON.parse(fs.readFileSync(SONG_DB, "utf8")); if (!Array.isArray(christmasSongs)) christmasSongs = []; } catch { christmasSongs = []; }
 function saveChristmasSongs(){ fs.writeFileSync(SONG_DB, JSON.stringify(christmasSongs, null, 2)); }
 const songStorage = multer.diskStorage({ destination: (_req,_file,cb)=>cb(null,SONG_DIR), filename: (_req,file,cb)=>{const ext=(path.extname(file.originalname||"").toLowerCase().replace(/[^.a-z0-9]/g,"")||".mp3").slice(0,8);cb(null,crypto.randomUUID()+ext)} });
 const songUpload = multer({storage:songStorage,limits:{fileSize:100*1024*1024},fileFilter:(_req,file,cb)=>{const ok=/^audio\//i.test(file.mimetype)||/\.(mp3|m4a|wav|ogg|aac|flac|opus)$/i.test(file.originalname||"");cb(ok?null:new Error("Please upload an audio file."),ok)}});
+let uploadedMusic=[];try{uploadedMusic=JSON.parse(fs.readFileSync(MUSIC_DB,"utf8"));if(!Array.isArray(uploadedMusic))uploadedMusic=[]}catch{uploadedMusic=[]}
+function saveUploadedMusic(){fs.writeFileSync(MUSIC_DB,JSON.stringify(uploadedMusic,null,2))}
+const musicStorage=multer.diskStorage({destination:(_req,_file,cb)=>cb(null,MUSIC_DIR),filename:(_req,file,cb)=>{const ext=(path.extname(file.originalname||"").toLowerCase().replace(/[^.a-z0-9]/g,"")||".mp3").slice(0,8);cb(null,crypto.randomUUID()+ext)}});
+const musicUpload=multer({storage:musicStorage,limits:{fileSize:100*1024*1024,files:1000},fileFilter:(_req,file,cb)=>{const ok=/^audio\//i.test(file.mimetype)||/\.(mp3|m4a|wav|ogg|aac|flac|opus)$/i.test(file.originalname||"");cb(ok?null:new Error("Please upload audio files only."),ok)}});
+function getMusicLibrary(){let santa=[];try{santa=JSON.parse(fs.readFileSync(MUSIC_CATALOG_FILE,"utf8")).tracks||[]}catch{}return [...santa,...uploadedMusic.map(x=>({...x,source:"Uploaded"}))]}
+function findMusicTrack(id){return getMusicLibrary().find(x=>x.id===String(id||""))||null}
 
 if (!fs.existsSync(PUBLIC_DIR)) {
     fs.mkdirSync(PUBLIC_DIR, { recursive: true });
@@ -56,6 +66,9 @@ app.post("/api/christmas-songs",songUpload.single("audio"),(req,res)=>{
  christmasSongs.push(song);saveChristmasSongs();res.json({song:{id:song.id,title:song.title,options:song.options,url:song.url,filename:song.filename}});
 });
 app.use("/songs",express.static(SONG_DIR,{fallthrough:false,maxAge:"1h"}));
+app.use("/music-files",express.static(MUSIC_DIR,{fallthrough:false,maxAge:"1h"}));
+app.get("/api/music-library",(_req,res)=>{const tracks=getMusicLibrary();res.json({tracks,total:tracks.length,uploaded:uploadedMusic.length})});
+app.post("/api/music-library",musicUpload.array("audio",1000),(req,res)=>{const files=req.files||[];if(!files.length)return res.status(400).json({error:"Choose one or more audio files first."});let titles=[];try{titles=JSON.parse(req.body.titles||"[]")}catch{}const added=files.map((file,n)=>{const title=String(titles[n]||file.originalname||"Uploaded track").replace(/\.[^.]+$/,"").trim().slice(0,120)||"Uploaded track";const song={id:crypto.randomUUID(),title,filename:file.filename,url:"/music-files/"+encodeURIComponent(file.filename),uploadedAt:new Date().toISOString(),source:"Uploaded"};uploadedMusic.push(song);return song});saveUploadedMusic();res.json({added,total:getMusicLibrary().length,uploaded:uploadedMusic.length})});
 app.get("/guess-song-background.png",(_req,res)=>res.sendFile(path.join(ROOT_DIR,"Canva - download (1).png")));
 
 // Serve every file inside Cast/public
@@ -293,19 +306,22 @@ io.on("connection", (socket) => {
     
     socket.on("dj-session-control", (data) => {
         if (socket.role !== "controller" || !data || typeof data !== "object") return;
-        const allowedTracks = ["mix87","mix80","mix110"];
-        const allowedActions = ["show","play","pause","stop","hide","select"];
+        const allowedActions = ["show","play","play-audio","pause","stop","hide","select"];
         const action = String(data.action || "");
         if (!allowedActions.includes(action)) return;
-        const track = allowedTracks.includes(data.track) ? data.track : (currentState.djSession?.track || "mix87");
-        const session = {...(currentState.djSession || {active:false,playing:false,track:"mix87"}), track, stopped:false};
+        const legacy = {mix87:"10433_83bd43b698e1b4a0e305af1f4fb7340a_wrapbattle_87_2_loop",mix80:"10438_f5d20dd491e804a3d6285f85ee587d25_wrapbattle_80_loop",mix110:"10439_074aeed2b4feb9b73bafdf705ffb2156_wrapbattle_110_loop"};
+        const requested = String(data.songId || data.track || currentState.djSession?.track || "mix87");
+        const song = findMusicTrack(legacy[requested] || requested);
+        if (!song) return;
+        const session = {...(currentState.djSession || {active:false,playing:false,track:"mix87"}),track:song.id,songId:song.id,trackUrl:song.url,trackTitle:song.title,stopped:false};
         if (action === "show") { session.active = true; session.playing = false; }
         if (action === "play") { session.active = true; session.playing = true; }
+        if (action === "play-audio") { session.active = false; session.playing = true; }
         if (action === "pause") session.playing = false;
         if (action === "stop") { session.playing = false; session.stopped = true; }
         if (action === "hide") { session.active = false; session.playing = false; session.stopped = true; }
         currentState.djSession = session;
-        io.emit("dj-session-control", { action, track, session });
+        io.emit("dj-session-control", {action,track:song.id,trackUrl:song.url,trackTitle:song.title,session});
     });
 
     socket.on("display-settings", (data) => {
