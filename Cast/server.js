@@ -178,6 +178,7 @@ let currentState = {
 
 let controllers = 0;
 let viewers = 0;
+let tvLocked = true;
 
 // Christmas Song Quiz session state. Keep this in memory while the Cast server is running.
 let musicSession = null;
@@ -222,14 +223,20 @@ io.on("connection", (socket) => {
         else if(role==="music-player"){socket.role="music-player"}
         else if(role==="codeboogie-kiosk"){socket.role="codeboogie-kiosk"}
         else if(role==="band-kiosk"){socket.role="band-kiosk";socket.emit("controller-initial-state",currentState)}
-        else if (role === "viewer") {
-            socket.role = "viewer";
-            viewers++;
-            console.log("TV viewer connected:", socket.id);
-
+        else if (role === "preview") {
+            socket.role = "preview";
             socket.emit("initial-state", currentState);
             socket.emit("music-game-state", musicPublicState());
             if(musicSession) socket.emit("music-game-session", {active:true,code:musicSession.code});
+            socket.emit("tv-lock-state", {locked:tvLocked});
+        } else if (role === "viewer") {
+            socket.role = "viewer";
+            viewers++;
+            console.log("TV viewer connected:", socket.id);
+            socket.emit("initial-state", currentState);
+            socket.emit("music-game-state", musicPublicState());
+            if(musicSession) socket.emit("music-game-session", {active:true,code:musicSession.code});
+            socket.emit("tv-lock-state", {locked:tvLocked});
         } else {
             return;
         }
@@ -377,6 +384,17 @@ io.on("connection", (socket) => {
         io.emit("dj-session-control", {action,track:song.id,trackUrl:song.url,trackTitle:song.title,session});
     });
 
+    socket.on("tv-lock", (data) => {
+        if (!["controller","viewer"].includes(socket.role)) return;
+        tvLocked = !!(data && data.locked);
+        io.emit("tv-lock-state", {locked:tvLocked});
+    });
+    socket.on("tv-remote", (data) => {
+        if (socket.role !== "controller" || !data) return;
+        const key = String(data.key || "");
+        if (!["up","down","left","right","ok","back"].includes(key)) return;
+        io.emit("tv-remote", {key});
+    });
     socket.on("display-settings", (data) => {
         if (socket.role !== "controller" || !data || typeof data !== "object") return;
         const allowed = ["mediaQueue","mediaIndex","mediaRepeat","imageDuration","imageMode","mediaPlaying","christmasCountdown","christmasDisplay","elfBandInstruments","djSession","christmasLights","christmasSnow","christmasTheme","christmasFormat","christmasTarget","christmasTitle","christmasGreeting","christmasGreetingVisible","mode","auto","speed","intensity","brightness","color","effect","audioReactive","lights","beamEnabled","beamColor","beamBrightness","beamSpeed","beamCount","beamWidth","beamMotion","strobeEnabled","message","messageVisible","announcement","announcementVisible","screensaver","timerMode","timerRunning","timerDuration","timerStartedAt","timerElapsed","halloweenActive","halloweenScores","halloweenSides","halloweenNames","bingoActive","bingoNumber","bingoCalled","bingoWinner","bingoWinnerType","bingoRound","bingoLastCall"];
