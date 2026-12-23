@@ -381,7 +381,7 @@ $("ssEnabled").onchange=e=>{state.screensaverEnabled=e.target.checked;send()};
 $("ssDelay").onchange=e=>{state.screensaverDelay=Number(e.target.value)||60;syncScreensaverSettings();send()};
 $("ssWallpaper").onchange=e=>{state.screensaverWallpaper=e.target.value;send()};
 $("ssSound").onchange=e=>{state.screensaverSound=e.target.checked;send()};
-$("ssPreview").onclick=()=>{state.screensaver=true;send();$("ssSaved").textContent="Screensaver preview sent to TV.";setTimeout(()=>$("ssSaved").textContent="Settings sync to the TV automatically.",3000)};\n$("ssEnabled").onchange=e=>{state.screensaverEnabled=e.target.checked;send()};$("ssDelay").onchange=e=>{state.screensaverDelay=Number(e.target.value)||60;syncScreensaverSettings();send()};$("ssWallpaper").onchange=e=>{state.screensaverWallpaper=e.target.value;send()};$("ssSound").onchange=e=>{state.screensaverSound=e.target.checked;send()};$("ssPreview").onclick=()=>{state.screensaver=true;send();$("ssSaved").textContent="Screensaver preview sent to TV.";setTimeout(()=>$("ssSaved").textContent="Settings sync to the TV automatically.",3000)};
+$("ssPreview").onclick=()=>{state.screensaver=true;send();$("ssSaved").textContent="Screensaver preview sent to TV.";setTimeout(()=>$("ssSaved").textContent="Settings sync to the TV automatically.",3000)};
 if(location.hash==="#music")showPage("music");
 showPage("tvControl");
 sync(false);
