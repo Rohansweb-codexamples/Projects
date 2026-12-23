@@ -959,5 +959,43 @@ if(typeof socket!=="undefined"){socket.on("challenge-show",window.castShowChalle
 window.addEventListener("cast-tv-remote",e=>{if(e.detail==="ok"||e.detail==="back"||e.detail==="home")close();});
 })();
 </script>
+
+<style id="cast-christmas-clay-scene">
+/* Use the supplied Cast artwork as the real scene on both idle screens. */
+#castLock{
+ background:#32145f url("https://i.postimg.cc/bYDycxtk/Create-me-a-Christmas-scene-for-Cast-with-plants-in-the-BG-with-faces-a-3d-clay-style-jpg.png") center center/cover no-repeat!important;
+}
+#screensaver{
+ background:#32145f url("https://i.postimg.cc/bYDycxtk/Create-me-a-Christmas-scene-for-Cast-with-plants-in-the-BG-with-faces-a-3d-clay-style-jpg.png") center center/cover no-repeat!important;
+}
+#screensaver canvas{display:none!important}
+#screensaver .ssBrand,#castLock .cast-lock-mark,#castLock .cast-lock-brand{display:none!important}
+#screensaver .ssInfo{
+ position:absolute!important;left:4vw;bottom:5vh;right:auto;top:auto;
+ padding:clamp(14px,2.4vw,28px) clamp(20px,3vw,38px)!important;
+ border:1px solid #ffffff65!important;border-radius:24px!important;
+ background:linear-gradient(145deg,#32145fdd,#32145f99)!important;
+ backdrop-filter:blur(12px)!important;text-align:left!important;
+}
+#screensaver .ssClock{font-size:clamp(52px,9vw,128px)!important;letter-spacing:-.045em!important}
+#screensaver .ssDate{font-size:clamp(15px,1.8vw,24px)!important;margin-top:8px!important}
+#screensaver .ssCaption{display:none!important}
+#castLock .lock-orbit,#castLock .lock-shape,#castLock .lock-face,#castLock .lock-plant{display:none!important}
+#castLock .cast-lock-card{
+ position:absolute!important;left:50%!important;bottom:4vh!important;transform:translateX(-50%)!important;
+ width:min(560px,92vw)!important;padding:clamp(18px,2.5vw,30px)!important;
+ border:1px solid #ffffff75!important;border-radius:26px!important;
+ background:linear-gradient(145deg,#32145fe8,#32145fbd)!important;
+ box-shadow:0 18px 55px #17072c99!important;backdrop-filter:blur(15px)!important;
+}
+#castLock .cast-lock-time{font-size:clamp(42px,7vw,76px)!important}
+#castLock .cast-lock-title{margin:8px 0!important;font-size:clamp(21px,2.7vw,30px)!important}
+#castLock .cast-lock-copy{margin:6px 0 14px!important}
+#castLock .cast-lock-foot{margin-top:12px!important}
+@media(max-width:650px){
+ #screensaver .ssInfo{left:4vw;bottom:3vh;right:4vw}
+ #castLock .cast-lock-card{bottom:2vh!important}
+}
+</style>
 </body>
 </html>
