@@ -56,6 +56,14 @@ input::placeholder,textarea::placeholder{color:#aaa5c3!important}input[type=colo
 .tv-dpad [data-key="up"]{grid-column:2;grid-row:1}.tv-dpad [data-key="left"]{grid-column:1;grid-row:2}.tv-dpad [data-key="ok"]{grid-column:2;grid-row:2}.tv-dpad [data-key="right"]{grid-column:3;grid-row:2}.tv-dpad [data-key="down"]{grid-column:2;grid-row:3}
 .tv-remote-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.tv-remote-actions button,.tv-remote-actions a{padding:11px 10px;font-size:12px;text-align:center}
 .tv-remote-actions .lock{background:#f2efff;color:#6957b7}.tv-remote-actions .unlock{background:#eaf5ff;color:#4f78b8}.tv-remote-foot{margin-top:auto;padding-top:7px;color:#aaa4c2;font-size:10px;text-align:center}
+.tv-challenge-tool{width:100%;padding:14px;border-radius:16px;background:linear-gradient(145deg,#f4f0ff,#fff);border:1px solid #e5e0f7}
+.tv-challenge-tool h3{margin:0 0 5px;color:#4b407f;font-size:15px}.tv-challenge-tool p{margin:0 0 10px;color:#827b9e;font-size:11px;line-height:1.4}
+.tv-challenge-tool select{width:100%;padding:11px;border:1px solid #ded7f5;border-radius:10px;background:white;color:#4b407f;font-weight:700}
+.tv-challenge-actions{display:grid;grid-template-columns:1fr 74px;gap:7px;margin-top:8px}
+.tv-challenge-actions button{border:0;border-radius:10px;padding:11px 8px;background:linear-gradient(120deg,#785fe0,#597ee5);color:white;font-weight:800;cursor:pointer}
+.tv-challenge-actions button:last-child{background:#eeeafa;color:#6555aa}
+#challengeStatus{font-size:11px;color:#6d6590;margin-top:8px;min-height:15px}
+
 @media(max-width:900px){#tvControl.active{grid-template-columns:minmax(0,1fr) 250px}.tv-dpad{grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,52px)}}
 @media(max-width:680px){body{padding:5px!important}.app{height:calc(100dvh - 10px)!important;border-radius:18px!important}header{align-items:flex-start}.status{max-width:52%}.tab{padding:8px 11px!important}.card{border-radius:16px!important}
 #tvControl.active{grid-template-columns:1fr;grid-template-rows:minmax(220px,1fr) auto;overflow:auto}.tv-live-card{min-height:260px}.tv-frame-wrap{height:calc(100% - 42px);min-height:210px}.tv-remote-card{gap:9px}.tv-dpad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,43px);margin:2px auto}.tv-remote-actions{grid-template-columns:repeat(4,1fr)}.tv-remote-actions button,.tv-remote-actions a{padding:9px 4px;font-size:10px}}
@@ -232,10 +240,11 @@ input,select,textarea{accent-color:#6553c8}
 </section>
 <section id="tvControl" class="page tv-control active">
 <div class="tv-live-card"><div class="tv-card-head"><h2>Live TV Viewer</h2><span class="tv-state" id="tvViewerState">Connecting to TV…</span></div><div class="tv-frame-wrap"><iframe id="tvViewerFrame" title="Live Cast TV viewer preview" src="/viewer.html?preview=1" loading="eager"></iframe></div></div>
-<div class="tv-remote-card"><h2>TV Remote</h2><p class="tv-remote-copy">Use the directional pad to control the TV lock screen. OK unlocks; Back locks it again.</p>
+<div class="tv-remote-card"><h2>TV Remote</h2><p class="tv-remote-copy">Control navigation, playback, sound and the TV lock from here.</p>
 <div class="tv-dpad" aria-label="TV directional remote"><button type="button" data-key="up" aria-label="Up">↑</button><button type="button" data-key="left" aria-label="Left">←</button><button type="button" data-key="ok" aria-label="OK">OK</button><button type="button" data-key="right" aria-label="Right">→</button><button type="button" data-key="down" aria-label="Down">↓</button></div>
-<div class="tv-remote-actions"><button type="button" data-key="back">Back</button><button type="button" class="lock" id="tvLockButton">Lock TV</button><button type="button" class="unlock" id="tvUnlockButton">Unlock TV</button><a href="/viewer.html" target="_blank" rel="noopener">Open TV</a></div>
-<div class="tv-remote-foot">Preview mirrors the visitor display. Admin tools remain in the other control tabs.</div></div></section>
+<div class="tv-remote-actions"><button type="button" data-key="back">Back</button><button type="button" data-key="home">Home</button><button type="button" data-key="play-pause">Play / Pause</button><button type="button" data-key="mute">Mute</button><button type="button" data-key="volume-down">Volume −</button><button type="button" data-key="volume-up">Volume +</button><button type="button" class="lock" id="tvLockButton">Lock TV</button><button type="button" class="unlock" id="tvUnlockButton">Unlock TV</button><a href="/viewer.html" target="_blank" rel="noopener">Open TV</a></div>
+<div class="tv-challenge-tool"><h3>Challenge Generator</h3><p>Pick a category and put a random challenge on the big screen.</p><select id="challengeCategory" aria-label="Challenge category"><option>All challenges</option><option>Dance</option><option>Music</option><option>Acting</option><option>Funny</option><option>Christmas</option><option>Quick-fire</option></select><div class="tv-challenge-actions"><button type="button" id="generateChallenge">Generate challenge</button><button type="button" id="hideChallenge">Hide</button></div><div id="challengeStatus" role="status">Ready to play.</div></div>
+<div class="tv-remote-foot">Commands are sent live to connected Cast displays.</div></div></section>
 </main><div class="footer">Rohans Web TV • All controls update the connected display</div></div>
 <script src="/socket.io/socket.io.js"></script>
 <script>
@@ -354,6 +363,28 @@ function cbRender(){const host=$("cbWorkspace");if(!host)return;host.innerHTML="
 function cbAdd(move){if(cbProgram.length>=24)return;cbProgram.push({type:"move",move});cbRender();}
 if($("cbPalette")){cbMoves.forEach(([id,name,file])=>{const b=document.createElement("button");b.className="btn";b.style.cssText="background:#4857aa;min-width:90px;padding:5px";b.draggable=true;b.innerHTML='<img src="'+cbRoot+file+'" alt="" style="width:100%;height:58px;object-fit:contain;display:block"><small>'+name.toUpperCase()+'</small>';b.addEventListener("dragstart",e=>e.dataTransfer.setData("text/plain",id));b.onclick=()=>cbAdd(id);$("cbPalette").append(b);});$("cbWorkspace").addEventListener("dragover",e=>e.preventDefault());$("cbWorkspace").addEventListener("drop",e=>{e.preventDefault();const id=e.dataTransfer.getData("text/plain");if(cbMoves.some(x=>x[0]===id))cbAdd(id);});$("cbAddRepeat").onclick=()=>{if(cbProgram.length<24){cbProgram.push({type:"repeat",times:Number($("cbRepeat").value)});cbRender();}};$("cbClear").onclick=()=>{cbProgram=[];cbRender();$("cbStatus").textContent="Workspace cleared."};$("cbRun").onclick=async()=>{const steps=[];for(const item of cbProgram){if(item.type==="move")steps.push(item.move);else if(item.type==="repeat"&&steps.length)steps.push({repeat:item.times,steps:steps.splice(0,steps.length)});}if(!steps.length){$("cbStatus").textContent="Add some move blocks first.";return;}let trackId=$("cbMusicSelect").value||"8041_00fe4789aac3d36aa7e916be8c265c7c_Codeboogie_140bpm_withRAP_2";try{let track=controllerMusicTracks.find(t=>String(t.id)===trackId);if(!track&&trackId.startsWith("8041_"))track={id:trackId,title:"Codeboogie 140bpm With RAP"};if(!track)throw Error("The selected soundtrack is not available. Refresh the Music Library and try again.");if(track.localOnly)track=await ensureControllerTrackOnServer(track);socket.emit("dj-session-control",{action:"play",songId:track.id});$("cbStatus").textContent="Starting "+track.title+" on the TV…";}catch(e){$("cbStatus").textContent=e.message;return;}socket.emit("codeboogie-control",{action:"run",steps,style:$("cbDanceStyle").value});$("cbStatus").textContent="Music and your coded dance are playing on the TV.";};$("cbRandom").onclick=async()=>{const p=cbMoves.map(x=>x[0]),trackId=$("cbMusicSelect").value||"8041_00fe4789aac3d36aa7e916be8c265c7c_Codeboogie_140bpm_withRAP_2";try{let track=controllerMusicTracks.find(t=>String(t.id)===trackId);if(!track&&trackId.startsWith("8041_"))track={id:trackId,title:"Codeboogie 140bpm With RAP"};if(!track)throw Error("That soundtrack is not available. Refresh the Music Library.");if(track.localOnly)track=await ensureControllerTrackOnServer(track);socket.emit("dj-session-control",{action:"play",songId:track.id});socket.emit("codeboogie-control",{action:"run",steps:Array.from({length:8},()=>p[Math.floor(Math.random()*p.length)]),random:true,style:$("cbDanceStyle").value});$("cbStatus").textContent="Random dance playing with "+track.title+"."; }catch(e){$("cbStatus").textContent=e.message;}};$("cbStop").onclick=async()=>{const idleId=$("cbIdleMusicSelect").value||"8040_ebae6a2016897c1dcb913d109e26f7a3_Codeboogie_140bpm_idle_2";try{let track=controllerMusicTracks.find(t=>String(t.id)===idleId);if(!track&&idleId.startsWith("8040_"))track={id:idleId,title:"Codeboogie 140bpm Idle"};if(track&&track.localOnly)track=await ensureControllerTrackOnServer(track);if(track)socket.emit("dj-session-control",{action:"play",songId:track.id});socket.emit("codeboogie-control",{action:"idle"});$("cbStatus").textContent="Stage on — elves resting with background music."; }catch(e){$("cbStatus").textContent=e.message;}};cbRender();}
 document.querySelectorAll("#tvControl [data-key]").forEach(b=>b.addEventListener("click",()=>socket.emit("tv-remote",{key:b.dataset.key})));
+const challengeSets={
+"Dance":["Invent a brand-new dance move and teach it to everyone.","Dance without moving your feet for 20 seconds.","Have a 15-second dance-off with someone.","Copy a dance move chosen by the audience."],
+"Music":["Hum a song and see if anyone can guess it.","Sing the chorus of a song like an opera singer.","Make up a jingle about the person next to you.","Name three songs with the word 'love' in them."],
+"Acting":["Act like a penguin ordering a pizza.","Give a dramatic weather forecast for the living room.","Pretend you are a robot whose batteries are low.","Act out a famous film without speaking."],
+"Funny":["Tell your best joke in ten seconds.","Speak like a pirate until your next turn.","Try to make everyone laugh without talking.","Give an award speech for winning absolutely nothing."],
+"Christmas":["Do your best Santa laugh.","Act like an elf who has just overslept.","Describe a present without saying what it is.","Sing a Christmas song in a silly voice."],
+"Quick-fire":["Name five animals in five seconds.","Name three things you would take to the moon.","Say the alphabet backwards as far as you can.","Name four things that are red."]
+};
+let previousChallenge="";
+function makeChallenge(){
+ const category=$("challengeCategory").value;
+ const pool=category==="All challenges"?Object.entries(challengeSets).flatMap(([group,items])=>items.map(text=>({category:group,text}))):challengeSets[category].map(text=>({category,text}));
+ let options=pool.filter(item=>item.text!==previousChallenge);
+ if(!options.length)options=pool;
+ const item=options[Math.floor(Math.random()*options.length)];
+ previousChallenge=item.text;
+ socket.emit("challenge-show",item);
+ $("challengeStatus").textContent="Sent to the TV: "+item.text;
+}
+$("generateChallenge").addEventListener("click",makeChallenge);
+$("hideChallenge").addEventListener("click",()=>{socket.emit("challenge-hide");$("challengeStatus").textContent="Challenge hidden from the TV.";});
+
 $("tvLockButton").addEventListener("click",()=>socket.emit("tv-lock",{locked:true}));
 $("tvUnlockButton").addEventListener("click",()=>socket.emit("tv-lock",{locked:false}));
 socket.on("connection-status",d=>{const online=!!(d&&d.viewers>0);$("tvViewerState").textContent=online?"TV viewer connected":"Waiting for TV viewer";$("tvViewerState").style.background=online?"#e5f8ee":"#eeeaff";$("tvViewerState").style.color=online?"#347a58":"#6959b2";});
