@@ -68,6 +68,38 @@ h1{font-size:clamp(34px,5vw,56px);letter-spacing:-2px;margin:0;color:#29234e}.in
  .actions button{padding:8px}
  .tip,section.editor>small.tip{display:none}
 }
+
+/* Full-screen glass Code Boogie kiosk — no page-level scrolling */
+html,body{width:100%;height:100%;min-height:0;overflow:hidden!important}
+body{padding:10px!important;background:radial-gradient(ellipse at 12% 5%,#ff9b4b66,transparent 32%),radial-gradient(ellipse at 88% 8%,#8878ff55,transparent 34%),linear-gradient(135deg,#10182b,#17152d 58%,#10232c)!important;color:#f8f8ff}
+.shell{width:min(1600px,100%);height:calc(100dvh - 20px)!important;min-height:0!important;margin:auto;display:grid;grid-template-columns:minmax(460px,1.05fr) minmax(320px,.95fr);grid-template-rows:minmax(0,1fr);overflow:hidden;border:1px solid #ffffff30;border-radius:26px;background:linear-gradient(145deg,#ffffff1c,#ffffff08)!important;box-shadow:0 25px 80px #0007,inset 0 1px #ffffff25;backdrop-filter:blur(28px)}
+.editor{height:100%;min-height:0!important;overflow:hidden!important;display:flex;flex-direction:column;gap:9px!important;padding:clamp(12px,1.5vw,22px)!important;color:#f8f8ff}
+.brand{color:#ffc18b!important}.back{background:#ffffff15!important;border:1px solid #ffffff25;color:#fff!important}
+h1{font-size:clamp(28px,3vw,40px)!important;color:#fff;letter-spacing:-.05em!important;margin:0!important}
+.intro{display:none}
+.settings-row{gap:9px!important}.settings-row label{color:#d3d9ed!important;font-size:10px!important}.settings-row select{min-height:40px!important;background:#ffffff12!important;color:#fff!important;border:1px solid #ffffff30!important;border-radius:12px!important}.settings-row select option{color:#20243a}
+.builder{display:grid;grid-template-columns:minmax(140px,185px) minmax(0,1fr);gap:10px!important;min-height:0!important;flex:1;overflow:hidden}
+.palette{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(34px,auto);align-content:start;gap:7px!important;min-height:0;overflow:hidden!important;padding:9px!important;background:#ffffff0d!important;border:1px solid #ffffff20;border-radius:18px}
+.palette-title{grid-column:1/-1;color:#c7cde2!important;font-size:9px!important;padding:2px!important}
+.drag-block{min-height:38px!important;padding:6px 5px!important;border-radius:11px!important;font-size:10px!important;background:linear-gradient(145deg,#52618a,#343e62)!important;border:1px solid #ffffff28!important;color:white!important}
+.drag-block small{font-size:8px!important}
+.workspace-wrap{min-height:0!important;overflow:hidden;display:flex;flex-direction:column}
+.section-head h2{color:#fff!important}.hint{color:#c4cbe0!important}
+.workspace{flex:1;min-height:0!important;overflow:auto!important;background:#ffffff0c!important;border:1px dashed #ffffff45!important;border-radius:18px;padding:9px!important;scrollbar-width:thin;scrollbar-color:#ffffff44 transparent}
+.hat{background:linear-gradient(100deg,#ffad59,#ff754f)!important;color:#26182c!important;border:0!important}
+.block{border:1px solid #ffffff35!important;box-shadow:0 5px 14px #0002}
+.move-block{background:linear-gradient(120deg,#546b9c,#39496f)!important;color:white!important}
+.repeat-block{background:linear-gradient(120deg,#9a70d4,#614ca0)!important;color:white!important}
+.repeat-inner{background:#ffffff10!important;border-color:#ffffff55!important}
+.empty{color:#c5cbe0!important}
+.actions{display:flex;gap:8px!important}.actions button{flex:1;border-radius:12px!important;padding:10px 12px!important;font-weight:900}
+.actions .run{background:linear-gradient(135deg,#ffb45e,#f46f52)!important;color:#26182c!important}
+.actions .secondary{background:#ffffff13!important;color:#fff!important;border:1px solid #ffffff30!important}
+.status,.tip{color:#c7cee2!important}
+.stage{height:100%;min-height:0!important;position:relative;overflow:hidden;border-left:1px solid #ffffff1c;background-color:#111827}
+.stage canvas{width:min(100%,900px)!important;max-height:76%!important}
+@media(max-width:900px){body{padding:7px!important}.shell{height:calc(100dvh - 14px)!important;grid-template-columns:minmax(0,1fr)}.stage{display:none!important}.editor{padding:12px!important}.builder{grid-template-columns:minmax(150px,190px) minmax(0,1fr)}}
+@media(max-width:560px){.editor{padding:9px!important;gap:7px!important}.brand{font-size:10px}.back{padding:8px 10px}.settings-row select{min-height:36px!important;font-size:10px!important}.builder{grid-template-columns:minmax(118px,.42fr) minmax(0,.58fr);gap:7px!important}.palette{gap:5px!important;padding:6px!important}.drag-block{min-height:33px!important;font-size:9px!important}.drag-block small{display:none}.workspace{padding:6px!important}.actions button{font-size:9px!important;padding:9px 5px!important}.status{font-size:10px}.section-head h2{font-size:12px}.hint{font-size:8px}}
 </style></head><body><main class="shell">
 <section class="editor"><div class="topline"><div class="brand">ROHANS WEB · CODE BOOGIE</div><a class="back" href="/jambandkiosk.html">Back to kiosk</a></div><h1>Make a dance!</h1><p class="intro">Build a dance like Scratch: drag blocks into the script, snap them together, and drop moves inside Repeat blocks. When nobody is running a routine, the elves freestyle.</p>
 <div class="settings-row"><label>Code Boogie soundtrack<select id="kioskTrack"><option value="8036_128804488e163a6aa6282a36f724b584_Codeboogie_120bpm">Code Boogie · 120 BPM</option><option value="8039_5fb6d2a5738d04a3657c780dbf15c2ed_Codeboogie_130bpm">Code Boogie · 130 BPM</option><option value="8041_00fe4789aac3d36aa7e916be8c265c7c_Codeboogie_140bpm_withRAP_2" selected>Code Boogie · 140 BPM with Rap</option></select></label><label>Dance style<select id="kioskStyle"><option value="classic">Classic Code Boogie</option><option value="footwork">Footwork</option><option value="party">Party Mix</option><option value="arms">Arms &amp; Grooves</option></select></label></div>
