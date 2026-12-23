@@ -20,35 +20,17 @@ h1{font-size:clamp(34px,5vw,56px);letter-spacing:-2px;margin:0;color:#29234e}.in
 .repeat-head{display:flex;align-items:center;gap:8px}.repeat-head strong{font-size:12px}.repeat-head input{width:42px;border:0;border-radius:6px;padding:5px;text-align:center;font-weight:900}.repeat-inner{margin:10px 0 1px 5px;padding:12px 9px 12px 13px;min-height:72px;border-left:5px solid #ffdf9b;border-bottom:5px solid #ffdf9b;border-radius:0 0 0 12px;background:#ffffff22;display:flex;flex-direction:column;gap:9px;position:relative}.repeat-inner:before{content:"";position:absolute;left:-5px;top:0;height:100%;width:5px;background:#ffdf9b}.repeat-inner:empty:after{content:"DROP BLOCKS INSIDE";font-size:10px;font-weight:900;letter-spacing:.7px;color:#fff9;padding:10px 3px}
 .block .grip{font-size:15px;opacity:.65}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{border:0;border-radius:12px;padding:13px 16px;font-weight:950;font-size:12px;cursor:pointer}.run{background:linear-gradient(135deg,#ffb33e,#ff8c31);color:#3e2b16;flex:1}.secondary{background:#f0edff;color:#5d4aa5}.status{font-size:12px;font-weight:800;color:#77738d;min-height:18px}.tip{font-size:11px;color:#9692a8;line-height:1.4}
 .stage{position:relative;min-height:700px;background:#d9faff url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/codeboogie/img/stages/stage2.svg') center/cover no-repeat;overflow:hidden}.stage:before{content:"";position:absolute;inset:0 0 auto;height:25%;background:url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/codeboogie/img/lights/ceiling.svg') top/100% 100% no-repeat}.stageTitle{position:absolute;z-index:3;top:7%;left:0;right:0;text-align:center;font:italic 900 clamp(26px,4vw,48px) Georgia,serif;color:#fff;text-shadow:0 3px 10px #15215d}.stage canvas{position:absolute;z-index:2;bottom:8%;width:min(100vw,900px);height:auto;max-height:75%;object-fit:contain}.stage #green{left:-26vw}.stage #red{right:-26vw}.floor{position:absolute;bottom:0;left:0;right:0;height:15%;border-top:7px solid #eecb38;background:#171525}.caption{position:absolute;z-index:4;bottom:3%;left:0;right:0;text-align:center;font-weight:900;color:white;text-shadow:0 2px 8px #000}
-@media(max-width:900px){body{padding:7px}.shell{grid-template-columns:1fr}.stage{grid-row:1;min-height:340px}.stage canvas{width:min(115vw,760px);max-height:78%;bottom:9%}.stage #green{left:-35vw}.stage #red{right:-35vw}.editor{padding:16px}.builder{grid-template-columns:115px minmax(0,1fr);min-height:340px}}
-@media(max-width:480px){.settings-row{grid-template-columns:1fr}.builder{grid-template-columns:100px minmax(0,1fr)}.palette{padding:7px}.drag-block{font-size:10px;padding:8px 6px}.workspace{padding:8px}.block{font-size:11px}.stage{min-height:300px}}
-
-/* Fit the entire kiosk editor into the screen without page scrolling. */
-html,body{height:100%;min-height:0;overflow:hidden}
-body{padding:8px}
-.shell{height:calc(100dvh - 16px);min-height:0;overflow:hidden}
-.editor{min-height:0;overflow:hidden;gap:clamp(6px,1.2vh,12px);padding:clamp(10px,1.5vw,20px)}
-.intro{font-size:12px;line-height:1.3;margin:-5px 0 0}
-.builder{min-height:0}
-.palette{min-height:0;overflow:auto;overscroll-behavior:contain}
-.workspace{min-height:0;overflow:auto;overscroll-behavior:contain}
-.stage{min-height:0;height:100%}
-.actions button{padding:10px 13px}
-.tip{font-size:10px}
-@media(max-width:900px){
- body{padding:6px}
- .shell{height:calc(100dvh - 12px);grid-template-columns:minmax(0,1.08fr) minmax(250px,.92fr)}
- .stage{grid-row:auto;min-height:0;height:100%}
- .stage canvas{width:min(60vw,620px);max-height:72%;bottom:9%}
- .stage #green{left:-18vw}.stage #red{right:-18vw}
- .editor{padding:10px;gap:7px}
- .builder{grid-template-columns:105px minmax(0,1fr);gap:8px}
- .drag-block{min-height:38px;padding:7px 7px;font-size:10px}
- .settings-row select{min-height:40px}
- .workspace{padding:8px}
+@media(max-width:1100px){
+ body{padding:8px}
+ .shell{width:100%;height:calc(100dvh - 16px);grid-template-columns:minmax(0,1fr)}
+ .stage{display:none}
+ .editor{width:100%;min-width:0;padding:clamp(12px,2vw,22px);gap:clamp(8px,1.3vh,14px)}
+ .builder{grid-template-columns:minmax(145px,190px) minmax(0,1fr);gap:12px}
+ .palette{padding:10px;gap:8px}
+ .drag-block{min-height:42px;padding:9px 8px;font-size:12px}
+ .workspace{padding:12px}
  .drop-zone{min-height:100px}
- .hat{margin-bottom:6px;padding:8px 12px}
- .actions button{padding:9px 10px}
+ .actions button{padding:11px 14px}
 }
 @media(max-width:620px){
  .shell{grid-template-columns:1fr}
