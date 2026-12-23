@@ -393,6 +393,7 @@ io.on("connection", (socket) => {
         tvLocked = !!(data && data.locked);
         io.emit("tv-lock-state", {locked:tvLocked});
     });
+    socket.on("screensaver-wake", () => { if (socket.role !== "viewer") return; if (currentState.screensaver) { currentState.screensaver = false; io.emit("display-settings", currentState); } });
     socket.on("tv-remote", (data) => {
         if (socket.role !== "controller" || !data) return;
         const key = String(data.key || "");
