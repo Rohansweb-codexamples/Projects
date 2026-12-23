@@ -337,8 +337,13 @@ io.on("connection", (socket) => {
         const steps=clean(data.steps);
         if(!steps.length){socket.emit("codeboogie-kiosk-status",{message:"Add some valid dance blocks first."});return;}
         currentState.codeBoogieProgram=steps;
-        const song=findMusicTrack(currentState.djSession?.track)||findMusicTrack("8041_00fe4789aac3d36aa7e916be8c265c7c_Codeboogie_140bpm_withRAP_2");if(song){const session={...currentState.djSession,active:true,playing:true,stopped:false,track:song.id,songId:song.id,trackUrl:song.url,trackTitle:song.title};currentState.djSession=session;io.emit("dj-session-control",{action:"play",track:song.id,trackUrl:song.url,trackTitle:song.title,session});}
-        io.emit("codeboogie-control",{action:"run",steps,random:false});
+        const defaultSong="8041_00fe4789aac3d36aa7e916be8c265c7c_Codeboogie_140bpm_withRAP_2";
+        const requestedSong=String(data.songId||defaultSong);
+        const allowedSongs=["8036_128804488e163a6aa6282a36f724b584_Codeboogie_120bpm","8039_5fb6d2a5738d04a3657c780dbf15c2ed_Codeboogie_130bpm",defaultSong];
+        const song=findMusicTrack(allowedSongs.includes(requestedSong)?requestedSong:defaultSong);
+        const style=["classic","footwork","party","arms"].includes(String(data.style||""))?String(data.style):"classic";
+        if(song){const session={...currentState.djSession,active:true,playing:true,stopped:false,track:song.id,songId:song.id,trackUrl:song.url,trackTitle:song.title};currentState.djSession=session;io.emit("dj-session-control",{action:"play",track:song.id,trackUrl:song.url,trackTitle:song.title,session});}
+        io.emit("codeboogie-control",{action:"run",steps,random:false,style});
         socket.emit("codeboogie-kiosk-status",{message:"Your coded dance is on the big screen!"});
     });
     socket.on("codeboogie-kiosk-request", () => {
