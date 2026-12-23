@@ -406,6 +406,10 @@ io.on("connection", (socket) => {
         for (const key of allowed) {
             if (Object.prototype.hasOwnProperty.call(data,key)) currentState[key]=data[key];
         }
+        currentState.screensaverEnabled = currentState.screensaverEnabled !== false;
+        currentState.screensaverDelay = Math.max(15, Math.min(600, Number(currentState.screensaverDelay) || 60));
+        if (!["aurora","midnight","sunset","orange"].includes(currentState.screensaverWallpaper)) currentState.screensaverWallpaper = "aurora";
+        currentState.screensaverSound = !!currentState.screensaverSound;
         io.emit("display-settings", currentState);
     });
 
