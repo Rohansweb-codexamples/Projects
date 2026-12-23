@@ -143,6 +143,7 @@ app.get("/health", (req, res) => {
 });
 
 let currentState = {
+    codeBoogieProgram: [],
     image: null,
     mediaQueue: [], mediaIndex: 0, mediaRepeat: true, imageDuration: 10, mediaPlaying: false, christmasCountdown: false, christmasDisplay: "countdown", elfBandInstruments: ["bass","drums","bell","guitar","synth","vox"], djSession: {active:false,playing:false,track:"mix87"}, christmasLights: true, christmasSnow: true, christmasTheme: "classic", christmasFormat: "all", christmasTarget: "2026-12-25", christmasTitle: "CHRISTMAS IS COMING", christmasGreeting: "", christmasGreetingVisible: false,
     audioLevel: 0,
