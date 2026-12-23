@@ -287,6 +287,23 @@ body.cast-locked{cursor:auto!important}body.cast-locked #status,body.cast-locked
 @media(max-width:650px){.lock-plant{transform:scale(.65);transform-origin:bottom left}.plant-right{transform:scaleX(-1) scale(.65);transform-origin:bottom right}.lock-face{transform:scale(.72)}.face-two{transform:scale(.72)}.cast-lock-card{padding:30px 22px}}
 @media(prefers-reduced-motion:reduce){.lock-orbit,.lock-shape,.lock-face,.lock-plant,#castLock:before,#castLock:after{animation:none!important}}
 </style>
+
+<style id="cast-3d-smiley-plants">
+/* Rounded, dimensional plant characters with glossy leaves and little faces. */
+.lock-plant{width:166px;height:270px;filter:drop-shadow(0 20px 18px #10072c66);animation:plantSway 7s ease-in-out infinite}
+.lock-plant b{left:80px;width:8px;height:164px;background:linear-gradient(90deg,#267e68,#a5f5c4 42%,#43a889 78%,#236e5d);box-shadow:inset 1px 0 2px #e1ffeb99}
+.lock-plant i{width:72px;height:35px;border-radius:100% 8% 100% 8%;background:radial-gradient(ellipse at 30% 22%,#e0ffe8 0 5%,transparent 32%),linear-gradient(145deg,#baffd8 0%,#61dfa9 42%,#168c72 100%);box-shadow:inset -5px -5px 9px #075e4c66,inset 3px 3px 7px #ffffff8c,0 8px 12px #080c2855}
+.lock-plant i:nth-child(1){left:9px;bottom:52px;transform:rotate(25deg)}.lock-plant i:nth-child(2){left:80px;bottom:86px;transform:rotate(-25deg) scaleX(-1)}.lock-plant i:nth-child(3){left:5px;bottom:128px;transform:rotate(24deg)}.lock-plant i:nth-child(4){left:80px;bottom:158px;transform:rotate(-27deg) scaleX(-1)}
+.lock-plant .plant-face{position:absolute;z-index:3;left:54px;bottom:76px;width:54px;height:48px;border-radius:46% 46% 48% 48%;background:radial-gradient(ellipse at 32% 22%,#fff7d7 0 7%,transparent 30%),linear-gradient(145deg,#ffe6ae,#ffb9a5 70%,#d77b91);box-shadow:inset -5px -6px 9px #a94d7255,inset 3px 3px 7px #fff9d9,0 7px 13px #160a3455;display:block}
+.lock-plant .plant-face span{position:absolute;top:17px;width:5px;height:8px;border-radius:50%;background:#4d315f;box-shadow:0 1px 1px #fff}
+.lock-plant .plant-face span:first-child{left:15px}.lock-plant .plant-face span:nth-child(2){right:15px}
+.lock-plant .plant-face strong{position:absolute;left:19px;top:25px;width:16px;height:9px;border-bottom:2.5px solid #75415d;border-radius:0 0 15px 15px}
+.lock-plant .plant-pot{position:absolute;z-index:4;left:51px;bottom:0;width:62px;height:54px;border-radius:8px 8px 23px 23px;background:linear-gradient(90deg,#8747b9,#d18be9 35%,#a65bd1 70%,#713b9f);box-shadow:inset 5px 0 8px #ffffff55,inset -7px -4px 9px #4a236b77,0 12px 17px #09051f77}
+.lock-plant .plant-pot:before{content:"";position:absolute;left:-5px;top:-6px;width:72px;height:14px;border-radius:50%;background:linear-gradient(180deg,#f1c5ff,#a967d3 65%,#713c9b);box-shadow:inset 0 3px 4px #fff9}
+.plant-right{animation-delay:-2.5s}
+#screensaver .ssInfo{box-shadow:0 20px 80px #0a032a55,inset 0 1px #ffffff28}
+@media(max-width:650px){.lock-plant{transform:scale(.62);transform-origin:bottom left}.plant-right{transform:scaleX(-1) scale(.62);transform-origin:bottom right}}
+</style>
 </head>
 <body>
 
@@ -470,17 +487,32 @@ function drawScreensaver(t){
   ss.fillStyle='#553477';ss.beginPath();ss.arc(-r*.34,-r*.12,2.2,0,Math.PI*2);ss.arc(r*.34,-r*.12,2.2,0,Math.PI*2);ss.fill();
   ss.strokeStyle='#553477';ss.lineWidth=2;ss.beginPath();ss.arc(0,r*.02,r*.38,.18,Math.PI-.18);ss.stroke();ss.restore();
  }
- // Decorative plants sway at the bottom corners.
+ // Glossy 3D potted plant friends, with shaded leaves and smiling faces.
  for(let side=0;side<2;side++){
-  const baseX=side===0?38:w-38,baseY=h+8;
-  ss.save();ss.translate(baseX,baseY);if(side)ss.scale(-1,1);
-  ss.strokeStyle='rgba(157,245,197,.65)';ss.fillStyle='rgba(123,226,173,.55)';ss.lineWidth=4;ss.lineCap='round';
-  ss.beginPath();ss.moveTo(0,0);ss.quadraticCurveTo(18,-h*.12,Math.sin(t*.001+side)*20,-h*.34);ss.stroke();
-  for(let j=0;j<5;j++){
-   const yy=-h*(.07+j*.052),xx=Math.sin(t*.001+side+j*.7)*10+j*3;
-   ss.save();ss.translate(xx,yy);ss.rotate(-.45+(j%2)*.9);
-   ss.beginPath();ss.ellipse(-13,0,20,8,0,0,Math.PI*2);ss.fill();ss.restore();
-  }
+  const x=side===0?Math.max(95,w*.085):w-Math.max(95,w*.085),base=h+12,scale=Math.max(.62,Math.min(1.05,h/850));
+  ss.save();ss.translate(x,base);if(side)ss.scale(-1,1);ss.scale(scale,scale);
+  const sway=Math.sin(t*.0012+side*1.8);
+  // Stems behind the leaves.
+  ss.lineCap='round';ss.lineWidth=8;ss.strokeStyle='#237f68';
+  ss.beginPath();ss.moveTo(0,0);ss.quadraticCurveTo(12,-105,Math.sin(t*.001+side)*18,-235);ss.stroke();
+  const leaf=(lx,ly,angle)=>{
+   ss.save();ss.translate(lx,ly);ss.rotate(angle+sway*.09);
+   const g=ss.createLinearGradient(-26,-14,25,17);g.addColorStop(0,'#d5ffe1');g.addColorStop(.28,'#75e7ac');g.addColorStop(.72,'#29ad83');g.addColorStop(1,'#116b5c');
+   ss.shadowColor='#090b2c88';ss.shadowBlur=13;ss.shadowOffsetY=7;ss.fillStyle=g;
+   ss.beginPath();ss.moveTo(0,0);ss.bezierCurveTo(-48,-43,-57,13,-3,21);ss.bezierCurveTo(25,23,37,7,0,0);ss.fill();
+   ss.shadowColor='transparent';ss.strokeStyle='#e3ffeb88';ss.lineWidth=2;ss.beginPath();ss.moveTo(-2,5);ss.quadraticCurveTo(-18,-3,-34,-8);ss.stroke();ss.restore();
+  };
+  leaf(-18,-72,-.45);leaf(17,-108,2.7);leaf(-22,-154,-.45);leaf(18,-190,2.7);leaf(0,-225,-1.2);
+  // A rounded terracotta-purple pot, shaded to look softly 3D.
+  const pot=ss.createLinearGradient(-34,0,36,0);pot.addColorStop(0,'#69369e');pot.addColorStop(.28,'#d18be9');pot.addColorStop(.62,'#a65bd1');pot.addColorStop(1,'#583080');
+  ss.shadowColor='#08031c99';ss.shadowBlur=22;ss.shadowOffsetY=8;ss.fillStyle=pot;
+  ss.beginPath();ss.moveTo(-31,-53);ss.lineTo(31,-53);ss.lineTo(24,-5);ss.quadraticCurveTo(0,10,-24,-5);ss.closePath();ss.fill();
+  ss.shadowColor='transparent';ss.fillStyle='#edbdff';ss.beginPath();ss.ellipse(0,-53,36,9,0,0,Math.PI*2);ss.fill();
+  // Plant's happy face on the front of the pot.
+  ss.fillStyle='#4c2c67';ss.beginPath();ss.arc(-11,-32,3,0,Math.PI*2);ss.arc(11,-32,3,0,Math.PI*2);ss.fill();
+  ss.strokeStyle='#63385f';ss.lineWidth=2.7;ss.beginPath();ss.arc(0,-30,9,.18,Math.PI-.18);ss.stroke();
+  // Glossy highlight.
+  ss.strokeStyle='#ffffff77';ss.lineWidth=3;ss.beginPath();ss.moveTo(-22,-43);ss.quadraticCurveTo(-18,-21,-15,-15);ss.stroke();
   ss.restore();
  }
  ssStars.forEach((p,i)=>{p.y-=p.v;if(p.y<0)p.y=1;ss.fillStyle='rgba(255,255,255,.65)';ss.beginPath();ss.arc(p.x*w,p.y*h,p.r,0,Math.PI*2);ss.fill()});
@@ -873,7 +905,7 @@ document.addEventListener('pointerup',e=>{
 (()=>{const root="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/codeboogie/";const screen=document.getElementById("codeBoogieDisplay"),caption=document.getElementById("cbCaption"),can={green:document.getElementById("cbGreen"),red:document.getElementById("cbRed")},ctx={green:can.green.getContext("2d"),red:can.red.getContext("2d")},cache={};const META={idle:{width:190,height:348,offsetX:481,offsetY:151,count:12},pointLeft:{width:194,height:345,offsetX:472,offsetY:154,count:48},pointRight:{width:240,height:345,offsetX:474,offsetY:154,count:48},stepLeft:{width:305,height:362,offsetX:396,offsetY:139,count:48},stepRight:{width:266,height:345,offsetX:478,offsetY:154,count:48},jump:{width:275,height:459,offsetX:441,offsetY:40,count:48},splits:{width:223,height:345,offsetX:443,offsetY:144,count:96},hip:{width:198,height:350,offsetX:468,offsetY:150,count:48}};const map={"left-arm":"pointLeft","right-arm":"pointRight","left-foot":"stepLeft","right-foot":"stepRight",jump:"jump",split:"splits",shake:"hip"};let token=0,raf=0,currentStyle="classic",freestyleMoves=["left-arm","right-arm","left-foot","right-foot","jump","split","shake","clap","floss","pony"];const danceStyles={classic:["left-arm","right-arm","left-foot","right-foot","jump","split","shake","clap","floss","pony"],footwork:["left-foot","right-foot","left-foot","right-foot","jump","left-foot","right-foot"],party:["jump","shake","clap","floss","pony","split","jump","clap"],arms:["left-arm","right-arm","left-arm","right-arm","shake","clap","floss"]};function get(c,m,f){const n=Math.floor(f/24),key=c+"/"+m+"_"+n;if(!cache[key]){cache[key]=new Image();cache[key].src=root+"img/steps/"+c+"/"+m+"_"+n+".png";}return cache[key]}function draw(c,m,f){const q=META[m]||META.idle,im=get(c,m,f),g=ctx[c];g.clearRect(0,0,622,578);if(im.complete&&im.naturalWidth){const sx=(f%24)*q.width,ox=q.offsetX-(1920*.6/2-311),oy=q.offsetY-(1080*.6/2-289);const scale=1.3,w=q.width*scale,h=q.height*scale;g.drawImage(im,sx,0,q.width,q.height,ox-(w-q.width)/2,oy-(h-q.height),w,h)}}const wait=ms=>new Promise(r=>setTimeout(r,ms));function waitForSprite(img){if(img.complete&&img.naturalWidth)return Promise.resolve();return new Promise(resolve=>{img.addEventListener("load",resolve,{once:true});img.addEventListener("error",resolve,{once:true});});}async function doStep(step,id){if(step&&typeof step==="object"&&step.repeat){for(let n=0;n<step.repeat;n++)for(const s of step.steps||[])await doStep(s,id);return;}const m=map[step]||"hip",count=META[m].count;caption.textContent=String(step).replace(/-/g," ").toUpperCase();const first=Math.floor(0/24),last=Math.floor((count-1)/24);const preload=[];for(const c of ["green","red"])for(let n=first;n<=last;n++)preload.push(waitForSprite(get(c,m,n*24)));await Promise.all(preload);if(id!==token)return;for(let f=0;f<count;f++){if(id!==token)return;draw("green",m,f);draw("red",m,f);await wait(1000/24);}}async function freestyle(){const id=++token,choices=danceStyles[currentStyle]||danceStyles.classic;while(id===token&&screen.classList.contains("show")){const step=choices[Math.floor(Math.random()*choices.length)];await doStep(step,id);}}async function idle(){const id=++token;screen.classList.add("show");caption.textContent="RESTING";for(const c of ["green","red"])draw(c,"idle",0);while(id===token&&screen.classList.contains("show")){for(let f=0;f<META.idle.count;f++){if(id!==token)return;draw("green","idle",f);draw("red","idle",f);await wait(1000/8);}}}async function run(steps,style){currentStyle=danceStyles[style]?style:"classic";const id=++token;screen.classList.add("show");for(const s of steps||[]){if(id!==token)return;await doStep(s,id);}if(id===token){caption.textContent="Freestyle";freestyle();}}window.codeBoogieReceive=d=>{if(!d)return;if(d.action==="idle"||d.action==="stop")idle();if(d.action==="run")run(d.steps||[],d.style);};window.dispatchEvent(new Event("codeboogie-ready"));})();
 </script>
 <div id="castLock" role="dialog" aria-modal="true" aria-label="TV display locked">
-<div class="lock-orbit orbit-one"></div><div class="lock-orbit orbit-two"></div><div class="lock-plant plant-left"><i></i><i></i><i></i><i></i><b></b></div><div class="lock-plant plant-right"><i></i><i></i><i></i><i></i><b></b></div><div class="lock-face face-one"><i></i><i></i><b></b></div><div class="lock-face face-two"><i></i><i></i><b></b></div><div class="lock-shape shape-one"></div><div class="lock-shape shape-two"></div>
+<div class="lock-orbit orbit-one"></div><div class="lock-orbit orbit-two"></div><div class="lock-plant plant-left"><i></i><i></i><i></i><i></i><b></b><em class="plant-face"><span></span><span></span><strong></strong></em><small class="plant-pot"></small></div><div class="lock-plant plant-right"><i></i><i></i><i></i><i></i><b></b><em class="plant-face"><span></span><span></span><strong></strong></em><small class="plant-pot"></small></div><div class="lock-face face-one"><i></i><i></i><b></b></div><div class="lock-face face-two"><i></i><i></i><b></b></div><div class="lock-shape shape-one"></div><div class="lock-shape shape-two"></div>
 <div class="cast-lock-card"><div class="cast-lock-mark" aria-hidden="true">C</div><div class="cast-lock-brand">CAST DISPLAY</div><div class="cast-lock-time" id="castLockTime">--:--</div><div class="cast-lock-date" id="castLockDate">Ready when you are</div><h1 class="cast-lock-title">This TV is locked</h1><p class="cast-lock-copy">Unlock the display to show the current Cast experience.</p><button class="cast-unlock" id="castUnlock" type="button">Unlock display</button><div class="cast-lock-foot">Use OK on your TV remote to continue</div></div></div>
 <script id="cast-lock-controller">
 (()=>{const overlay=document.getElementById("castLock"),button=document.getElementById("castUnlock"),time=document.getElementById("castLockTime"),date=document.getElementById("castLockDate"),preview=new URLSearchParams(location.search).get("preview")==="1";let locked=true;
