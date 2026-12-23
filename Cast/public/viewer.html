@@ -240,8 +240,7 @@ body.cast-locked{cursor:auto!important}body.cast-locked #status,body.cast-locked
 </style>
 
 <style id="cast-game-frame-overlay">
-#castGameFrame{position:fixed;inset:0;width:100%;height:100%;z-index:249;pointer-events:none;display:none;object-fit:fill}
-#castGameFrame.active{display:block}
+#castGameFrame{position:fixed;inset:0;width:100%;height:100%;z-index:9999;pointer-events:none;display:block;object-fit:fill}
 </style>
 
 <style id="cast-bingo-frame-content-fix">
@@ -804,16 +803,11 @@ clock();setInterval(clock,1000);render();})();
 </script>
 
 <script id="cast-game-frame-controller">
+/* The TV frame is always visible on the viewer itself, including while idle. */
 (()=>{
  const frame=document.getElementById("castGameFrame");
  if(!frame)return;
- const watched=["christmasCountdown","elfBandNative","discoBackdrop","halloweenScoreScreen","djSessionDisplay"];
- const active=()=>watched.some(id=>{const el=document.getElementById(id);return !!el&&el.classList.contains("show")&&getComputedStyle(el).display!=="none"});
- const sync=()=>frame.classList.toggle("active",active());
- const observer=new MutationObserver(sync);
- watched.forEach(id=>{const el=document.getElementById(id);if(el)observer.observe(el,{attributes:true,attributeFilter:["class","style"]})});
- observer.observe(document.body,{attributes:true,attributeFilter:["class"]});
- sync();
+ frame.classList.add("active");
 })();
 </script>
 </body>
