@@ -117,9 +117,28 @@ input::placeholder,textarea::placeholder{color:#aaa5c3!important}input[type=colo
   .app>nav .tab{min-height:33px;padding-top:6px!important;padding-bottom:6px!important}
 }
 </style>
-</head>
+<style id="cast-brand-wallpaper-theme">
+html,body{background:#17123d!important}
+body{background-image:linear-gradient(115deg,#17123d88,#30205a55),url("/cast-wallpaper.svg")!important;background-size:cover!important;background-position:center!important;background-attachment:fixed!important}
+.app{background:linear-gradient(145deg,#ffffffdc,#f5f2ffe8)!important;border:1px solid #ffffffb8!important;box-shadow:0 28px 90px #08051d66,inset 0 1px #fff!important}
+.app>header{background:linear-gradient(100deg,#ffffffd9,#f3f0ffcf)!important;border-bottom:1px solid #e8e2ff!important;backdrop-filter:blur(24px) saturate(150%)}
+.brand-lockup{display:flex;align-items:center;gap:11px;font-size:0!important}
+.brand-lockup img{width:54px;height:42px;object-fit:contain;filter:drop-shadow(0 5px 10px #7761d333)}
+.brand-lockup span{font-size:clamp(18px,2vw,25px);font-weight:900;letter-spacing:-.045em;color:#423477}
+.app>nav{background:linear-gradient(180deg,#f8f6ffed,#eeebffdf)!important;border-right:1px solid #e1daf8!important}
+.app>nav:before{color:#8d83b6!important}
+.app>nav .tab{background:#ffffffa8!important;border:1px solid #e9e3fa!important;color:#635b89!important;box-shadow:0 2px 8px #4c3b8410}
+.app>nav .tab:before{background:#9c8bdd!important}
+.app>nav .tab.active{background:linear-gradient(120deg,#7756dc,#5c7ce5)!important;color:white!important;border-color:#8976e8!important;box-shadow:0 8px 22px #6753ca40!important}
+.app>nav .tab.active:before{background:#fff!important}
+.tv-live-card,.tv-remote-card,.card{background:linear-gradient(145deg,#ffffffed,#f5f2ffed)!important;border:1px solid #fff!important;box-shadow:0 14px 38px #31205b14,inset 0 1px #fff!important}
+.btn{background:linear-gradient(135deg,#7959df,#587de5)!important;border-color:#806be0!important;box-shadow:0 5px 14px #6551c52a!important}
+.btn.alt{background:#f0edff!important;color:#5d4fa2!important}
+.btn.danger{background:linear-gradient(135deg,#e36b91,#bd5486)!important}
+@media(max-width:760px){.brand-lockup img{width:43px;height:34px}.brand-lockup span{font-size:16px}}
+</style></head>
 <body><div class="app">
-<header><div><div class="brand">Rohans Web TV Control Centre</div><div class="sub">Interactive tablet controller</div></div><div class="status"><a class="pill" href="/jambandkiosk.html" style="text-decoration:none;color:#111">Jam Band Kiosk</a><a class="pill" href="#music" id="openMusicTab" style="text-decoration:none;color:#111">Music Library</a><span class="pill" id="connection">Connecting</span><span class="pill" id="tv">TV Offline</span></div></header>
+<header><div><div class="brand brand-lockup"><img src="/cast-logo.svg" alt="Cast logo"><span>Cast Control</span></div><div class="sub">Your TV, beautifully in control</div></div><div class="status"><a class="pill" href="/jambandkiosk.html" style="text-decoration:none;color:#111">Jam Band Kiosk</a><a class="pill" href="#music" id="openMusicTab" style="text-decoration:none;color:#111">Music Library</a><span class="pill" id="connection">Connecting</span><span class="pill" id="tv">TV Offline</span></div></header>
 <nav><button class="tab active" data-page="tvControl">TV Control</button><button class="tab" data-page="display">Effects</button><button class="tab" data-page="lightEngine">Lights</button><button class="tab" data-page="colour">Colours</button><button class="tab" data-page="picture">Picture</button><button class="tab" data-page="presets">Scenes</button><button class="tab" data-page="messages">Messages</button><button class="tab" data-page="christmas">Christmas</button><button class="tab" data-page="music">Music Library</button><button class="tab" data-page="codeboogie">Code Boogie</button><button class="tab" data-page="timer">Timer</button><button class="tab" data-page="disco">Disco</button><button class="tab" data-page="admin">Admin</button><button class="tab" data-page="bingo">Bingo</button><button class="tab" data-page="musicQuiz">Christmas Song Quiz</button></nav>
 <main>
 <section id="display" class="page display active">
