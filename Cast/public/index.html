@@ -2,6 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rohans Web TV Control</title>
+<meta name="theme-color" content="#735bd4">
+<meta name="msapplication-navbutton-color" content="#735bd4">
 
 <style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}body{font-family:Arial,sans-serif;color:#111;background:linear-gradient(120deg,#ffd600,#ff7a00,#ff1744,#7c4dff,#00b8ff,#00e676);background-size:500% 500%;animation:bg 16s ease infinite;padding:10px}
@@ -169,6 +171,8 @@ input,select,textarea{accent-color:#6553c8}
 .preview{border-radius:10px!important}
 @media(max-width:900px){body{padding:8px!important}.app{height:calc(100dvh - 16px)!important;grid-template-columns:174px minmax(0,1fr)!important;grid-template-rows:66px minmax(0,1fr) 24px!important}.app>main{padding:12px!important}.app>header{padding:0 14px!important}.brand-lockup img{width:36px!important;height:36px!important}.brand-lockup span{font-size:18px!important}}
 @media(max-width:600px){.app{grid-template-columns:142px minmax(0,1fr)!important}.app>nav{padding:12px 7px!important}.app>nav .tab{font-size:10px!important;padding:0 7px!important}.app>nav .tab:before{margin-right:7px!important}.app>header .status .pill:first-child{display:none}.app>header .status{gap:4px!important}.app>header .pill{font-size:9px!important;padding:6px!important}.brand-lockup span{font-size:15px!important}.brand-lockup img{width:30px!important;height:30px!important}.sub{display:none!important}}
+.brand-lockup img{width:180px!important;height:56px!important;max-width:30vw;object-fit:contain!important;filter:none!important}
+@media(max-width:700px){.brand-lockup img{width:145px!important;height:46px!important;max-width:42vw}}
 </style><link rel="icon" type="image/svg+xml" href="/cast-favicon.svg"></head>
 <body><div class="app">
 <header><div><div class="brand brand-lockup"><img src="/cast-logo.svg" alt="Cast logo"><span>Cast Control</span></div><div class="sub">Your TV, beautifully in control</div></div><div class="status"><a class="pill" href="/jambandkiosk.html" style="text-decoration:none;color:#111">Jam Band Kiosk</a><a class="pill" href="#music" id="openMusicTab" style="text-decoration:none;color:#111">Music Library</a><span class="pill" id="connection">Connecting</span><span class="pill" id="tv">TV Offline</span></div></header>
