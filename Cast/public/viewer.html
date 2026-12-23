@@ -715,7 +715,7 @@ document.addEventListener('pointerup',e=>{
 (()=> {
  const $=id=>document.getElementById(id),os=$("roOS"),app=$("roAppWindow"),body=$("roAppBody"),grid=$("roAppGrid"),lock=$("roLock"),reopen=$("roOSReopen");
  let locked=false,activeApp="",boardCanvas=null,boardCtx=null,drawing=false,lastPoint=null,boardHistory=[],boardMode="pen";
- const routes={music:"/music.html",code:"/codeboogiekiosk.html",band:"/jambandkiosk.html",bingo:"/bingo.html",media:"/index.html#picture"};
+ const routes={music:"/index.html#music",code:"/codeboogiekiosk.html",band:"/jambandkiosk.html",bingo:"/bingo.html",media:"/index.html#picture"};
  const titles={whiteboard:"Promethean Whiteboard",music:"Music",code:"Code Boogie",band:"Elf Jam Band",bingo:"Bingo",media:"Media Library",settings:"Settings"};
  function clock(){const d=new Date(),time=d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});$("roHomeClock").textContent=time;$("roLockClock").textContent=time;$("roLockDate").textContent=d.toLocaleDateString([], {weekday:"long",day:"numeric",month:"long",year:"numeric"});}
  clock();setInterval(clock,1000);
