@@ -218,7 +218,7 @@ io.on("connection", (socket) => {
             socket.emit("bingo-state", currentState);
             socket.emit("controller-initial-state", currentState);
         } else if(role==="music-controller"){socket.role="music-controller";socket.emit("music-game-state",musicPublicState());socket.emit("music-library",christmasSongs.map(({id,title,options,correctIndex,url,filename})=>({id,title,options,correctIndex,url,filename})))}
-        else if(role==="music-player"){socket.role="music-player"}
+        else if(role==="music-player"){socket.role="music-player"}\n        else if(role==="codeboogie-kiosk"){socket.role="codeboogie-kiosk"}
         else if (role === "viewer") {
             socket.role = "viewer";
             viewers++;
@@ -304,6 +304,34 @@ io.on("connection", (socket) => {
         io.emit("elf-band-control", { action, instrument: allowed.includes(data.instrument) ? data.instrument : null, instruments });
     });
     
+    socket.on("codeboogie-control", (data) => {
+        if (socket.role !== "controller" || !data || typeof data !== "object") return;
+        const allowed = ["left-arm","right-arm","left-foot","right-foot","jump","split","shake","clap","floss","pony"];
+        const clean = (items, depth=0) => {
+            if (!Array.isArray(items) || depth>2) return [];
+            return items.slice(0,24).map(item => {
+                if (typeof item === "string" && allowed.includes(item)) return item;
+                if (item && typeof item === "object" && Number.isInteger(Number(item.repeat)) && Number(item.repeat)>=2 && Number(item.repeat)<=5) return {repeat:Number(item.repeat),steps:clean(item.steps,depth+1)};
+                return null;
+            }).filter(Boolean);
+        };
+        const action=String(data.action||"");
+        if(action==="stop"){io.emit("codeboogie-control",{action:"stop"});return;}
+        if(action!=="run")return;
+        const steps=clean(data.steps);
+        if(!steps.length)return;
+        currentState.codeBoogieProgram=steps;
+        io.emit("codeboogie-control",{action:"run",steps,random:!!data.random});
+    });
+    socket.on("codeboogie-kiosk-request", () => {
+        if(socket.role!=="codeboogie-kiosk")return;
+        if(Array.isArray(currentState.codeBoogieProgram)&&currentState.codeBoogieProgram.length){
+            io.emit("codeboogie-control",{action:"run",steps:currentState.codeBoogieProgram,random:false});
+        }else{
+            socket.emit("codeboogie-kiosk-status",{message:"The host has not sent a dance routine yet."});
+        }
+    });
+
     socket.on("dj-session-control", (data) => {
         if (socket.role !== "controller" || !data || typeof data !== "object") return;
         const allowedActions = ["show","play","play-audio","pause","stop","hide","select"];
