@@ -164,6 +164,10 @@ let currentState = {
     announcement: "",
     announcementVisible: false,
     screensaver: false,
+    screensaverEnabled: true,
+    screensaverDelay: 60,
+    screensaverWallpaper: "aurora",
+    screensaverSound: false,
     timerMode: "none",
     timerRunning: false,
     timerDuration: 0,
@@ -397,7 +401,7 @@ io.on("connection", (socket) => {
     });
     socket.on("display-settings", (data) => {
         if (socket.role !== "controller" || !data || typeof data !== "object") return;
-        const allowed = ["mediaQueue","mediaIndex","mediaRepeat","imageDuration","imageMode","mediaPlaying","christmasCountdown","christmasDisplay","elfBandInstruments","djSession","christmasLights","christmasSnow","christmasTheme","christmasFormat","christmasTarget","christmasTitle","christmasGreeting","christmasGreetingVisible","mode","auto","speed","intensity","brightness","color","effect","audioReactive","lights","beamEnabled","beamColor","beamBrightness","beamSpeed","beamCount","beamWidth","beamMotion","strobeEnabled","message","messageVisible","announcement","announcementVisible","screensaver","timerMode","timerRunning","timerDuration","timerStartedAt","timerElapsed","halloweenActive","halloweenScores","halloweenSides","halloweenNames","bingoActive","bingoNumber","bingoCalled","bingoWinner","bingoWinnerType","bingoRound","bingoLastCall"];
+        const allowed = ["mediaQueue","mediaIndex","mediaRepeat","imageDuration","imageMode","mediaPlaying","christmasCountdown","christmasDisplay","elfBandInstruments","djSession","christmasLights","christmasSnow","christmasTheme","christmasFormat","christmasTarget","christmasTitle","christmasGreeting","christmasGreetingVisible","mode","auto","speed","intensity","brightness","color","effect","audioReactive","lights","beamEnabled","beamColor","beamBrightness","beamSpeed","beamCount","beamWidth","beamMotion","strobeEnabled","message","messageVisible","announcement","announcementVisible","screensaver","screensaverEnabled","screensaverDelay","screensaverWallpaper","screensaverSound","timerMode","timerRunning","timerDuration","timerStartedAt","timerElapsed","halloweenActive","halloweenScores","halloweenSides","halloweenNames","bingoActive","bingoNumber","bingoCalled","bingoWinner","bingoWinnerType","bingoRound","bingoLastCall"];
         for (const key of allowed) {
             if (Object.prototype.hasOwnProperty.call(data,key)) currentState[key]=data[key];
         }
