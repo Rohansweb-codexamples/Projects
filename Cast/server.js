@@ -221,6 +221,7 @@ io.on("connection", (socket) => {
         } else if(role==="music-controller"){socket.role="music-controller";socket.emit("music-game-state",musicPublicState());socket.emit("music-library",christmasSongs.map(({id,title,options,correctIndex,url,filename})=>({id,title,options,correctIndex,url,filename})))}
         else if(role==="music-player"){socket.role="music-player"}
         else if(role==="codeboogie-kiosk"){socket.role="codeboogie-kiosk"}
+        else if(role==="band-kiosk"){socket.role="band-kiosk";socket.emit("controller-initial-state",currentState)}
         else if (role === "viewer") {
             socket.role = "viewer";
             viewers++;
@@ -283,10 +284,11 @@ io.on("connection", (socket) => {
     });
 
     socket.on("elf-band-control", (data) => {
-        if (socket.role !== "controller" || !data || typeof data !== "object") return;
+        if (!["controller","band-kiosk"].includes(socket.role) || !data || typeof data !== "object") return;
         const allowed = ["bass","drums","bell","guitar","synth","sax","boombox","rap","tamb","vox","xylo"];
         const allowedActions = ["show","set-band","start","stop","hide","clear","trumpet","toggle-instrument"];
         const action = String(data.action || "");
+        if (socket.role === "band-kiosk" && action !== "toggle-instrument") return;
         if (!allowedActions.includes(action)) return;
         let instruments = Array.isArray(currentState.elfBandInstruments)
             ? currentState.elfBandInstruments.filter(id => allowed.includes(id)).slice(0,6)
