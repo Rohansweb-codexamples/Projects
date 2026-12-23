@@ -336,7 +336,7 @@ io.on("connection", (socket) => {
         const steps=clean(data.steps);
         if(!steps.length){socket.emit("codeboogie-kiosk-status",{message:"Add some valid dance blocks first."});return;}
         currentState.codeBoogieProgram=steps;
-        if(currentState.djSession?.track){const song=findMusicTrack(currentState.djSession.track);if(song){const session={...currentState.djSession,active:true,playing:true,stopped:false,track:song.id,songId:song.id,trackUrl:song.url,trackTitle:song.title};currentState.djSession=session;io.emit("dj-session-control",{action:"play",track:song.id,trackUrl:song.url,trackTitle:song.title,session});}}
+        const song=findMusicTrack(currentState.djSession?.track)||findMusicTrack("8041_00fe4789aac3d36aa7e916be8c265c7c_Codeboogie_140bpm_withRAP_2");if(song){const session={...currentState.djSession,active:true,playing:true,stopped:false,track:song.id,songId:song.id,trackUrl:song.url,trackTitle:song.title};currentState.djSession=session;io.emit("dj-session-control",{action:"play",track:song.id,trackUrl:song.url,trackTitle:song.title,session});}
         io.emit("codeboogie-control",{action:"run",steps,random:false});
         socket.emit("codeboogie-kiosk-status",{message:"Your coded dance is on the big screen!"});
     });
