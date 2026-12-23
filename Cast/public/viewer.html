@@ -183,6 +183,13 @@ body.display-only .stage-caption,body.display-only .stage-empty{display:none!imp
 body.cast-locked{cursor:auto!important}body.cast-locked #status,body.cast-locked #clock,body.cast-locked #mode,body.cast-locked #hint{visibility:hidden}body.cast-locked #scene{filter:blur(8px);transform:scale(1.025)}
 @media(max-width:600px){.cast-lock-card{border-radius:25px;padding:30px 22px}.cast-lock-date{margin-bottom:23px}}
 </style>
+<style id="shared-purple-lock-fix">
+/* The legacy branded lock card must never cover the shared TV wallpaper. */
+#castLock{display:none!important}
+#screensaver[data-wallpaper="aurora"]{background:radial-gradient(ellipse at 18% 18%,#b46cff 0,transparent 38%),radial-gradient(ellipse at 82% 78%,#5b4bff 0,transparent 44%),radial-gradient(ellipse at 50% 110%,#d04dff 0,transparent 48%),linear-gradient(135deg,#160b35 0%,#28105a 48%,#101d4a 100%)}
+#screensaver .ssInfo{text-shadow:0 0 28px #bd8cffaa,0 8px 38px #09051f}
+</style>
+
 <link rel="icon" type="image/svg+xml" href="/cast-favicon.svg"><style>
 #screensaver .ssInfo{pointer-events:none}
 #screensaver[data-wallpaper="aurora"]{background:radial-gradient(ellipse at 16% 18%,#6d5ce7 0,transparent 40%),radial-gradient(ellipse at 84% 76%,#1a9db0 0,transparent 42%),linear-gradient(135deg,#070c20,#141b45 58%,#071e2b)}
