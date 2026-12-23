@@ -15,82 +15,54 @@ main{min-height:0;overflow:hidden;padding:10px 12px}.page{height:100%;display:no
 @media(max-width:1100px){.display{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto}.display .big{grid-column:1/-1;grid-row:auto;min-height:230px}.page.two.active{grid-template-columns:1fr 1fr}.nav{overflow-x:auto}}
 @media(max-width:720px){body{padding:6px}.app{height:calc(100vh - 12px);border-radius:16px}header{padding:9px 11px}.brand{font-size:18px}.sub{display:none}.status .pill{padding:6px 8px}.tab{min-width:110px;padding:9px 8px}.page.two.active,.display{grid-template-columns:1fr}.display .big{grid-column:auto}.card{padding:10px}.preview{min-height:200px}.palette{grid-template-columns:repeat(4,1fr)}}
 @media(max-height:650px){header{padding:7px 12px}.brand{font-size:18px}.sub{display:none}.card{padding:9px}.tab{padding:7px}.btn{padding:7px}.slider{margin:5px 0}}
-</style><style id="rohanos-control-glass">
-/* Glassmorphism redesign for the full Rohans Web TV control centre */
-html,body{background:#11182b!important;color:#f6f7ff!important}
-body{padding:clamp(8px,1.5vw,20px)!important;background:radial-gradient(ellipse at 8% 5%,#ff8b3d66,transparent 30%),radial-gradient(ellipse at 90% 4%,#8b7aff66,transparent 32%),radial-gradient(ellipse at 55% 100%,#36b8cf33,transparent 40%),linear-gradient(135deg,#101729,#17152b 55%,#101d2d)!important;animation:none!important}
-.app{width:100%;max-width:1700px;height:calc(100dvh - clamp(16px,3vw,40px));background:linear-gradient(145deg,#ffffff1c,#ffffff08)!important;border:1px solid #ffffff30!important;border-radius:28px!important;box-shadow:0 28px 90px #0007,inset 0 1px #ffffff26!important;backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);grid-template-rows:auto auto minmax(0,1fr) auto!important}
-header{padding:clamp(13px,1.7vw,22px) clamp(16px,2vw,28px)!important}
-.brand{color:#fff;font-size:clamp(19px,2vw,27px)!important;letter-spacing:-.04em}
-.sub{color:#bdc7df;opacity:1!important;margin-top:4px}
-.status{align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.pill{color:#e9edff!important;background:#ffffff13!important;border:1px solid #ffffff26;padding:9px 13px!important;backdrop-filter:blur(16px)}
-.pill.ok{background:#1d9a6b55!important;border-color:#4fe2ae77!important}
-nav{padding:0 clamp(12px,1.5vw,20px) 12px!important;gap:8px!important;scrollbar-width:none}
-.tab{min-width:fit-content!important;border:1px solid #ffffff20!important;border-radius:14px!important;padding:11px 15px!important;background:#ffffff0d!important;color:#dce3f6!important;font-size:12px!important;transition:.18s}
-.tab:hover,.tab:focus-visible{background:#ffffff1d!important;outline:2px solid #ffb16f!important;outline-offset:2px}
-.tab.active{background:linear-gradient(135deg,#ffad59,#ff714f)!important;color:#24182a!important;border-color:#ffd2a3!important;box-shadow:0 8px 24px #ff8b3d35}
-main{padding:12px clamp(12px,1.5vw,20px)!important;min-height:0!important}
-.page{scrollbar-width:thin;scrollbar-color:#ffffff35 transparent}
-.card{background:linear-gradient(145deg,#ffffff18,#ffffff09)!important;border:1px solid #ffffff25!important;border-radius:22px!important;padding:clamp(13px,1.5vw,20px)!important;box-shadow:inset 0 1px #ffffff1c,0 14px 35px #0002!important;backdrop-filter:blur(20px);color:#f5f6ff}
-.card h2{color:#fff!important;font-size:15px!important;letter-spacing:-.02em}
-.preview{border:1px solid #ffffff26;box-shadow:inset 0 0 35px #0007}
-.btn{border:1px solid #ffffff1f!important;border-radius:13px!important;padding:11px 12px!important;background:linear-gradient(145deg,#303b59,#20283d)!important;color:#f8f9ff!important;font-size:12px!important;transition:transform .15s,filter .15s}
-.btn:hover,.btn:focus-visible{filter:brightness(1.2);transform:translateY(-1px);outline:2px solid #ffb16f!important;outline-offset:2px}
-.btn.active{background:linear-gradient(135deg,#ffb45e,#fa6d57)!important;color:#21182a!important}
-.btn.alt{background:#ffffff12!important;color:#fff!important;border-color:#ffffff30!important}
-.btn.danger{background:linear-gradient(135deg,#c74363,#8d274d)!important;color:#fff!important}
-.toggle{background:#ffffff10!important;border:1px solid #ffffff16!important;border-radius:13px!important;color:#e8edff!important;padding:10px 12px!important}
-.toggle input{accent-color:#ff9b55}
-.slider label{color:#e2e7f7!important}.slider input{accent-color:#ff9b55}
-.xmas-card{background:linear-gradient(145deg,#ffffff1d,#ffffff09)!important;border:1px solid #ffffff2a!important}
-.xmas-card h2{color:#fff!important}
-input:not([type=range]):not([type=checkbox]):not([type=color]),select,textarea{background:#ffffff12!important;color:#fff!important;border:1px solid #ffffff30!important;border-radius:12px!important}
-input::placeholder,textarea::placeholder{color:#c1c9dd!important}
-input[type=color]{border-radius:10px}
-.palette button{border:1px solid #ffffff35!important;border-radius:12px!important}
-.footer{color:#aeb9d3!important;opacity:1!important}
-@media(max-width:720px){.app{height:calc(100dvh - 12px)!important;border-radius:20px!important}header{align-items:flex-start}.status{max-width:48%}.tab{padding:9px 12px!important}.card{border-radius:17px!important}}
-@media(max-height:700px){header{padding:9px 16px!important}.tab{padding:8px 12px!important}.card{padding:10px!important}.btn{padding:8px 10px!important}}
 </style>
-<style id="rohanos-fluent-control">
-:root{color-scheme:dark}
-html,body{background:#0b1424!important;color:#f7f8ff!important}
-body{padding:clamp(6px,1.1vw,16px)!important;background:radial-gradient(ellipse at 12% 0%,#ff9d4a35,transparent 32%),radial-gradient(ellipse at 88% 8%,#6d8cff3a,transparent 34%),radial-gradient(ellipse at 55% 100%,#32c6d733,transparent 42%),linear-gradient(135deg,#0a1424,#111b31 52%,#11172b)!important;animation:none!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important}
-.app{height:calc(100dvh - clamp(12px,2.2vw,32px))!important;max-width:1800px!important;border:1px solid #ffffff24!important;border-radius:30px!important;background:linear-gradient(145deg,#17243bdc,#111b30e8)!important;box-shadow:0 30px 100px #0008,inset 0 1px #ffffff20!important;backdrop-filter:blur(34px) saturate(145%)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important}
-header{padding:clamp(13px,1.5vw,22px) clamp(16px,2vw,30px)!important}
-.brand{font-family:"Segoe UI",Inter,sans-serif!important;font-size:clamp(20px,2vw,29px)!important;letter-spacing:-.055em;color:#fff}
-.brand:before{content:"R";display:inline-grid;place-items:center;width:35px;height:35px;margin-right:11px;border-radius:12px;background:linear-gradient(145deg,#ffb45e,#f06b50 55%,#9a82ff);font-size:19px;vertical-align:middle;box-shadow:0 8px 24px #ff8a3d44}
-.sub{color:#aebedb!important;opacity:1!important;padding-left:47px;font-size:12px}
-.status{gap:8px;align-items:center}.pill{color:#e8efff!important;background:#ffffff0d!important;border:1px solid #ffffff24!important;border-radius:13px!important;padding:9px 12px!important;backdrop-filter:blur(18px);text-decoration:none!important}.pill.ok{background:#1b9b7550!important;border-color:#4be0ae66!important}
-nav{padding:0 clamp(12px,1.5vw,22px) 12px!important;gap:7px!important;scrollbar-width:none}
-.tab{min-width:fit-content!important;padding:10px 14px!important;border-radius:13px!important;background:#ffffff0a!important;border:1px solid #ffffff1c!important;color:#cbd6ec!important;font:700 12px "Segoe UI",Arial!important;transition:.18s}
-.tab:before{content:"";display:inline-block;width:6px;height:6px;margin:0 8px 1px 0;border-radius:50%;background:#8e9dbb;vertical-align:middle}
-.tab.active{background:linear-gradient(135deg,#ffb15b,#f47a54)!important;border-color:#ffd3a0!important;color:#251b2b!important;box-shadow:0 7px 22px #ff9c4a35!important}.tab.active:before{background:#fff}
-.tab:hover,.tab:focus-visible{outline:2px solid #ffc28a!important;outline-offset:2px;background:#ffffff18!important}
-main{padding:clamp(10px,1.2vw,18px) clamp(12px,1.5vw,22px)!important;min-height:0!important}
-.page{scrollbar-width:thin;scrollbar-color:#ffffff30 transparent}
-.card{background:linear-gradient(145deg,#ffffff15,#ffffff08)!important;border:1px solid #ffffff22!important;border-radius:22px!important;padding:clamp(13px,1.4vw,20px)!important;color:#f5f7ff!important;box-shadow:inset 0 1px #ffffff1b,0 16px 36px #0002!important;backdrop-filter:blur(22px) saturate(130%)!important}
-.card h2{color:#fff!important;font:750 15px "Segoe UI",Arial!important;letter-spacing:-.025em}
-.preview{border:1px solid #ffffff30!important;border-radius:18px!important;box-shadow:inset 0 0 45px #0008!important}
-.btn{font:750 12px "Segoe UI",Arial!important;border-radius:13px!important;padding:11px 12px!important;background:linear-gradient(145deg,#293956,#1c2940)!important;border:1px solid #ffffff22!important;color:#f8faff!important;transition:filter .16s,transform .16s}
-.btn:hover,.btn:focus-visible{filter:brightness(1.22);transform:translateY(-1px);outline:2px solid #ffc18b!important;outline-offset:2px}
-.btn.active{background:linear-gradient(135deg,#ffb65f,#f17854)!important;color:#251b2b!important}.btn.alt{background:#ffffff10!important;border-color:#ffffff28!important;color:#fff!important}.btn.danger{background:linear-gradient(135deg,#cb4564,#8b294c)!important}
-.toggle{background:#ffffff0c!important;border:1px solid #ffffff17!important;border-radius:13px!important;color:#e7edfc!important;padding:10px 12px!important}
-.toggle input{accent-color:#ffad5b}.slider label{color:#e5eafa!important}.slider input{accent-color:#ffad5b}
-.xmas-card{background:linear-gradient(145deg,#ffffff17,#ffffff08)!important;border:1px solid #ffffff28!important}.xmas-card h2{color:#fff!important}
-input:not([type=range]):not([type=checkbox]):not([type=color]),select,textarea{background:#ffffff10!important;color:#f8faff!important;border:1px solid #ffffff2b!important;border-radius:12px!important}
-input::placeholder,textarea::placeholder{color:#aebbd4!important}option{background:#17243b;color:#fff}
-.palette button{border:1px solid #ffffff35!important;border-radius:12px!important}
-.footer{color:#aebbd4!important;opacity:1!important}
-#picture.page.active,#colour.page.active,#presets.page.active{overflow:auto}
-@media(max-width:900px){.app{border-radius:22px!important}nav{overflow-x:auto}.display{grid-template-columns:1fr 1fr!important;grid-template-rows:minmax(180px,1.1fr) minmax(0,1fr) minmax(0,1fr)!important}.display .big{grid-column:1/-1;grid-row:auto;min-height:0}.preview{min-height:0;height:100%}}
-@media(max-width:620px){body{padding:5px!important}.app{height:calc(100dvh - 10px)!important;border-radius:17px!important}header{padding:9px 11px!important}.brand{font-size:17px!important}.brand:before{width:28px;height:28px;margin-right:7px}.sub{display:none}.status .pill{padding:6px 8px!important;font-size:10px}.tab{padding:8px 10px!important;font-size:11px!important}.display{grid-template-columns:1fr 1fr!important;grid-template-rows:minmax(150px,1fr) minmax(0,1fr) minmax(0,1fr)!important;gap:7px}.display .big{grid-column:1/-1}.card{padding:9px!important;border-radius:15px!important}.card h2{font-size:12px!important;margin-bottom:7px}.btn{padding:8px 7px!important;font-size:10px!important}.toggle{padding:7px!important;font-size:10px!important}.controls{gap:5px}}
-@media(max-height:650px){header{padding:7px 14px!important}.sub{display:none}.tab{padding:7px 10px!important}.card{padding:9px!important}.btn{padding:7px 8px!important}.slider{margin:4px 0}}
-</style></head>
+<style id="cast-white-purple-glass">
+:root{color-scheme:light}html,body{background:#f0efff!important;color:#302d55!important}
+body{padding:clamp(7px,1.2vw,16px)!important;background:radial-gradient(ellipse at 12% 0%,#d9d0ff 0,transparent 34%),radial-gradient(ellipse at 90% 8%,#d4e4ff 0,transparent 34%),linear-gradient(135deg,#f7f5ff,#eeedff 55%,#f5f8ff)!important;animation:none!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important}
+.app{width:100%;max-width:1800px;height:calc(100dvh - clamp(14px,2.4vw,32px))!important;border:1px solid #fff!important;border-radius:27px!important;background:#ffffffc9!important;box-shadow:0 24px 80px #6557a51c,inset 0 1px #fff!important;backdrop-filter:blur(30px) saturate(140%)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important}
+header{padding:clamp(12px,1.5vw,21px) clamp(15px,2vw,28px)!important}.brand{font-size:clamp(19px,2vw,27px)!important;letter-spacing:-.045em;color:#332d61!important}
+.brand:before{content:"";display:inline-block;width:13px;height:13px;margin-right:11px;border-radius:5px;background:linear-gradient(145deg,#9a7cf2,#688de8);box-shadow:0 0 0 6px #8c7be51c;vertical-align:2px}
+.sub{color:#8580a7!important;opacity:1!important;margin-top:4px}.status{gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.pill{color:#625c8d!important;background:#fff9!important;border:1px solid #e7e2fb!important;border-radius:12px!important;padding:8px 11px!important;backdrop-filter:blur(16px);text-decoration:none!important}.pill.ok{background:#e5f8ee!important;border-color:#c6eed7!important;color:#347a58!important}
+nav{padding:0 clamp(11px,1.5vw,20px) 11px!important;gap:7px!important;scrollbar-width:thin;scrollbar-color:#d5cdf8 transparent}
+.tab{min-width:fit-content!important;padding:10px 14px!important;border-radius:13px!important;background:#fff9!important;border:1px solid #e8e4f7!important;color:#66618c!important;font:750 12px "Segoe UI",Arial!important;transition:background .16s,transform .16s,box-shadow .16s}
+.tab:before{content:"";display:inline-block;width:6px;height:6px;margin:0 8px 1px 0;border-radius:50%;background:#aaa3d2;vertical-align:middle}
+.tab.active{background:linear-gradient(135deg,#8f75ee,#6d80e5)!important;border-color:#8c7aeb!important;color:white!important;box-shadow:0 7px 20px #796ce333!important}.tab.active:before{background:#fff}
+.tab:hover,.tab:focus-visible{outline:2px solid #9d8af1!important;outline-offset:2px;background:#f1efff!important;color:#554b9b!important}
+main{padding:clamp(10px,1.5vw,19px)!important;min-height:0!important}.page{scrollbar-width:thin;scrollbar-color:#d8d1f2 transparent}
+.card{background:linear-gradient(145deg,#ffffffed,#faf9ffdc)!important;border:1px solid #fff!important;border-radius:20px!important;padding:clamp(12px,1.4vw,18px)!important;box-shadow:0 12px 32px #6156a20c,inset 0 1px #fff!important;backdrop-filter:blur(20px);color:#34305d}
+.card h2{color:#423b73!important;font-size:15px!important;letter-spacing:-.02em}.preview{border:1px solid #ddd7f4;box-shadow:inset 0 0 35px #20184933}
+.btn{border:1px solid #e5e0f8!important;border-radius:12px!important;padding:10px 11px!important;background:linear-gradient(145deg,#8b73eb,#6c7fe2)!important;color:#fff!important;font-size:12px!important;box-shadow:0 5px 14px #7768d31b!important;transition:transform .15s,filter .15s}
+.btn:hover,.btn:focus-visible{filter:brightness(1.04);transform:translateY(-1px);outline:2px solid #9b88f0!important;outline-offset:2px}.btn.active{background:linear-gradient(135deg,#6653ce,#4f74d4)!important;color:#fff!important}
+.btn.alt{background:#f4f2ff!important;color:#5c5590!important;border-color:#e4def8!important;box-shadow:none!important}.btn.danger{background:linear-gradient(135deg,#db668d,#bd527e)!important;color:#fff!important}
+.toggle{background:#f7f5ff!important;border:1px solid #ece8fa!important;border-radius:12px!important;color:#555078!important;padding:9px 11px!important}.toggle input{accent-color:#7967df}
+.slider label{color:#5d5783!important}.slider input{accent-color:#7967df}.xmas-card{background:linear-gradient(145deg,#fff,#f5f2ff)!important;border:1px solid #e7e0fa!important}.xmas-card h2{color:#554b91!important}
+input:not([type=range]):not([type=checkbox]):not([type=color]),select,textarea{background:#fff!important;color:#3e3965!important;border:1px solid #e4e0f2!important;border-radius:11px!important}
+input::placeholder,textarea::placeholder{color:#aaa5c3!important}input[type=color]{border-radius:10px}.palette button{border:1px solid #fff!important;border-radius:12px!important;box-shadow:0 3px 8px #55448c18}.footer{color:#9993b6!important;opacity:1!important}
+#tvControl{height:100%;min-height:0;overflow:hidden}#tvControl.active{display:grid!important;grid-template-columns:minmax(0,1.55fr) minmax(270px,.72fr);gap:14px;align-items:stretch}
+.tv-live-card,.tv-remote-card{min-width:0;min-height:0;background:linear-gradient(145deg,#ffffffed,#f9f8ff)!important;border:1px solid #fff;border-radius:22px;padding:clamp(13px,1.5vw,20px);box-shadow:0 14px 35px #6557a516,inset 0 1px #fff}
+.tv-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.tv-card-head h2{margin:0;color:#443b78;font-size:16px}
+.tv-state{border-radius:999px;background:#eeeaff;color:#6959b2;padding:7px 10px;font-size:11px;font-weight:850}
+.tv-frame-wrap{height:calc(100% - 48px);min-height:260px;border-radius:16px;overflow:hidden;background:#17152b;box-shadow:inset 0 0 0 1px #ffffff40}
+#tvViewerFrame{width:100%;height:100%;display:block;border:0;pointer-events:none;background:#17152b}
+.tv-remote-card{display:flex;flex-direction:column;align-items:center;gap:14px;overflow:auto}.tv-remote-card h2{align-self:stretch;margin:0;color:#443b78;font-size:16px}
+.tv-remote-copy{align-self:stretch;margin:-7px 0 0;color:#8a85a8;font-size:12px}
+.tv-dpad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,58px);gap:7px;margin:8px auto}
+.tv-dpad button,.tv-remote-actions button,.tv-remote-actions a{border:1px solid #e5e0f7;border-radius:16px;background:linear-gradient(145deg,#fff,#f0edff);color:#6256a5;font-size:18px;font-weight:900;box-shadow:0 6px 14px #6255a314;cursor:pointer}
+.tv-dpad button:focus-visible,.tv-remote-actions button:focus-visible,.tv-remote-actions a:focus-visible{outline:3px solid #9b88f0;outline-offset:3px}
+.tv-dpad button[data-key="ok"]{background:linear-gradient(145deg,#9278ed,#697ee4);border-color:#8975e9;color:white;font-size:13px}
+.tv-dpad [data-key="up"]{grid-column:2;grid-row:1}.tv-dpad [data-key="left"]{grid-column:1;grid-row:2}.tv-dpad [data-key="ok"]{grid-column:2;grid-row:2}.tv-dpad [data-key="right"]{grid-column:3;grid-row:2}.tv-dpad [data-key="down"]{grid-column:2;grid-row:3}
+.tv-remote-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.tv-remote-actions button,.tv-remote-actions a{padding:11px 10px;font-size:12px;text-align:center}
+.tv-remote-actions .lock{background:#f2efff;color:#6957b7}.tv-remote-actions .unlock{background:#eaf5ff;color:#4f78b8}.tv-remote-foot{margin-top:auto;padding-top:7px;color:#aaa4c2;font-size:10px;text-align:center}
+@media(max-width:900px){#tvControl.active{grid-template-columns:minmax(0,1fr) 250px}.tv-dpad{grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,52px)}}
+@media(max-width:680px){body{padding:5px!important}.app{height:calc(100dvh - 10px)!important;border-radius:18px!important}header{align-items:flex-start}.status{max-width:52%}.tab{padding:8px 11px!important}.card{border-radius:16px!important}
+#tvControl.active{grid-template-columns:1fr;grid-template-rows:minmax(220px,1fr) auto;overflow:auto}.tv-live-card{min-height:260px}.tv-frame-wrap{height:calc(100% - 42px);min-height:210px}.tv-remote-card{gap:9px}.tv-dpad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,43px);margin:2px auto}.tv-remote-actions{grid-template-columns:repeat(4,1fr)}.tv-remote-actions button,.tv-remote-actions a{padding:9px 4px;font-size:10px}}
+@media(max-height:680px){header{padding:8px 13px!important}.tab{padding:7px 10px!important}.tv-dpad{grid-template-rows:repeat(3,45px)}.tv-remote-card{gap:8px}}
+</style>
+</head>
 <body><div class="app">
 <header><div><div class="brand">Rohans Web TV Control Centre</div><div class="sub">Interactive tablet controller</div></div><div class="status"><a class="pill" href="/jambandkiosk.html" style="text-decoration:none;color:#111">Jam Band Kiosk</a><a class="pill" href="#music" id="openMusicTab" style="text-decoration:none;color:#111">Music Library</a><span class="pill" id="connection">Connecting</span><span class="pill" id="tv">TV Offline</span></div></header>
-<nav><button class="tab active" data-page="display">Control</button><button class="tab" data-page="lightEngine">Lights</button><button class="tab" data-page="colour">Colours</button><button class="tab" data-page="picture">Picture</button><button class="tab" data-page="presets">Scenes</button><button class="tab" data-page="messages">Messages</button><button class="tab" data-page="christmas">Christmas</button><button class="tab" data-page="music">Music Library</button><button class="tab" data-page="codeboogie">Code Boogie</button><button class="tab" data-page="timer">Timer</button><button class="tab" data-page="disco">Disco</button><button class="tab" data-page="admin">Admin</button><button class="tab" data-page="bingo">Bingo</button><button class="tab" data-page="musicQuiz">Christmas Song Quiz</button></nav>
+<nav><button class="tab active" data-page="tvControl">TV Control</button><button class="tab" data-page="display">Effects</button><button class="tab" data-page="lightEngine">Lights</button><button class="tab" data-page="colour">Colours</button><button class="tab" data-page="picture">Picture</button><button class="tab" data-page="presets">Scenes</button><button class="tab" data-page="messages">Messages</button><button class="tab" data-page="christmas">Christmas</button><button class="tab" data-page="music">Music Library</button><button class="tab" data-page="codeboogie">Code Boogie</button><button class="tab" data-page="timer">Timer</button><button class="tab" data-page="disco">Disco</button><button class="tab" data-page="admin">Admin</button><button class="tab" data-page="bingo">Bingo</button><button class="tab" data-page="musicQuiz">Christmas Song Quiz</button></nav>
 <main>
 <section id="display" class="page display active">
 <div class="card big"><h2>Live TV Preview</h2><div class="preview"><canvas id="cv"></canvas><img id="pic"></div></div>
@@ -141,6 +113,12 @@ input::placeholder,textarea::placeholder{color:#aebbd4!important}option{backgrou
 <iframe title="Virtual Bingo Card" src="/bingo.html" style="width:100%;height:100%;flex:1;min-height:0;border:0;border-radius:14px;background:#160d25"></iframe>
 </div>
 </section>
+<section id="tvControl" class="page tv-control active">
+<div class="tv-live-card"><div class="tv-card-head"><h2>Live TV Viewer</h2><span class="tv-state" id="tvViewerState">Connecting to TV…</span></div><div class="tv-frame-wrap"><iframe id="tvViewerFrame" title="Live Cast TV viewer preview" src="/viewer.html?preview=1" loading="eager"></iframe></div></div>
+<div class="tv-remote-card"><h2>TV Remote</h2><p class="tv-remote-copy">Use the directional pad to control the TV lock screen. OK unlocks; Back locks it again.</p>
+<div class="tv-dpad" aria-label="TV directional remote"><button type="button" data-key="up" aria-label="Up">↑</button><button type="button" data-key="left" aria-label="Left">←</button><button type="button" data-key="ok" aria-label="OK">OK</button><button type="button" data-key="right" aria-label="Right">→</button><button type="button" data-key="down" aria-label="Down">↓</button></div>
+<div class="tv-remote-actions"><button type="button" data-key="back">Back</button><button type="button" class="lock" id="tvLockButton">Lock TV</button><button type="button" class="unlock" id="tvUnlockButton">Unlock TV</button><a href="/viewer.html" target="_blank" rel="noopener">Open TV</a></div>
+<div class="tv-remote-foot">Preview mirrors the visitor display. Admin tools remain in the other control tabs.</div></div></section>
 </main><div class="footer">Rohans Web TV • All controls update the connected display</div></div>
 <script src="/socket.io/socket.io.js"></script>
 <script>
@@ -257,6 +235,10 @@ let cbProgram=[];
 function cbRender(){const host=$("cbWorkspace");if(!host)return;host.innerHTML="";if(!cbProgram.length){host.innerHTML='<span style="opacity:.65;font-size:12px">Drag or tap a picture block to add it to WHEN RUN.</span>';return;}cbProgram.forEach((item,i)=>{const b=document.createElement("div");b.style.cssText="display:flex;align-items:center;gap:8px;min-height:54px;width:min(100%,350px);padding:5px 9px;border-radius:9px;background:#9850a8;box-shadow:0 4px #633783;color:white;font-weight:900";if(item.type==="repeat"){b.textContent="REPEAT "+item.times+"×";}else{const m=cbMoves.find(x=>x[0]===item.move);const im=document.createElement("img");im.src=cbRoot+m[2];im.style.cssText="width:65px;height:42px;object-fit:contain";b.append(im,document.createTextNode(m[1].toUpperCase()));}const del=document.createElement("button");del.textContent="×";del.style.cssText="margin-left:auto;border:0;border-radius:6px;background:#633783;color:white;padding:7px 10px";del.onclick=()=>{cbProgram.splice(i,1);cbRender()};b.append(del);host.append(b);});}
 function cbAdd(move){if(cbProgram.length>=24)return;cbProgram.push({type:"move",move});cbRender();}
 if($("cbPalette")){cbMoves.forEach(([id,name,file])=>{const b=document.createElement("button");b.className="btn";b.style.cssText="background:#4857aa;min-width:90px;padding:5px";b.draggable=true;b.innerHTML='<img src="'+cbRoot+file+'" alt="" style="width:100%;height:58px;object-fit:contain;display:block"><small>'+name.toUpperCase()+'</small>';b.addEventListener("dragstart",e=>e.dataTransfer.setData("text/plain",id));b.onclick=()=>cbAdd(id);$("cbPalette").append(b);});$("cbWorkspace").addEventListener("dragover",e=>e.preventDefault());$("cbWorkspace").addEventListener("drop",e=>{e.preventDefault();const id=e.dataTransfer.getData("text/plain");if(cbMoves.some(x=>x[0]===id))cbAdd(id);});$("cbAddRepeat").onclick=()=>{if(cbProgram.length<24){cbProgram.push({type:"repeat",times:Number($("cbRepeat").value)});cbRender();}};$("cbClear").onclick=()=>{cbProgram=[];cbRender();$("cbStatus").textContent="Workspace cleared."};$("cbRun").onclick=async()=>{const steps=[];for(const item of cbProgram){if(item.type==="move")steps.push(item.move);else if(item.type==="repeat"&&steps.length)steps.push({repeat:item.times,steps:steps.splice(0,steps.length)});}if(!steps.length){$("cbStatus").textContent="Add some move blocks first.";return;}let trackId=$("cbMusicSelect").value||"8041_00fe4789aac3d36aa7e916be8c265c7c_Codeboogie_140bpm_withRAP_2";try{let track=controllerMusicTracks.find(t=>String(t.id)===trackId);if(!track&&trackId.startsWith("8041_"))track={id:trackId,title:"Codeboogie 140bpm With RAP"};if(!track)throw Error("The selected soundtrack is not available. Refresh the Music Library and try again.");if(track.localOnly)track=await ensureControllerTrackOnServer(track);socket.emit("dj-session-control",{action:"play",songId:track.id});$("cbStatus").textContent="Starting "+track.title+" on the TV…";}catch(e){$("cbStatus").textContent=e.message;return;}socket.emit("codeboogie-control",{action:"run",steps,style:$("cbDanceStyle").value});$("cbStatus").textContent="Music and your coded dance are playing on the TV.";};$("cbRandom").onclick=async()=>{const p=cbMoves.map(x=>x[0]),trackId=$("cbMusicSelect").value||"8041_00fe4789aac3d36aa7e916be8c265c7c_Codeboogie_140bpm_withRAP_2";try{let track=controllerMusicTracks.find(t=>String(t.id)===trackId);if(!track&&trackId.startsWith("8041_"))track={id:trackId,title:"Codeboogie 140bpm With RAP"};if(!track)throw Error("That soundtrack is not available. Refresh the Music Library.");if(track.localOnly)track=await ensureControllerTrackOnServer(track);socket.emit("dj-session-control",{action:"play",songId:track.id});socket.emit("codeboogie-control",{action:"run",steps:Array.from({length:8},()=>p[Math.floor(Math.random()*p.length)]),random:true,style:$("cbDanceStyle").value});$("cbStatus").textContent="Random dance playing with "+track.title+"."; }catch(e){$("cbStatus").textContent=e.message;}};$("cbStop").onclick=async()=>{const idleId=$("cbIdleMusicSelect").value||"8040_ebae6a2016897c1dcb913d109e26f7a3_Codeboogie_140bpm_idle_2";try{let track=controllerMusicTracks.find(t=>String(t.id)===idleId);if(!track&&idleId.startsWith("8040_"))track={id:idleId,title:"Codeboogie 140bpm Idle"};if(track&&track.localOnly)track=await ensureControllerTrackOnServer(track);if(track)socket.emit("dj-session-control",{action:"play",songId:track.id});socket.emit("codeboogie-control",{action:"idle"});$("cbStatus").textContent="Stage on — elves resting with background music."; }catch(e){$("cbStatus").textContent=e.message;}};cbRender();}
+document.querySelectorAll("#tvControl [data-key]").forEach(b=>b.addEventListener("click",()=>socket.emit("tv-remote",{key:b.dataset.key})));
+$("tvLockButton").addEventListener("click",()=>socket.emit("tv-lock",{locked:true}));
+$("tvUnlockButton").addEventListener("click",()=>socket.emit("tv-lock",{locked:false}));
+socket.on("connection-status",d=>{const online=!!(d&&d.viewers>0);$("tvViewerState").textContent=online?"TV viewer connected":"Waiting for TV viewer";$("tvViewerState").style.background=online?"#e5f8ee":"#eeeaff";$("tvViewerState").style.color=online?"#347a58":"#6959b2";});
 function showPage(id){
   document.querySelectorAll(".page").forEach(p=>{
     p.classList.remove("active");
@@ -267,7 +249,7 @@ function showPage(id){
   const tab=document.querySelector('.tab[data-page="'+id+'"]');
   if(page){
     page.classList.add("active");
-    page.style.display=(id==="display"||id==="lightEngine"||id==="messages"||id==="timer")?"grid":"block";
+    page.style.display=(id==="display"||id==="lightEngine"||id==="messages"||id==="timer"||id==="tvControl")?"grid":"block";
   }
   if(tab) tab.classList.add("active");
 }
@@ -278,7 +260,7 @@ document.querySelectorAll("button.tab[data-page]").forEach(t=>t.addEventListener
 }));
 $("openMusicTab").onclick=e=>{e.preventDefault();showPage("music")};
 if(location.hash==="#music")showPage("music");
-showPage("display");
+showPage("tvControl");
 sync(false);
 
 </script><script src="/music-quiz-controller.js"></script></body></html>
