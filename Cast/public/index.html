@@ -361,6 +361,8 @@ function showPage(id){
   document.querySelectorAll(".page").forEach(p=>{
     p.classList.remove("active");
     p.style.display="none";
+    p.style.visibility="hidden";
+    p.style.pointerEvents="none";
   });
   document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
   const page=document.getElementById(id);
@@ -368,6 +370,8 @@ function showPage(id){
   if(page){
     page.classList.add("active");
     page.style.display=(id==="display"||id==="lightEngine"||id==="messages"||id==="timer"||id==="tvControl")?"grid":"block";
+    page.style.visibility="visible";
+    page.style.pointerEvents="auto";
   }
   if(tab) tab.classList.add("active");
 }
@@ -377,11 +381,11 @@ document.querySelectorAll("button.tab[data-page]").forEach(t=>t.addEventListener
   showPage(t.dataset.page);
 }));
 $("openMusicTab").onclick=e=>{e.preventDefault();showPage("music")};
-$("ssEnabled").onchange=e=>{state.screensaverEnabled=e.target.checked;send()};
-$("ssDelay").onchange=e=>{state.screensaverDelay=Number(e.target.value)||60;syncScreensaverSettings();send()};
-$("ssWallpaper").onchange=e=>{state.screensaverWallpaper=e.target.value;send()};
-$("ssSound").onchange=e=>{state.screensaverSound=e.target.checked;send()};
-$("ssPreview").onclick=()=>{state.screensaver=true;send();$("ssSaved").textContent="Screensaver preview sent to TV.";setTimeout(()=>$("ssSaved").textContent="Settings sync to the TV automatically.",3000)};
+$("ssEnabled").addEventListener("change",e=>{state.screensaverEnabled=e.target.checked;send()});
+$("ssDelay").addEventListener("change",e=>{state.screensaverDelay=Math.max(15,Math.min(600,Number(e.target.value)||60));syncScreensaverSettings();send()});
+$("ssWallpaper").addEventListener("change",e=>{state.screensaverWallpaper=e.target.value;send()});
+$("ssSound").addEventListener("change",e=>{state.screensaverSound=e.target.checked;send()});
+$("ssPreview").addEventListener("click",()=>{state.screensaver=true;send();$("ssSaved").textContent="Screensaver preview sent to TV.";setTimeout(()=>$("ssSaved").textContent="Settings sync to the TV automatically.",3000)});
 if(location.hash==="#music")showPage("music");
 showPage("tvControl");
 sync(false);
