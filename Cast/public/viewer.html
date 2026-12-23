@@ -606,20 +606,22 @@ document.addEventListener('pointerup',e=>{
   }else{last=0;}
   raf=requestAnimationFrame(animate);
  }
- function setTrack(track){
-  const id=Object.prototype.hasOwnProperty.call(songs,track)?track:"mix87";
-  if(id===currentTrack&&audio.src)return;
-  currentTrack=id;bpm=id==="mix80"?80:id==="mix110"?110:87;
-  audio.src=songs[id];audio.load();
+ function setTrack(track,trackUrl){
+  const legacy=Object.prototype.hasOwnProperty.call(songs,track)?track:"mix87";
+  const url=(typeof trackUrl==="string"&&(trackUrl.startsWith("/")||trackUrl.startsWith("https://")))?trackUrl:songs[legacy];
+  const key=String(track||legacy)+"|"+url;
+  if(key===currentTrack&&audio.src)return;
+  currentTrack=key;bpm=legacy==="mix80"?80:legacy==="mix110"?110:87;
+  audio.src=url;audio.load();
  }
  window.applyDJSession=session=>{
   if(!session||typeof session!=="object")return;
   active=!!session.active;
   playing=!!session.playing;
   screen.classList.toggle("show",active);
-  setTrack(session.track);
+  setTrack(session.track,session.trackUrl);
   if(active){drawFrame();}
-  if(playing&&active){
+  if(playing){
    const promise=audio.play();
    if(promise&&promise.catch)promise.catch(()=>{});
   }else{
