@@ -27,7 +27,10 @@ body.december-theme .panel{background:linear-gradient(145deg,#174b3beF,#092b25f2
 @keyframes christmasSnow{from{background-position:0 -160px}to{background-position:0 320px}}
 </style>
 <style id="cast-bingo-fullscreen-frame">
-#castBingoScreenFrame{position:fixed;inset:0;width:100vw;height:100vh;z-index:9999;pointer-events:none;object-fit:fill}
+body{position:relative;isolation:isolate}
+#castBingoScreenFrame{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;object-fit:fill}
+.wrap{position:relative;z-index:1}
+.winner{position:relative;z-index:2}
 .cell:disabled:not(.free){opacity:.48;cursor:not-allowed}.cell.called-cell{border-color:#ffe2a0}.cell.mark{outline:2px solid #fff2c7;outline-offset:-4px}
 </style>
 </head><body><img id="castBingoScreenFrame" src="https://raw.githubusercontent.com/Rohansweb-codexamples/Projects/main/Cast/1000008630-Photoroom.png" alt="" aria-hidden="true"><div class="wrap"><div class="top"><small>ROHANS WEB • PLAYER CARD</small><h1>Virtual Bingo</h1><p>Enter your name, get a card and claim when you complete the round's pattern.</p></div><section class="panel"><div class="row"><input id="playerName" maxlength="32" placeholder="Enter your player name"><button id="newCard">Get my card</button></div><div class="round" id="round">Connecting to the game…</div><div class="number" id="lastNumber">Waiting for the first number</div><div class="grid" id="card"></div><div class="status" id="status">Enter your name to join the game.</div><div class="row"><button class="claim" id="claim" disabled>CLAIM</button></div><div class="winner" id="winner"></div><div class="called" id="called">Called numbers will appear here.</div></section></div><script src="/socket.io/socket.io.js"></script><script>
