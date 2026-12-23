@@ -318,12 +318,13 @@ io.on("connection", (socket) => {
             }).filter(Boolean);
         };
         const action=String(data.action||"");
-        if(action==="stop"){io.emit("codeboogie-control",{action:"stop"});return;}
+        if(action==="stop"||action==="idle"){io.emit("codeboogie-control",{action:"idle"});return;}
         if(action!=="run")return;
         const steps=clean(data.steps);
         if(!steps.length)return;
         currentState.codeBoogieProgram=steps;
-        io.emit("codeboogie-control",{action:"run",steps,random:!!data.random});
+        const style=["classic","footwork","party","arms"].includes(String(data.style||""))?String(data.style):"classic";
+        io.emit("codeboogie-control",{action:"run",steps,random:!!data.random,style});
     });
     socket.on("codeboogie-kiosk-program", (data) => {
         if(socket.role!=="codeboogie-kiosk"||!data||!Array.isArray(data.steps))return;
