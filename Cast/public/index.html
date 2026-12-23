@@ -15,6 +15,43 @@ main{min-height:0;overflow:hidden;padding:10px 12px}.page{height:100%;display:no
 @media(max-width:1100px){.display{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto}.display .big{grid-column:1/-1;grid-row:auto;min-height:230px}.page.two.active{grid-template-columns:1fr 1fr}.nav{overflow-x:auto}}
 @media(max-width:720px){body{padding:6px}.app{height:calc(100vh - 12px);border-radius:16px}header{padding:9px 11px}.brand{font-size:18px}.sub{display:none}.status .pill{padding:6px 8px}.tab{min-width:110px;padding:9px 8px}.page.two.active,.display{grid-template-columns:1fr}.display .big{grid-column:auto}.card{padding:10px}.preview{min-height:200px}.palette{grid-template-columns:repeat(4,1fr)}}
 @media(max-height:650px){header{padding:7px 12px}.brand{font-size:18px}.sub{display:none}.card{padding:9px}.tab{padding:7px}.btn{padding:7px}.slider{margin:5px 0}}
+</style><style id="rohanos-control-glass">
+/* Glassmorphism redesign for the full Rohans Web TV control centre */
+html,body{background:#11182b!important;color:#f6f7ff!important}
+body{padding:clamp(8px,1.5vw,20px)!important;background:radial-gradient(ellipse at 8% 5%,#ff8b3d66,transparent 30%),radial-gradient(ellipse at 90% 4%,#8b7aff66,transparent 32%),radial-gradient(ellipse at 55% 100%,#36b8cf33,transparent 40%),linear-gradient(135deg,#101729,#17152b 55%,#101d2d)!important;animation:none!important}
+.app{width:100%;max-width:1700px;height:calc(100dvh - clamp(16px,3vw,40px));background:linear-gradient(145deg,#ffffff1c,#ffffff08)!important;border:1px solid #ffffff30!important;border-radius:28px!important;box-shadow:0 28px 90px #0007,inset 0 1px #ffffff26!important;backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);grid-template-rows:auto auto minmax(0,1fr) auto!important}
+header{padding:clamp(13px,1.7vw,22px) clamp(16px,2vw,28px)!important}
+.brand{color:#fff;font-size:clamp(19px,2vw,27px)!important;letter-spacing:-.04em}
+.sub{color:#bdc7df;opacity:1!important;margin-top:4px}
+.status{align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.pill{color:#e9edff!important;background:#ffffff13!important;border:1px solid #ffffff26;padding:9px 13px!important;backdrop-filter:blur(16px)}
+.pill.ok{background:#1d9a6b55!important;border-color:#4fe2ae77!important}
+nav{padding:0 clamp(12px,1.5vw,20px) 12px!important;gap:8px!important;scrollbar-width:none}
+.tab{min-width:fit-content!important;border:1px solid #ffffff20!important;border-radius:14px!important;padding:11px 15px!important;background:#ffffff0d!important;color:#dce3f6!important;font-size:12px!important;transition:.18s}
+.tab:hover,.tab:focus-visible{background:#ffffff1d!important;outline:2px solid #ffb16f!important;outline-offset:2px}
+.tab.active{background:linear-gradient(135deg,#ffad59,#ff714f)!important;color:#24182a!important;border-color:#ffd2a3!important;box-shadow:0 8px 24px #ff8b3d35}
+main{padding:12px clamp(12px,1.5vw,20px)!important;min-height:0!important}
+.page{scrollbar-width:thin;scrollbar-color:#ffffff35 transparent}
+.card{background:linear-gradient(145deg,#ffffff18,#ffffff09)!important;border:1px solid #ffffff25!important;border-radius:22px!important;padding:clamp(13px,1.5vw,20px)!important;box-shadow:inset 0 1px #ffffff1c,0 14px 35px #0002!important;backdrop-filter:blur(20px);color:#f5f6ff}
+.card h2{color:#fff!important;font-size:15px!important;letter-spacing:-.02em}
+.preview{border:1px solid #ffffff26;box-shadow:inset 0 0 35px #0007}
+.btn{border:1px solid #ffffff1f!important;border-radius:13px!important;padding:11px 12px!important;background:linear-gradient(145deg,#303b59,#20283d)!important;color:#f8f9ff!important;font-size:12px!important;transition:transform .15s,filter .15s}
+.btn:hover,.btn:focus-visible{filter:brightness(1.2);transform:translateY(-1px);outline:2px solid #ffb16f!important;outline-offset:2px}
+.btn.active{background:linear-gradient(135deg,#ffb45e,#fa6d57)!important;color:#21182a!important}
+.btn.alt{background:#ffffff12!important;color:#fff!important;border-color:#ffffff30!important}
+.btn.danger{background:linear-gradient(135deg,#c74363,#8d274d)!important;color:#fff!important}
+.toggle{background:#ffffff10!important;border:1px solid #ffffff16!important;border-radius:13px!important;color:#e8edff!important;padding:10px 12px!important}
+.toggle input{accent-color:#ff9b55}
+.slider label{color:#e2e7f7!important}.slider input{accent-color:#ff9b55}
+.xmas-card{background:linear-gradient(145deg,#ffffff1d,#ffffff09)!important;border:1px solid #ffffff2a!important}
+.xmas-card h2{color:#fff!important}
+input:not([type=range]):not([type=checkbox]):not([type=color]),select,textarea{background:#ffffff12!important;color:#fff!important;border:1px solid #ffffff30!important;border-radius:12px!important}
+input::placeholder,textarea::placeholder{color:#c1c9dd!important}
+input[type=color]{border-radius:10px}
+.palette button{border:1px solid #ffffff35!important;border-radius:12px!important}
+.footer{color:#aeb9d3!important;opacity:1!important}
+@media(max-width:720px){.app{height:calc(100dvh - 12px)!important;border-radius:20px!important}header{align-items:flex-start}.status{max-width:48%}.tab{padding:9px 12px!important}.card{border-radius:17px!important}}
+@media(max-height:700px){header{padding:9px 16px!important}.tab{padding:8px 12px!important}.card{padding:10px!important}.btn{padding:8px 10px!important}}
 </style></head>
 <body><div class="app">
 <header><div><div class="brand">Rohans Web TV Control Centre</div><div class="sub">Interactive tablet controller</div></div><div class="status"><a class="pill" href="/jambandkiosk.html" style="text-decoration:none;color:#111">Jam Band Kiosk</a><a class="pill" href="#music" id="openMusicTab" style="text-decoration:none;color:#111">Music Library</a><span class="pill" id="connection">Connecting</span><span class="pill" id="tv">TV Offline</span></div></header>
