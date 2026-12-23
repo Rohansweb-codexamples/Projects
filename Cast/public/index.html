@@ -184,10 +184,12 @@ input,select,textarea{accent-color:#6553c8}
 #musicQuiz .mq-grid::after{content:"";position:absolute;inset:-8px;z-index:8;pointer-events:none;background:url("https://raw.githubusercontent.com/Rohansweb-codexamples/Projects/main/Cast/1000008630-Photoroom.png") center/100% 100% no-repeat}
 </style>
 
+
+
 <style id="cast-game-frame-pages">
-/* Frame all Cast game pages, while leaving the pre-framed Guess the Song page untouched. */
-.page:not(#musicQuiz).active{position:relative;isolation:isolate}
-.page:not(#musicQuiz).active::after{content:"";position:absolute;inset:0;z-index:30;pointer-events:none;background:url("https://raw.githubusercontent.com/Rohansweb-codexamples/Projects/main/Cast/1000008630-Photoroom.png") center/100% 100% no-repeat}
+/* Only game pages receive the decorative frame. Guess the Song keeps its own artwork. */
+#christmas.active,#codeboogie.active,#disco.active,#bingo.active{position:relative;isolation:isolate}
+#christmas.active::after,#codeboogie.active::after,#disco.active::after,#bingo.active::after{content:"";position:absolute;inset:0;z-index:30;pointer-events:none;background:url("https://raw.githubusercontent.com/Rohansweb-codexamples/Projects/main/Cast/1000008630-Photoroom.png") center/100% 100% no-repeat}
 </style>
 </head>
 <body><div class="app">
