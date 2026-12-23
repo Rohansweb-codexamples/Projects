@@ -394,6 +394,14 @@ io.on("connection", (socket) => {
         io.emit("tv-lock-state", {locked:tvLocked});
     });
     socket.on("screensaver-wake", () => { if (socket.role !== "viewer") return; if (currentState.screensaver) { currentState.screensaver = false; io.emit("display-settings", currentState); } });
+    socket.on("tv-screensaver-settings", (data) => {
+        if (socket.role !== "viewer" || !data || typeof data !== "object") return;
+        if (typeof data.screensaverEnabled === "boolean") currentState.screensaverEnabled = data.screensaverEnabled;
+        if (Number.isFinite(Number(data.screensaverDelay))) currentState.screensaverDelay = Math.max(15, Math.min(600, Number(data.screensaverDelay)));
+        if (["aurora","midnight","sunset","orange"].includes(data.screensaverWallpaper)) currentState.screensaverWallpaper = data.screensaverWallpaper;
+        if (typeof data.screensaverSound === "boolean") currentState.screensaverSound = data.screensaverSound;
+        io.emit("display-settings", currentState);
+    });
     socket.on("tv-remote", (data) => {
         if (socket.role !== "controller" || !data) return;
         const key = String(data.key || "");
