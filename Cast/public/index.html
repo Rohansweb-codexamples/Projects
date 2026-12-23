@@ -59,6 +59,64 @@ input::placeholder,textarea::placeholder{color:#aaa5c3!important}input[type=colo
 #tvControl.active{grid-template-columns:1fr;grid-template-rows:minmax(220px,1fr) auto;overflow:auto}.tv-live-card{min-height:260px}.tv-frame-wrap{height:calc(100% - 42px);min-height:210px}.tv-remote-card{gap:9px}.tv-dpad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,43px);margin:2px auto}.tv-remote-actions{grid-template-columns:repeat(4,1fr)}.tv-remote-actions button,.tv-remote-actions a{padding:9px 4px;font-size:10px}}
 @media(max-height:680px){header{padding:8px 13px!important}.tab{padding:7px 10px!important}.tv-dpad{grid-template-rows:repeat(3,45px)}.tv-remote-card{gap:8px}}
 </style>
+<style id="cast-controller-layout-redesign">
+/* Controller shell: replace the crowded top tab strip with a calm side rail. */
+.app{
+  grid-template-columns:clamp(174px,17vw,224px) minmax(0,1fr)!important;
+  grid-template-rows:auto minmax(0,1fr) auto!important;
+}
+.app>header{grid-column:1/-1;grid-row:1;min-width:0;padding:14px 22px!important}
+.app>nav{
+  grid-column:1;grid-row:2;min-height:0;min-width:0;
+  display:flex!important;flex-direction:column;align-items:stretch;
+  gap:5px!important;padding:12px 10px 14px!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  border-right:1px solid #e9e5f7;
+  background:linear-gradient(180deg,#f9f8ffdd,#f0effbdc);
+  scrollbar-width:thin;
+}
+.app>nav:before{
+  content:"CONTROL PAGES";display:block;padding:3px 10px 8px;
+  color:#9690b5;font-size:9px;font-weight:900;letter-spacing:.14em;
+}
+.app>nav .tab{
+  flex:0 0 auto!important;width:100%;min-width:0!important;
+  display:flex;align-items:center;text-align:left;
+  min-height:40px;padding:10px 12px!important;
+  white-space:normal;line-height:1.2;font-size:12px!important;
+  border-radius:12px!important;
+}
+.app>nav .tab:before{flex:0 0 6px;margin-right:10px}
+.app>main{grid-column:2;grid-row:2;min-width:0;min-height:0;padding:clamp(12px,1.5vw,22px)!important}
+.app>.footer{grid-column:1/-1;grid-row:3}
+.app>header .status{gap:6px}
+.app>header .pill{white-space:nowrap}
+#tvControl.active{min-height:0}
+@media(max-width:760px){
+  .app{grid-template-columns:126px minmax(0,1fr)!important}
+  .app>header{padding:10px 13px!important;gap:8px}
+  .app>header .brand{font-size:16px!important;line-height:1.2}
+  .app>header .status{max-width:58%;gap:4px}
+  .app>header .pill{padding:6px 7px!important;font-size:10px}
+  .app>nav{padding:9px 7px!important;gap:4px!important}
+  .app>nav:before{padding:3px 6px 7px;font-size:8px}
+  .app>nav .tab{min-height:37px;padding:8px 7px!important;font-size:10px!important;border-radius:10px!important}
+  .app>nav .tab:before{width:5px;height:5px;flex-basis:5px;margin-right:7px}
+  .app>main{padding:9px!important}
+}
+@media(max-width:420px){
+  .app{grid-template-columns:104px minmax(0,1fr)!important}
+  .app>header .brand{font-size:14px!important}
+  .app>header .status{max-width:62%}
+  .app>header .status a:first-child{display:none}
+  .app>nav .tab{font-size:9px!important;padding:7px 5px!important}
+  .app>nav .tab:before{margin-right:5px}
+}
+@media(max-height:620px){
+  .app>nav{padding-top:7px!important;padding-bottom:7px!important}
+  .app>nav .tab{min-height:33px;padding-top:6px!important;padding-bottom:6px!important}
+}
+</style>
 </head>
 <body><div class="app">
 <header><div><div class="brand">Rohans Web TV Control Centre</div><div class="sub">Interactive tablet controller</div></div><div class="status"><a class="pill" href="/jambandkiosk.html" style="text-decoration:none;color:#111">Jam Band Kiosk</a><a class="pill" href="#music" id="openMusicTab" style="text-decoration:none;color:#111">Music Library</a><span class="pill" id="connection">Connecting</span><span class="pill" id="tv">TV Offline</span></div></header>
