@@ -388,6 +388,18 @@ io.on("connection", (socket) => {
         io.emit("dj-session-control", {action,track:song.id,trackUrl:song.url,trackTitle:song.title,session});
     });
 
+    socket.on("challenge-show", (data) => {
+        if (socket.role !== "controller" || !data || typeof data !== "object") return;
+        const text = String(data.text || "").trim().slice(0, 180);
+        const category = String(data.category || "Random challenge").trim().slice(0, 40);
+        if (!text) return;
+        io.emit("challenge-show", { text, category });
+    });
+    socket.on("challenge-hide", () => {
+        if (socket.role !== "controller") return;
+        io.emit("challenge-hide");
+    });
+
     socket.on("tv-lock", (data) => {
         if (!["controller","viewer"].includes(socket.role)) return;
         tvLocked = !!(data && data.locked);
@@ -405,7 +417,7 @@ io.on("connection", (socket) => {
     socket.on("tv-remote", (data) => {
         if (socket.role !== "controller" || !data) return;
         const key = String(data.key || "");
-        if (!["up","down","left","right","ok","back"].includes(key)) return;
+        if (!["up","down","left","right","ok","back","home","volume-up","volume-down","mute","play-pause"].includes(key)) return;
         io.emit("tv-remote", {key});
     });
     socket.on("display-settings", (data) => {
