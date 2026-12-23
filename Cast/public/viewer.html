@@ -641,10 +641,10 @@ document.addEventListener('pointerup',e=>{
 #codeBoogieDisplay{position:fixed;inset:0;z-index:240;display:none;overflow:hidden;background:#364189 url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/codeboogie/img/stages/stage2.svg') center/cover no-repeat}
 #codeBoogieDisplay.show{display:block}#codeBoogieDisplay:before{content:"";position:absolute;inset:0 0 auto;height:24%;background:url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/codeboogie/img/lights/ceiling.svg') top/100% 100% no-repeat}
 #codeBoogieDisplay .cb-title{position:absolute;z-index:3;top:4%;left:0;right:0;text-align:center;color:#fff;font:italic 900 clamp(28px,5vw,68px) Georgia,serif;text-shadow:0 4px 12px #1b2768}
-#codeBoogieDisplay canvas{position:absolute;z-index:2;bottom:9%;width:min(100vw,1100px);height:auto;max-height:78vh;object-fit:contain}#codeBoogieDisplay #cbGreen{left:-14vw}#codeBoogieDisplay #cbRed{right:-14vw}
+#codeBoogieDisplay canvas{position:absolute;z-index:2;bottom:7%;width:min(58vw,900px);height:auto;max-height:78vh;object-fit:contain}#codeBoogieDisplay #cbGreen{left:0;right:auto}#codeBoogieDisplay #cbRed{right:0;left:auto}
 #codeBoogieDisplay .cb-floor{position:absolute;bottom:0;left:0;right:0;height:15%;border-top:8px solid #eecb38;background:#171525}
 #codeBoogieDisplay .cb-caption{position:absolute;z-index:4;bottom:2%;left:0;right:0;text-align:center;color:white;font:900 clamp(16px,2vw,26px) Arial;text-shadow:0 2px 8px #000}
-@media(max-width:700px){#codeBoogieDisplay canvas{width:min(112vw,760px);height:auto;max-height:70vh;bottom:13%}#codeBoogieDisplay #cbGreen{left:-28vw}#codeBoogieDisplay #cbRed{right:-28vw}}
+@media(max-width:700px){#codeBoogieDisplay canvas{width:58vw;height:auto;max-height:70vh;bottom:13%}#codeBoogieDisplay #cbGreen{left:0;right:auto}#codeBoogieDisplay #cbRed{right:0;left:auto}}
 </style>
 <div id="codeBoogieDisplay"><div class="cb-title">CODE BOOGIE</div><canvas id="cbGreen" width="622" height="578"></canvas><canvas id="cbRed" width="622" height="578"></canvas><div class="cb-floor"></div><div class="cb-caption" id="cbCaption">Get ready to dance!</div></div>
 <script>
