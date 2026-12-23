@@ -173,7 +173,17 @@ input,select,textarea{accent-color:#6553c8}
 @media(max-width:600px){.app{grid-template-columns:142px minmax(0,1fr)!important}.app>nav{padding:12px 7px!important}.app>nav .tab{font-size:10px!important;padding:0 7px!important}.app>nav .tab:before{margin-right:7px!important}.app>header .status .pill:first-child{display:none}.app>header .status{gap:4px!important}.app>header .pill{font-size:9px!important;padding:6px!important}.brand-lockup span{font-size:15px!important}.brand-lockup img{width:30px!important;height:30px!important}.sub{display:none!important}}
 .brand-lockup img{width:180px!important;height:56px!important;max-width:30vw;object-fit:contain!important;filter:none!important}
 @media(max-width:700px){.brand-lockup img{width:145px!important;height:46px!important;max-width:42vw}}
-</style><link rel="icon" type="image/svg+xml" href="/cast-favicon.svg"></head>
+</style><link rel="icon" type="image/svg+xml" href="/cast-favicon.svg">
+<style id="cast-photo-frame-controller">
+/* Matching PhotoRoom frame on the TV preview and the game/control workspaces. */
+.tv-frame-wrap{position:relative;isolation:isolate}
+.tv-frame-wrap::after{content:"";position:absolute;inset:-2px;z-index:10;pointer-events:none;background:url("https://raw.githubusercontent.com/Rohansweb-codexamples/Projects/main/Cast/1000008630-Photoroom.png") center/100% 100% no-repeat}
+#bingo>.card,#codeboogie>.card,#disco>.card{position:relative;isolation:isolate}
+#bingo>.card::after,#codeboogie>.card::after,#disco>.card::after{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;background:url("https://raw.githubusercontent.com/Rohansweb-codexamples/Projects/main/Cast/1000008630-Photoroom.png") center/100% 100% no-repeat}
+#musicQuiz .mq-grid{position:relative;isolation:isolate}
+#musicQuiz .mq-grid::after{content:"";position:absolute;inset:-8px;z-index:8;pointer-events:none;background:url("https://raw.githubusercontent.com/Rohansweb-codexamples/Projects/main/Cast/1000008630-Photoroom.png") center/100% 100% no-repeat}
+</style>
+</head>
 <body><div class="app">
 <header><div><div class="brand brand-lockup"><img src="/cast-logo.svg" alt="Cast logo"><span>Cast Control</span></div><div class="sub">Your TV, beautifully in control</div></div><div class="status"><a class="pill" href="/jambandkiosk.html" style="text-decoration:none;color:#111">Jam Band Kiosk</a><a class="pill" href="#music" id="openMusicTab" style="text-decoration:none;color:#111">Music Library</a><span class="pill" id="connection">Connecting</span><span class="pill" id="tv">TV Offline</span></div></header>
 <nav><button class="tab active" data-page="tvControl">TV Control</button><button class="tab" data-page="display">Effects</button><button class="tab" data-page="lightEngine">Lights</button><button class="tab" data-page="colour">Colours</button><button class="tab" data-page="picture">Picture</button><button class="tab" data-page="presets">Scenes</button><button class="tab" data-page="messages">Messages</button><button class="tab" data-page="christmas">Christmas</button><button class="tab" data-page="music">Music Library</button><button class="tab" data-page="codeboogie">Code Boogie</button><button class="tab" data-page="timer">Timer</button><button class="tab" data-page="disco">Disco</button><button class="tab" data-page="settings">Settings</button><button class="tab" data-page="admin">Admin</button><button class="tab" data-page="bingo">Bingo</button><button class="tab" data-page="musicQuiz">Christmas Song Quiz</button></nav>
