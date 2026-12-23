@@ -792,7 +792,28 @@ document.addEventListener('pointerup',e=>{
 function clock(){const d=new Date();time.textContent=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});date.textContent=d.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long",year:"numeric"});}
 function render(){overlay.hidden=!locked;document.body.classList.toggle("cast-locked",locked);if(locked&&!preview)button.focus({preventScroll:true});}
 function setLocked(value,sync){locked=!!value;render();if(sync&&!preview&&typeof socket!=="undefined")socket.emit("tv-lock",{locked});}
-function remote(key){if(window.wakeCastScreensaver)window.wakeCastScreensaver();if(["up","down","left","right"].includes(key)){if(locked)button.focus({preventScroll:true});return;}if(key==="ok"&&locked)setLocked(false,!preview);if(key==="back"&&!locked)setLocked(true,!preview);}
+function remote(key){
+if(window.wakeCastScreensaver)window.wakeCastScreensaver();
+window.dispatchEvent(new CustomEvent("cast-tv-remote",{detail:key}));
+if(["up","down","left","right"].includes(key)){
+ if(locked){button.focus({preventScroll:true});return;}
+ const active=document.activeElement,items=[...document.querySelectorAll("button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex='-1'])")].filter(el=>el.offsetParent!==null);
+ if(items.length){let i=items.indexOf(active);i=(i+(key==="up"||key==="left"?-1:1)+items.length)%items.length;items[i].focus({preventScroll:true});}
+ return;
+}
+if(key==="ok"){if(locked)setLocked(false,!preview);else{const active=document.activeElement;if(active&&active!==document.body)active.click();}}
+if(key==="back"){if(!locked)setLocked(true,!preview);}
+if(key==="home"){if(!locked){document.querySelectorAll("#castChallengeDisplay.show").forEach(el=>el.classList.remove("show"));document.activeElement.blur?.();}}
+if(key==="volume-up"||key==="volume-down"||key==="mute"){
+ const media=[...document.querySelectorAll("audio,video")];
+ media.forEach(el=>{if(key==="mute")el.muted=!el.muted;else{el.muted=false;el.volume=Math.max(0,Math.min(1,el.volume+(key==="volume-up"?.1:-.1)));}});
+}
+if(key==="play-pause"){
+ const media=[...document.querySelectorAll("audio,video")];
+ const playing=media.some(el=>!el.paused);
+ media.forEach(el=>{if(playing)el.pause();else{const p=el.play();if(p&&p.catch)p.catch(()=>{});}});
+}
+}
 button.addEventListener("click",()=>setLocked(false,true));overlay.addEventListener("click",e=>{if(e.target===overlay)setLocked(false,true);});
 document.addEventListener("keydown",e=>{if(locked){if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();button.focus({preventScroll:true});}else if(e.key==="Enter"||e.key===" "){e.preventDefault();setLocked(false,true);}return;}if(e.key==="Escape"||e.key==="Backspace"){e.preventDefault();setLocked(true,true);}});
 if(typeof socket!=="undefined"){socket.on("tv-lock-state",d=>setLocked(!!(d&&d.locked),false));socket.on("tv-remote",d=>remote(d&&d.key));}
@@ -800,5 +821,23 @@ clock();setInterval(clock,1000);render();})();
 </script>
 
 
+<style id="cast-challenge-display-style">
+#castChallengeDisplay{position:fixed;inset:0;z-index:800;display:none;align-items:center;justify-content:center;padding:5vw;background:radial-gradient(ellipse at 15% 15%,#ff9c36 0,transparent 42%),radial-gradient(ellipse at 85% 85%,#8b5cf6 0,transparent 40%),linear-gradient(135deg,#17152b,#30205b);color:#fff;text-align:center}
+#castChallengeDisplay.show{display:flex}
+#castChallengeDisplay .challenge-card{width:min(100%,1050px);padding:clamp(28px,6vw,76px);border-radius:32px;background:#17152bdc;border:1px solid #ffffff35;box-shadow:0 25px 100px #0008;backdrop-filter:blur(18px)}
+#castChallengeDisplay .challenge-kicker{font-size:clamp(13px,2vw,22px);font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#ffd29c}
+#castChallengeDisplay .challenge-heading{font-size:clamp(34px,7vw,88px);font-weight:1000;line-height:1.02;letter-spacing:-.04em;margin:20px 0}
+#castChallengeDisplay .challenge-instruction{font-size:clamp(14px,2vw,22px);color:#e6defd}
+#castChallengeDisplay .challenge-dismiss{margin-top:25px;padding:13px 24px;border:0;border-radius:999px;background:#fff;color:#35265f;font-weight:900;font-size:15px}
+</style>
+<div id="castChallengeDisplay" aria-live="assertive" aria-label="Cast challenge">
+ <div class="challenge-card"><div class="challenge-kicker" id="castChallengeCategory">CAST CHALLENGE</div><div class="challenge-heading" id="castChallengeText">Your challenge is ready</div><div class="challenge-instruction">Press OK on the remote or tap the screen when finished.</div><button class="challenge-dismiss" id="castChallengeDismiss" type="button">Done</button></div>
+</div>
+<script id="cast-challenge-display-controller">
+(()=>{const root=document.getElementById("castChallengeDisplay"),title=document.getElementById("castChallengeText"),category=document.getElementById("castChallengeCategory"),close=()=>root.classList.remove("show");window.castShowChallenge=data=>{if(!data||typeof data.text!=="string")return;title.textContent=data.text.slice(0,180);category.textContent=(data.category||"Cast challenge").slice(0,40);root.classList.add("show");};window.castHideChallenge=close;closeButton();function closeButton(){document.getElementById("castChallengeDismiss").addEventListener("click",close);root.addEventListener("click",e=>{if(e.target===root)close();});}
+if(typeof socket!=="undefined"){socket.on("challenge-show",window.castShowChallenge);socket.on("challenge-hide",close);}
+window.addEventListener("cast-tv-remote",e=>{if(e.detail==="ok"||e.detail==="back"||e.detail==="home")close();});
+})();
+</script>
 </body>
 </html>
