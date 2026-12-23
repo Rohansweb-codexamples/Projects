@@ -635,5 +635,24 @@ document.addEventListener('pointerup',e=>{
 })();
 </script>
 
-</body>
+
+<style>
+#codeBoogieDisplay{position:fixed;inset:0;z-index:240;display:none;background:#10142c url('https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/codeboogie/img/stages/stage1.svg') center/cover no-repeat;overflow:hidden}
+#codeBoogieDisplay.show{display:block}
+#codeBoogieDisplay .cb-title{position:absolute;top:3%;left:0;right:0;text-align:center;color:#fff;font:900 clamp(24px,4vw,56px) Arial;text-shadow:0 4px 12px #0008}
+#codeBoogieDisplay .cb-floor{position:absolute;left:0;right:0;bottom:0;height:23%;background:linear-gradient(0deg,#160f25dd,#38284b00)}
+#codeBoogieDisplay .cb-elf{position:absolute;bottom:14%;width:min(34vw,440px);height:min(68vh,620px);object-fit:contain;filter:drop-shadow(0 16px 18px #0008);transform-origin:50% 90%}
+#codeBoogieDisplay #cbGreen{left:14%}#codeBoogieDisplay #cbRed{right:14%}
+#codeBoogieDisplay .dancing{animation:cbBounce .55s ease-in-out infinite alternate}
+#codeBoogieDisplay .dancing.cb-left{animation-name:cbLeft}#codeBoogieDisplay .dancing.cb-right{animation-name:cbRight}
+@keyframes cbBounce{from{transform:translateY(0) rotate(-5deg) scale(1)}to{transform:translateY(-35px) rotate(6deg) scale(1.04)}}
+@keyframes cbLeft{from{transform:translate(-14px,0) rotate(-18deg)}to{transform:translate(18px,-28px) rotate(18deg)}}
+@keyframes cbRight{from{transform:translate(16px,-20px) rotate(18deg)}to{transform:translate(-16px,0) rotate(-18deg)}}
+#codeBoogieDisplay .cb-caption{position:absolute;bottom:3%;left:0;right:0;text-align:center;color:#fff;font:800 clamp(16px,2vw,26px) Arial;text-shadow:0 2px 8px #000}
+@media(max-width:700px){#codeBoogieDisplay .cb-elf{width:45vw;height:56vh}#codeBoogieDisplay #cbGreen{left:2%}#codeBoogieDisplay #cbRed{right:2%}}
+</style>
+<div id="codeBoogieDisplay"><div class="cb-title">CODE BOOGIE</div><div class="cb-floor"></div><img id="cbGreen" class="cb-elf" alt="Green Code Boogie elf"><img id="cbRed" class="cb-elf" alt="Red Code Boogie elf"><div class="cb-caption" id="cbCaption">Get ready to dance!</div></div>
+<script>
+(()=>{const root="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/codeboogie/img/";const screen=document.getElementById("codeBoogieDisplay"),green=document.getElementById("cbGreen"),red=document.getElementById("cbRed"),caption=document.getElementById("cbCaption");const moveFiles={"left-arm":"pointLeft","right-arm":"pointRight","left-foot":"stepLeft","right-foot":"stepRight",jump:"jump",split:"splits",shake:"hip",clap:"clap",floss:"floss",pony:"pony"};let timer=null,token=0;function asset(color,move,n){return root+"steps/"+color+"/"+move+"_"+n+".png"}function pause(ms){return new Promise(r=>setTimeout(r,ms))}async function perform(step){if(typeof step==="object"&&step.repeat){for(let n=0;n<step.repeat;n++)for(const child of step.steps||[])await perform(child);return}const key=moveFiles[step]||"hip";const color=step==="left-arm"||step==="right-arm"?"green":"red";const count={floss:4,hiphop:4,pony:4,splits:4,clap:2,jump:2,hip:2,pointLeft:2,pointRight:2,stepLeft:2,stepRight:2}[key]||2;for(let n=0;n<count;n++){const url=asset(color,key,n);const img=new Image();img.src=url;await new Promise(resolve=>{img.onload=()=>{(color==="green"?green:red).src=url;resolve()};img.onerror=resolve});caption.textContent=(step||"Dance").replace(/-/g," ").toUpperCase();green.classList.add("dancing","cb-left");red.classList.add("dancing","cb-right");await pause(260)}}async function run(steps){const id=++token;screen.classList.add("show");green.src=asset("green","idle",0);red.src=asset("red","idle",0);green.classList.remove("dancing");red.classList.remove("dancing");for(const step of steps||[]){if(id!==token)return;await perform(step)}if(id===token){green.classList.remove("dancing","cb-left");red.classList.remove("dancing","cb-right");caption.textContent="Great dancing!";}}window.addEventListener("codeboogie-control",()=>{});const socketRef=window.socket;if(socketRef&&socketRef.on)socketRef.on("codeboogie-control",data=>{if(!data)return;if(data.action==="stop"){token++;green.classList.remove("dancing");red.classList.remove("dancing");caption.textContent="Dance paused";return}if(data.action==="run")run(data.steps)});})();
+</script>\n</body>
 </html>
