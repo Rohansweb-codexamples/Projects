@@ -209,7 +209,7 @@ socket.on("connect",()=>{statusText.textContent="TV Connected";dot.style.backgro
 socket.on("disconnect",()=>{statusText.textContent="Disconnected - reconnecting...";dot.style.background="#f33"});
 socket.on("connect_error",e=>{statusText.textContent="Connection error"});
 function sendElfBandMessage(d){window.dispatchEvent(new CustomEvent("rw-elf-band-control",{detail:d||{}}))}
-socket.on("initial-state",s=>{if(s){applyState(s);if(s.mediaQueue?.length)applyMediaState(s);else if(s.image)showImage(s.image);if(s.djSession)window.applyDJSession(s.djSession);if(window.wakeCastScreensaver)window.wakeCastScreensaver();if(s.christmasCountdown&&s.christmasDisplay==="elf-band"){document.getElementById("elfBandNative").classList.add("show");sendElfBandMessage({action:"show",instruments:s.elfBandInstruments||[]})}}});
+socket.on("initial-state",s=>{if(s){applyState(s);if(s.mediaQueue?.length)applyMediaState(s);else if(s.image)showImage(s.image);if(s.djSession)window.applyDJSession(s.djSession);if(window.wakeCastScreensaver&&s.screensaver!==true)window.wakeCastScreensaver();if(s.christmasCountdown&&s.christmasDisplay==="elf-band"){document.getElementById("elfBandNative").classList.add("show");sendElfBandMessage({action:"show",instruments:s.elfBandInstruments||[]})}}});
 socket.on("controller-image",d=>{if(d?.image)showImage(d.image)});
 socket.on("elf-band-control",d=>{if(d){document.getElementById("elfBandNative").classList.toggle("show",d.action!=="hide");sendElfBandMessage(d)}});
 socket.on("dj-session-control",d=>{if(d&&d.session)window.applyDJSession(d.session)});
@@ -217,7 +217,7 @@ socket.on("dj-session-control",d=>{if(d&&d.session)window.applyDJSession(d.sessi
 socket.on("audio-level",d=>{audioLevel=Number(d?.level)||0});
 socket.on("image-scale",d=>{if(Number.isFinite(Number(d?.scale))){scale=Number(d.scale);applyPicture()}});
 socket.on("image-rotation",d=>{if(Number.isFinite(Number(d?.rotation))){rotation=Number(d.rotation);applyPicture()}});
-socket.on("display-settings",d=>{applyState(d);if(d&&Array.isArray(d.mediaQueue))applyMediaState(d);if(d&&d.djSession)window.applyDJSession(d.djSession);if(window.wakeCastScreensaver)window.wakeCastScreensaver()});
+socket.on("display-settings",d=>{applyState(d);if(d&&Array.isArray(d.mediaQueue))applyMediaState(d);if(d&&d.djSession)window.applyDJSession(d.djSession);if(window.wakeCastScreensaver&&!(d&&d.screensaver===true))window.wakeCastScreensaver()});
 socket.on("bingo-winner",d=>{document.getElementById("bingoTvWinner").textContent=d.name||"A player";document.getElementById("bingoTvWinnerType").textContent=d.type||"BINGO";document.getElementById("bingoTvClaim").classList.add("show");playBingoWinnerSound()});
 socket.on("animation-mode",d=>{if(Number.isInteger(Number(d?.mode)))setMode(Number(d.mode))});
 socket.on("animation-auto",d=>{auto=Boolean(d?.enabled)});
