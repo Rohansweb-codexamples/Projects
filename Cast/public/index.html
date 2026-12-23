@@ -235,7 +235,6 @@ input,select,textarea{accent-color:#6553c8}
 <div class="tv-dpad" aria-label="TV directional remote"><button type="button" data-key="up" aria-label="Up">↑</button><button type="button" data-key="left" aria-label="Left">←</button><button type="button" data-key="ok" aria-label="OK">OK</button><button type="button" data-key="right" aria-label="Right">→</button><button type="button" data-key="down" aria-label="Down">↓</button></div>
 <div class="tv-remote-actions"><button type="button" data-key="back">Back</button><button type="button" class="lock" id="tvLockButton">Lock TV</button><button type="button" class="unlock" id="tvUnlockButton">Unlock TV</button><a href="/viewer.html" target="_blank" rel="noopener">Open TV</a></div>
 <div class="tv-remote-foot">Preview mirrors the visitor display. Admin tools remain in the other control tabs.</div></div></section>
-<section id="settings" class="page"><div class="card" style="max-width:850px;margin:0 auto;width:100%;padding:clamp(18px,3vw,30px)"><h2>TV Screensaver</h2><p style="font-size:13px;opacity:.7;margin-top:-4px">Choose what appears on your TV when it has been idle.</p><div class="toggle">Screensaver enabled <input id="ssEnabled" type="checkbox" checked></div><div class="slider"><label>Start after</label><select id="ssDelay" class="btn" style="width:100%;max-width:260px"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60" selected>1 minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option><option value="600">10 minutes</option></select><b id="ssDelayLabel">1 minute</b></div><div class="slider"><label>Wallpaper</label><select id="ssWallpaper" class="btn" style="width:100%;max-width:320px"><option value="aurora">Aurora glow</option><option value="midnight">Midnight blue</option><option value="sunset">Purple sunset</option><option value="orange">Orange glow</option></select></div><div class="toggle">Ambient screensaver sounds <input id="ssSound" type="checkbox"></div><p style="font-size:12px;opacity:.65">Sound is gentle ambient audio. The TV browser may require one tap on the TV screen before it can play sound.</p><button class="btn" id="ssPreview" type="button">Preview screensaver</button><span id="ssSaved" style="font-size:12px;margin-left:10px;opacity:.7">Settings sync to the TV automatically.</span></div></section>
 </main><div class="footer">Rohans Web TV • All controls update the connected display</div></div>
 <script src="/socket.io/socket.io.js"></script>
 <script>
@@ -381,11 +380,6 @@ document.querySelectorAll("button.tab[data-page]").forEach(t=>t.addEventListener
   showPage(t.dataset.page);
 }));
 $("openMusicTab").onclick=e=>{e.preventDefault();showPage("music")};
-$("ssEnabled").addEventListener("change",e=>{state.screensaverEnabled=e.target.checked;send()});
-$("ssDelay").addEventListener("change",e=>{state.screensaverDelay=Math.max(15,Math.min(600,Number(e.target.value)||60));syncScreensaverSettings();send()});
-$("ssWallpaper").addEventListener("change",e=>{state.screensaverWallpaper=e.target.value;send()});
-$("ssSound").addEventListener("change",e=>{state.screensaverSound=e.target.checked;send()});
-$("ssPreview").addEventListener("click",()=>{state.screensaver=true;send();$("ssSaved").textContent="Screensaver preview sent to TV.";setTimeout(()=>$("ssSaved").textContent="Settings sync to the TV automatically.",3000)});
 if(location.hash==="#music")showPage("music");
 showPage("tvControl");
 sync(false);
