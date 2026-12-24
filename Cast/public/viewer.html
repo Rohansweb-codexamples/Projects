@@ -313,7 +313,8 @@ body.cast-locked{cursor:auto!important}body.cast-locked #status,body.cast-locked
 <div id="status"><span id="dot"></span><span id="statusText">Connecting...</span></div>
 <div id="clock">--:--</div><div id="mode">Galaxy Space</div>
 <div id="hint">Remote: arrows control picture • Enter fullscreen</div>
-<script src="/socket.io/socket.io.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/cast-realtime.js"></script>
 <script>
 const modes=["Galaxy Space","Fireworks","Neon Tunnel","Sun","Starfield","Aurora","Cosmic Waves","Meteor Travel","Plasma","Hyperspace"];
 const socket=io({transports:["websocket","polling"],reconnection:true,reconnectionAttempts:Infinity,reconnectionDelay:1000,timeout:10000});
