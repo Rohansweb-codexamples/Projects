@@ -1014,7 +1014,7 @@ window.addEventListener("cast-tv-remote",e=>{if(e.detail==="ok"||e.detail==="bac
  background-repeat:no-repeat!important;
 }
 #screensaver canvas{display:none!important}
-#screensaver .ssBrand,#screensaver .ssInfo,#castLock .cast-lock-card{display:none!important}
+#screensaver .ssBrand,#screensaver .ssInfo,#castLock .cast-lock-card,#castLock .cast-season-info{display:none!important}
 #screensaver .ssInfo,#castLock .cast-season-info{
  position:absolute!important;z-index:4!important;left:4vw!important;bottom:5vh!important;
  right:auto!important;top:auto!important;transform:none!important;
@@ -1065,13 +1065,8 @@ window.addEventListener("cast-tv-remote",e=>{if(e.detail==="ok"||e.detail==="bac
   el.style.setProperty("background-repeat","no-repeat","important");
  });
  document.querySelectorAll(".cast-season-logo").forEach(el=>el.remove());
- const original=saver.querySelector(".ssInfo");
- if(original&&!lock.querySelector(".cast-season-info")){
-  const info=original.cloneNode(true);
-  info.classList.add("cast-season-info");
-  info.removeAttribute("id");
-  lock.appendChild(info);
- }
+ // Keep the lock screen artwork-only; do not clone the screensaver clock onto it.
+ lock.querySelectorAll(".cast-season-info").forEach(el=>el.remove());
  function updateClock(){
   const now=new Date();
   const clock=now.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
