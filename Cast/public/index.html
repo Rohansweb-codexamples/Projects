@@ -246,7 +246,8 @@ input,select,textarea{accent-color:#6553c8}
 <div class="tv-challenge-tool"><h3>Challenge Generator</h3><p>Pick a category and put a random challenge on the big screen.</p><select id="challengeCategory" aria-label="Challenge category"><option>All challenges</option><option>Dance</option><option>Music</option><option>Acting</option><option>Funny</option><option>Christmas</option><option>Quick-fire</option></select><div class="tv-challenge-actions"><button type="button" id="generateChallenge">Generate challenge</button><button type="button" id="hideChallenge">Hide</button></div><div id="challengeStatus" role="status">Ready to play.</div></div>
 <div class="tv-remote-foot">Commands are sent live to connected Cast displays.</div></div></section>
 </main><div class="footer">Rohans Web TV • All controls update the connected display</div></div>
-<script src="/socket.io/socket.io.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/cast-realtime.js"></script>
 <script>
 const modes=["Galaxy","Fireworks","Neon Tunnel","Sun","Starfield","Aurora","Cosmic Waves","Meteor","Plasma","Hyperspace","Matrix","Ocean","Lava","Electric","Rainbow Rings","Bubbles","Laser Grid","Snow","Confetti","Vortex"];
 const colors=["#ff1744","#ff6d00","#ffd600","#76ff03","#00e676","#00b8d4","#00e5ff","#2979ff","#651fff","#d500f9","#ff4081","#ffffff"];
