@@ -1006,7 +1006,7 @@ window.addEventListener("cast-tv-remote",e=>{if(e.detail==="ok"||e.detail==="bac
 </style>
 
 <style id="cast-seasonal-shared-screen">
-/* One seasonal scene, one Cast logo and one clock layout on both idle states. */
+/* Seasonal artwork and a shared clock layout on both idle states. */
 #castLock,#screensaver{
  background-color:#17142b!important;
  background-position:center center!important;
@@ -1015,12 +1015,6 @@ window.addEventListener("cast-tv-remote",e=>{if(e.detail==="ok"||e.detail==="bac
 }
 #screensaver canvas{display:none!important}
 #screensaver .ssBrand,#castLock .cast-lock-card{display:none!important}
-.cast-season-logo{
- position:absolute!important;z-index:4!important;left:50%!important;top:5vh!important;
- transform:translateX(-50%)!important;width:clamp(130px,19vw,270px)!important;
- max-height:24vh!important;object-fit:contain!important;
- filter:drop-shadow(0 8px 24px #0009)!important;pointer-events:none!important;
-}
 #screensaver .ssInfo,#castLock .cast-season-info{
  position:absolute!important;z-index:4!important;left:4vw!important;bottom:5vh!important;
  right:auto!important;top:auto!important;transform:none!important;
@@ -1045,7 +1039,6 @@ window.addEventListener("cast-tv-remote",e=>{if(e.detail==="ok"||e.detail==="bac
 #castLock{display:flex!important;align-items:stretch!important;justify-content:stretch!important;padding:0!important}
 #castLock[hidden]{display:none!important}
 @media(max-width:650px){
- .cast-season-logo{top:4vh!important;width:clamp(120px,36vw,210px)!important}
  #screensaver .ssInfo,#castLock .cast-season-info{left:4vw!important;right:4vw!important;bottom:3vh!important;max-width:none!important}
 }
 </style>
@@ -1071,16 +1064,7 @@ window.addEventListener("cast-tv-remote",e=>{if(e.detail==="ok"||e.detail==="bac
   el.style.setProperty("background-size","cover","important");
   el.style.setProperty("background-repeat","no-repeat","important");
  });
- function addLogo(el){
-  if(el.querySelector(".cast-season-logo"))return;
-  const logo=document.createElement("img");
-  logo.className="cast-season-logo";
-  logo.src=root+"Logo.png";
-  logo.alt="Cast";
-  logo.decoding="async";
-  el.appendChild(logo);
- }
- addLogo(lock);addLogo(saver);
+ document.querySelectorAll(".cast-season-logo").forEach(el=>el.remove());
  const original=saver.querySelector(".ssInfo");
  if(original&&!lock.querySelector(".cast-season-info")){
   const info=original.cloneNode(true);
