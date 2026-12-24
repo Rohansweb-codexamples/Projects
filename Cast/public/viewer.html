@@ -1004,5 +1004,110 @@ window.addEventListener("cast-tv-remote",e=>{if(e.detail==="ok"||e.detail==="bac
 #castLock .cast-lock-card{display:none!important}
 #castLock:focus{outline:none}
 </style>
+
+<style id="cast-seasonal-shared-screen">
+/* One seasonal scene, one Cast logo and one clock layout on both idle states. */
+#castLock,#screensaver{
+ background-color:#17142b!important;
+ background-position:center center!important;
+ background-size:cover!important;
+ background-repeat:no-repeat!important;
+}
+#screensaver canvas{display:none!important}
+#screensaver .ssBrand,#castLock .cast-lock-card{display:none!important}
+.cast-season-logo{
+ position:absolute!important;z-index:4!important;left:50%!important;top:5vh!important;
+ transform:translateX(-50%)!important;width:clamp(130px,19vw,270px)!important;
+ max-height:24vh!important;object-fit:contain!important;
+ filter:drop-shadow(0 8px 24px #0009)!important;pointer-events:none!important;
+}
+#screensaver .ssInfo,#castLock .cast-season-info{
+ position:absolute!important;z-index:4!important;left:4vw!important;bottom:5vh!important;
+ right:auto!important;top:auto!important;transform:none!important;
+ width:auto!important;max-width:min(620px,90vw)!important;
+ padding:clamp(14px,2.4vw,28px) clamp(20px,3vw,38px)!important;
+ border:1px solid #ffffff75!important;border-radius:24px!important;
+ background:linear-gradient(145deg,#17142bdc,#17142b9c)!important;
+ box-shadow:0 16px 48px #0005!important;
+ backdrop-filter:blur(14px)!important;text-align:left!important;
+ color:#fff!important;text-shadow:0 2px 14px #0008!important;
+}
+#screensaver .ssClock,#castLock .cast-season-info .ssClock{
+ font-size:clamp(48px,8vw,112px)!important;letter-spacing:-.045em!important;
+ line-height:1!important;font-variant-numeric:tabular-nums!important;
+}
+#screensaver .ssDate,#castLock .cast-season-info .ssDate{
+ font-size:clamp(14px,1.8vw,23px)!important;margin-top:9px!important;
+}
+#screensaver .ssCaption{display:none!important}
+#castLock .lock-orbit,#castLock .lock-shape,#castLock .lock-face,#castLock .lock-plant,
+#castLock:before,#castLock:after{display:none!important}
+#castLock{display:flex!important;align-items:stretch!important;justify-content:stretch!important;padding:0!important}
+#castLock[hidden]{display:none!important}
+@media(max-width:650px){
+ .cast-season-logo{top:4vh!important;width:clamp(120px,36vw,210px)!important}
+ #screensaver .ssInfo,#castLock .cast-season-info{left:4vw!important;right:4vw!important;bottom:3vh!important;max-width:none!important}
+}
+</style>
+<script id="cast-seasonal-shared-screen">
+(()=>{
+ const root="https://raw.githubusercontent.com/Rohansweb-codexamples/Projects/main/Cast/";
+ const lock=document.getElementById("castLock");
+ const saver=document.getElementById("screensaver");
+ if(!lock||!saver)return;
+ function seasonAsset(now){
+  const m=now.getMonth()+1,d=now.getDate();
+  if(m===12&&d<=25)return "Xmas.png";
+  if((m===12&&d>=26)||(m===1&&d<=2))return "NewYear.png";
+  if(m>=3&&m<=5)return "Spring.png";
+  if(m>=6&&m<=8)return "Summer.png";
+  if(m>=9&&m<=11)return "Autumn.png";
+  return "Winter.png";
+ }
+ const scene=root+encodeURIComponent(seasonAsset(new Date()));
+ [lock,saver].forEach(el=>{
+  el.style.setProperty("background-image",'url("'+scene+'")',"important");
+  el.style.setProperty("background-position","center center","important");
+  el.style.setProperty("background-size","cover","important");
+  el.style.setProperty("background-repeat","no-repeat","important");
+ });
+ function addLogo(el){
+  if(el.querySelector(".cast-season-logo"))return;
+  const logo=document.createElement("img");
+  logo.className="cast-season-logo";
+  logo.src=root+"Logo.png";
+  logo.alt="Cast";
+  logo.decoding="async";
+  el.appendChild(logo);
+ }
+ addLogo(lock);addLogo(saver);
+ const original=saver.querySelector(".ssInfo");
+ if(original&&!lock.querySelector(".cast-season-info")){
+  const info=original.cloneNode(true);
+  info.classList.add("cast-season-info");
+  info.removeAttribute("id");
+  lock.appendChild(info);
+ }
+ function updateClock(){
+  const now=new Date();
+  const clock=now.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+  const date=now.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  [saver,lock].forEach(el=>{
+   const c=el.querySelector(".ssClock"),d=el.querySelector(".ssDate");
+   if(c)c.textContent=clock;
+   if(d)d.textContent=date;
+  });
+ }
+ updateClock();
+ setInterval(updateClock,1000);
+ // Refresh the seasonal artwork if the TV remains open across a season boundary.
+ const refreshSeason=()=>{
+  const next=root+encodeURIComponent(seasonAsset(new Date()));
+  [lock,saver].forEach(el=>el.style.setProperty("background-image",'url("'+next+'")',"important"));
+ };
+ setInterval(refreshSeason,60*60*1000);
+})();
+</script>
+
 </body>
 </html>
