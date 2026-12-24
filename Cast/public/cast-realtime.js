@@ -62,6 +62,10 @@
     channel = db.channel("cast-realtime-bridge")
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "cast_events" }, ({ new: row }) => {
         if (!row || row.sender_id === id) return;
+        if (row.event_name === "tv-lock") {
+          dispatch("tv-lock-state", { locked: !!row.payload?.locked });
+          return;
+        }
         dispatch(row.event_name, row.payload);
       })
       .on("postgres_changes", { event: "UPDATE", schema: "public", table: "cast_state", filter: "id=eq.main" }, ({ new: row }) => {
