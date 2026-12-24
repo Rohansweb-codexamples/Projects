@@ -51,3 +51,42 @@ begin
   alter publication supabase_realtime add table public.cast_state;
 exception when duplicate_object then null;
 end $$;
+
+
+-- Persistent Guess the Song catalogue and audio storage
+create table if not exists public.cast_christmas_songs (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  options jsonb not null,
+  correct_index integer not null check (correct_index between 0 and 3),
+  file_path text not null,
+  public_url text not null,
+  uploaded_at timestamptz not null default now()
+);
+
+alter table public.cast_christmas_songs enable row level security;
+
+drop policy if exists "Cast songs are readable" on public.cast_christmas_songs;
+create policy "Cast songs are readable"
+on public.cast_christmas_songs for select to anon, authenticated using (true);
+
+drop policy if exists "Cast songs can be added" on public.cast_christmas_songs;
+create policy "Cast songs can be added"
+on public.cast_christmas_songs for insert to anon, authenticated with check (
+  jsonb_typeof(options) = 'array' and jsonb_array_length(options) = 4
+);
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('cast-audio', 'cast-audio', true, 104857600,
+  array['audio/mpeg','audio/mp4','audio/wav','audio/ogg','audio/aac','audio/flac','audio/x-m4a','application/octet-stream'])
+on conflict (id) do update set public = true;
+
+drop policy if exists "Cast audio can be uploaded" on storage.objects;
+create policy "Cast audio can be uploaded"
+on storage.objects for insert to anon, authenticated
+with check (bucket_id = 'cast-audio');
+
+drop policy if exists "Cast audio can be listed" on storage.objects;
+create policy "Cast audio can be listed"
+on storage.objects for select to anon, authenticated
+using (bucket_id = 'cast-audio');
