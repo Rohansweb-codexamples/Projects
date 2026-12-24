@@ -1,0 +1,35 @@
+#cloud-config
+package_update: true
+packages:
+  - git
+  - curl
+  - ca-certificates
+  - build-essential
+runcmd:
+  - [ bash, -lc, "curl -fsSL https://deb.nodesource.com/setup_22.x | bash -" ]
+  - [ bash, -lc, "apt-get install -y nodejs" ]
+  - [ bash, -lc, "mkdir -p /opt/cast" ]
+  - [ bash, -lc, "git clone --depth 1 https://github.com/Rohansweb-codexamples/Projects.git /opt/cast/repo" ]
+  - [ bash, -lc, "cd /opt/cast/repo/Cast && npm install --omit=dev" ]
+  - [ bash, -lc, "mkdir -p /opt/cast/repo/Cast/uploads/christmas-songs /opt/cast/repo/Cast/uploads/music-library" ]
+  - [ bash, -lc, "cat > /etc/systemd/system/cast.service <<'EOF'
+[Unit]
+Description=Cast TV Socket.IO server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/cast/repo/Cast
+Environment=NODE_ENV=production
+Environment=PORT=3000
+ExecStart=/usr/bin/node /opt/cast/repo/Cast/server.js
+Restart=always
+RestartSec=3
+User=root
+
+[Install]
+WantedBy=multi-user.target
+EOF" ]
+  - [ bash, -lc, "systemctl daemon-reload && systemctl enable --now cast.service" ]
+  - [ bash, -lc, "ufw allow OpenSSH || true; ufw allow 3000/tcp || true; ufw --force enable || true" ]
