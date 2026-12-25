@@ -4,7 +4,8 @@
   const API = "https://script.google.com/macros/s/AKfycbyt60ELjW-14fuLov58XCkHe5pQznINXLRJ3-z-bspDMQFC04BpEyN7mZSsC8uzT7R5/exec";
   const listeners = new Map();
   const id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random();
-  let role="viewer",state={},connected=false,starting=false,lastEventId=0,eventPoll=null,statePoll=null;\n  const seenEvents=new Set();
+  let role="viewer",state={},connected=false,starting=false,lastEventId=0,eventPoll=null,statePoll=null;
+  const seenEvents=new Set();
   let musicSession=null,musicQuestion=null,musicQuestionTimer=null;
   const songDb = window.supabase?.createClient
     ? window.supabase.createClient("https://cmjgqrvxpctzoxrfawpq.supabase.co","sb_publishable_6DLFLqIYrWT9zbxUWL36mg_36L3BLnx")
