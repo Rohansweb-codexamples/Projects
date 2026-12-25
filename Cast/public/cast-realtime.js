@@ -1,7 +1,7 @@
 /* Cast realtime transport — Google Apps Script backend.
    Supabase is retained only as a temporary read-only source for the Guess the Song catalogue. */
 (() => {
-  const API = "https://script.google.com/macros/s/AKfycbyt60ELjW-14fuLov58XCkHe5pQznINXLRJ3-z-bspDMQFC04BpEyN7mZSsC8uzT7R5/exec";
+  const API = "https://script.google.com/macros/s/AKfycbwjeWJ2fW9Qf23p8HGcpukCySVXZWiea1RqzawGkCwYSQZixSNCkOlbt2M7ZiAwyDKC/exec";
   const listeners = new Map();
   const id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random();
   let role="viewer",state={},connected=false,starting=false,lastEventId=0,eventPoll=null,statePoll=null;
