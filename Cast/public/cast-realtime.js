@@ -4,7 +4,7 @@
   const API = "https://script.google.com/macros/s/AKfycbyt60ELjW-14fuLov58XCkHe5pQznINXLRJ3-z-bspDMQFC04BpEyN7mZSsC8uzT7R5/exec";
   const listeners = new Map();
   const id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random();
-  let role="viewer",state={},connected=false,starting=false,lastEventId=0,eventPoll=null,statePoll=null;
+  let role="viewer",state={},connected=false,starting=false,lastEventId=0,eventPoll=null,statePoll=null;\n  const seenEvents=new Set();
   let musicSession=null,musicQuestion=null,musicQuestionTimer=null;
   const songDb = window.supabase?.createClient
     ? window.supabase.createClient("https://cmjgqrvxpctzoxrfawpq.supabase.co","sb_publishable_6DLFLqIYrWT9zbxUWL36mg_36L3BLnx")
@@ -122,7 +122,7 @@
     await send("bingo-winner",{name,type:round===2?"One Row":"Full House",round});await send("display-settings",state);
   }
   async function handleRow(row){
-    if(!row||!row.id||Number(row.id)<=lastEventId&&row._polled)return;
+    if(!row||!row.id||seenEvents.has(String(row.id)))return;\n    seenEvents.add(String(row.id));if(seenEvents.size>2000){const keep=[...seenEvents].slice(-1000);seenEvents.clear();keep.forEach(x=>seenEvents.add(x));}
     const p=row.payload||{};
     if(row.sender_id===id)return;
     if(p.recipient&&p.recipient!==id)return;
