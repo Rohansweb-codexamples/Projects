@@ -10,7 +10,7 @@
   const db = window.supabase.createClient(URL, KEY);
   const listeners = new Map();
   const id = crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random();
-  let role = "viewer", channel = null, state = {}, starting = false;
+  let role = "viewer", channel = null, state = {}, starting = false, statePoll = null;
 
   const dispatch = (name, payload) => {
     (listeners.get(name) || []).forEach(fn => {
@@ -61,6 +61,7 @@
     }
     if (name === "display-settings") {
       await savePatch(payload || {});
+      dispatch("display-settings", state);
       await send(name, state);
       return;
     }
@@ -88,7 +89,7 @@
 
   const socket = {
     on, emit,
-    disconnect() { if (channel) db.removeChannel(channel); channel = null; },
+    disconnect() { if (channel) db.removeChannel(channel); channel = null; if (statePoll) clearInterval(statePoll); statePoll = null; },
     connect() { start(); }
   };
 
@@ -113,9 +114,23 @@
     await send("display-settings", state);
   }
 
+  async function pollSharedState() {
+    if (role === "controller") return;
+    const { data, error } = await db.from("cast_state").select("state").eq("id", "main").maybeSingle();
+    if (error) { console.warn("Cast state refresh failed:", error.message); return; }
+    const next = data?.state || {};
+    if (JSON.stringify(next) !== JSON.stringify(state)) {
+      state = next;
+      dispatch("display-settings", state);
+      dispatch("bingo-state", state);
+    }
+  }
+
   async function start() {
     if (channel || starting) return;
     starting = true;
+    if (statePoll) clearInterval(statePoll);
+    statePoll = setInterval(pollSharedState, 1500);
     channel = db.channel("cast-realtime-events")
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "cast_events" }, async ({ new: row }) => {
         if (!row || row.sender_id === id) return;
