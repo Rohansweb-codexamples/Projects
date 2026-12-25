@@ -145,3 +145,4 @@ function castLatestId_() {
   if (lastRow < 2) return 0;
   return Number(sheet.getRange(lastRow, 1).getValue()) || 0;
 }
+\nfunction castLatestId_() {\n  const sheet = castEventsSheet_();\n  const lastRow = sheet.getLastRow();\n  if (lastRow < 2) return 0;\n  return Number(sheet.getRange(lastRow, 1).getValue()) || 0;\n}\n
