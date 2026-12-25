@@ -12,6 +12,16 @@
   const id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random();
   let role = "viewer", channel = null, state = {}, starting = false;
   let statePoll = null, eventPoll = null, lastEventId = 0, seen = new Set(), connected = false;
+  let musicSession = null, musicQuestion = null, musicQuestionTimer = null;
+  const publicMusicState = () => ({active:!!musicSession,code:musicSession?.code||"",players:musicSession?[...musicSession.players.values()].map(p=>({id:p.id,name:p.name,score:p.score,answered:p.answered})):[]});
+  const emitMusicState = async () => { const s=publicMusicState(); await send("music-game-state",s); }; 
+  const finishMusicQuestion = async () => {
+    if(!musicQuestion||!musicSession)return;
+    if(musicQuestionTimer)clearTimeout(musicQuestionTimer); musicQuestionTimer=null;
+    const q=musicQuestion; musicQuestion=null;
+    await send("music-game-reveal",{correctAnswer:q.options[q.correctIndex],correctIndex:q.correctIndex});
+    await emitMusicState();
+  };
 
   const dispatch = (name, payload) => {
     (listeners.get(name) || []).forEach(fn => { try { fn(payload); } catch (e) { console.error("Cast event handler:", name, e); } });
@@ -57,6 +67,27 @@
       return;
     }
     if(name==="bingo-claim" && role==="player") { await send(name,{...(payload||{}),__sender:id}); return; }
+    if(name==="music-game-start" && role==="music-controller") {
+      if(musicQuestionTimer)clearTimeout(musicQuestionTimer);
+      musicQuestion=null; musicSession={code:String(Math.floor(100000+Math.random()*900000)),players:new Map()};
+      await send("music-game-session",{active:true,code:musicSession.code}); await emitMusicState(); return;
+    }
+    if(name==="music-game-end" && role==="music-controller") {
+      if(musicQuestionTimer)clearTimeout(musicQuestionTimer);
+      musicQuestionTimer=null;musicQuestion=null;musicSession=null;
+      await send("music-game-ended",{});await emitMusicState();return;
+    }
+    if(name==="music-game-question" && role==="music-controller" && musicSession) {
+      const {data,error}=await db.from("cast_christmas_songs").select("id,title,options,correct_index,public_url,audio_path,file_path").eq("id",String(payload?.songId||"")).maybeSingle();
+      if(error||!data){dispatch("music-game-error",{message:error?.message||"Song not found in the shared song library."});return;}
+      if(musicQuestionTimer)clearTimeout(musicQuestionTimer);
+      const duration=Math.max(5,Math.min(90,Number(payload?.duration)||15));
+      musicQuestion={title:data.title,url:data.public_url||data.audio_path||data.file_path,options:data.options,correctIndex:Number(data.correct_index),duration,startedAt:Date.now()};
+      musicSession.players.forEach(p=>p.answered=false);
+      await send("music-game-question",{title:musicQuestion.title,url:musicQuestion.url,options:musicQuestion.options,duration,startedAt:musicQuestion.startedAt});
+      musicQuestionTimer=setTimeout(finishMusicQuestion,duration*1000);await emitMusicState();return;
+    }
+    if(name==="music-game-skip" && role==="music-controller"){await finishMusicQuestion();return;}
     if(name==="reset-display" && role==="controller") { state={}; try{await savePatch({});await send(name,{});}catch(e){} return; }
     await send(name,payload||{});
   };
@@ -84,9 +115,31 @@
     if(!row||!row.id||seen.has(row.id)||row.sender_id===id)return;
     seen.add(row.id); if(seen.size>1500)seen=new Set(Array.from(seen).slice(-750));
     const p=row.payload||{};
+    if(p.recipient&&p.recipient!==id)return;
     if(row.event_name==="bingo-claim"&&role==="controller"){await processBingoClaim(p);return;}
+    if(row.event_name==="music-game-join"&&role==="music-controller"){
+      if(!musicSession||String(p.code||"")!==musicSession.code){await send("music-game-join-error",{recipient:row.sender_id,message:"That game code is not active. Scan the TV QR code again."});return;}
+      const playerId=row.sender_id||p.__sender;if(!playerId)return;
+      const name=String(p.name||"Player").trim().slice(0,22)||"Player";
+      musicSession.players.set(playerId,{id:playerId,name,score:0,answered:false});
+      await send("music-game-joined",{recipient:playerId,name,code:musicSession.code});
+      await send("music-game-player-joined",{name});await emitMusicState();
+      if(musicQuestion)await send("music-game-question",{recipient:playerId,title:musicQuestion.title,url:musicQuestion.url,options:musicQuestion.options,duration:musicQuestion.duration,startedAt:musicQuestion.startedAt});
+      return;
+    }
+    if(row.event_name==="music-game-answer"&&role==="music-controller"){
+      const player=musicSession?.players.get(row.sender_id);if(!player||!musicQuestion||player.answered)return;
+      const answer=Number(p.answerIndex);if(!Number.isInteger(answer)||answer<0||answer>3)return;
+      player.answered=true;
+      const elapsed=Math.max(0,Date.now()-musicQuestion.startedAt),correct=answer===musicQuestion.correctIndex;
+      const points=correct?Math.max(100,Math.round(1000*(1-elapsed/(musicQuestion.duration*1000)))):0;
+      player.score+=points;
+      await send("music-game-answer-received",{recipient:player.id,correct,points});
+      await send("music-game-score-update",publicMusicState().players);await emitMusicState();return;
+    }
     if(row.event_name==="bingo-claim-rejected"&&p.recipient&&p.recipient!==id)return;
     if(row.event_name==="display-settings"){state={...state,...p};dispatch("display-settings",state);dispatch("bingo-state",state);return;}
+    if(row.event_name==="music-game-state"&&role==="music-controller") { dispatch(row.event_name,p); return; }
     if(row.event_name==="bingo-winner"){dispatch("bingo-winner",p);return;}
     if(row.event_name==="tv-lock"){dispatch("tv-lock-state",{locked:!!p.locked});return;}
     dispatch(row.event_name,p);
