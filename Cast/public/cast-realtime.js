@@ -7,6 +7,7 @@
   let role="viewer",state={},connected=false,starting=false,lastEventId=0,eventPoll=null,statePoll=null;
   const seenEvents=new Set();
   let musicSession=null,musicQuestion=null,musicQuestionTimer=null;
+  let christmasSession=null,christmasQuestion=null;
   const songDb = window.supabase?.createClient
     ? window.supabase.createClient("https://cmjgqrvxpctzoxrfawpq.supabase.co","sb_publishable_6DLFLqIYrWT9zbxUWL36mg_36L3BLnx")
     : null;
@@ -104,6 +105,34 @@
       musicQuestionTimer=setTimeout(finishMusicQuestion,duration*1000);await emitMusicState();return;
     }
     if(name==="music-game-skip"&&["controller","music-controller"].includes(role)){await finishMusicQuestion();return}
+    if(name==="christmas-player-start"&&role==="controller"){
+      christmasSession={code:String(Math.floor(100000+Math.random()*900000)),players:new Map()};
+      const info={active:true,code:christmasSession.code,players:[]};
+      await send("christmas-player-session",info);dispatch("christmas-player-session",info);return;
+    }
+    if(name==="christmas-player-end"&&role==="controller"){
+      if(christmasSession){await send("christmas-player-ended",{});dispatch("christmas-player-ended",{});}
+      christmasSession=null;christmasQuestion=null;return;
+    }
+    if(name==="christmas-quiz-question"&&role==="controller"){
+      christmasQuestion={...payload,startedAt:Date.now()};
+      await send("christmas-quiz-question",payload);
+      if(christmasSession){
+        const q={number:payload.number,total:payload.total,question:payload.question,options:payload.options,duration:payload.duration,startedAt:christmasQuestion.startedAt};
+        for(const player of christmasSession.players.values()){player.answered=false;await send("christmas-player-question",{...q,recipient:player.id});}
+      }
+      return;
+    }
+    if(name==="christmas-quiz-reveal"&&role==="controller"){
+      await send(name,payload||{});
+      if(christmasSession)await send("christmas-player-reveal",payload||{});
+      return;
+    }
+    if(name==="christmas-quiz-end"&&role==="controller"){
+      await send(name,payload||{});
+      if(christmasSession){await send("christmas-player-ended",{});dispatch("christmas-player-ended",{});}
+      christmasSession=null;christmasQuestion=null;return;
+    }
     if(name==="reset-display"&&role==="controller"){state={};await savePatch({});await send(name,{});return}
     await send(name,payload||{});
   }
@@ -146,6 +175,30 @@
       const points=correct?Math.max(100,Math.round(1000*(1-elapsed/(musicQuestion.duration*1000)))):0;player.score+=points;
       await send("music-game-answer-received",{recipient:player.id,correct,points});
       await send("music-game-score-update",publicMusicState().players);await emitMusicState();return;
+    }
+    if(row.event_name==="christmas-player-join"&&role==="controller"){
+      if(!christmasSession||String(p.code||"")!==christmasSession.code){await send("christmas-player-join-error",{recipient:row.sender_id,message:"That quiz is not accepting players. Scan the TV QR code again."});return}
+      const playerId=row.sender_id;if(!playerId)return;
+      const name=String(p.name||"Player").trim().slice(0,22)||"Player";
+      christmasSession.players.set(playerId,{id:playerId,name,score:0,answered:false});
+      await send("christmas-player-joined",{recipient:playerId,name,code:christmasSession.code});
+      const list=[...christmasSession.players.values()].map(x=>({name:x.name,score:x.score}));
+      await send("christmas-player-roster",{players:list});dispatch("christmas-player-roster",{players:list});
+      if(christmasQuestion)await send("christmas-player-question",{recipient:playerId,number:christmasQuestion.number,total:christmasQuestion.total,question:christmasQuestion.question,options:christmasQuestion.options,duration:christmasQuestion.duration,startedAt:christmasQuestion.startedAt});
+      return;
+    }
+    if(row.event_name==="christmas-player-answer"&&role==="controller"){
+      const player=christmasSession?.players.get(row.sender_id);if(!player||!christmasQuestion||player.answered)return;
+      const answer=Number(p.answerIndex);if(!Number.isInteger(answer)||answer<0||answer>3)return;
+      player.answered=true;
+      const elapsed=Math.max(0,Date.now()-christmasQuestion.startedAt);
+      const correct=answer===Number(christmasQuestion.correctIndex);
+      const points=correct?Math.max(100,Math.round(1000*(1-elapsed/(Math.max(1,Number(christmasQuestion.duration)||15)*1000)))):0;
+      player.score+=points;
+      await send("christmas-player-answer-received",{recipient:player.id,correct,points,score:player.score});
+      const players=[...christmasSession.players.values()].map(x=>({name:x.name,score:x.score,answered:x.answered})).sort((a,b)=>b.score-a.score);
+      await send("christmas-player-roster",{players});dispatch("christmas-player-roster",{players});
+      return;
     }
     if(row.event_name==="display-settings"){state={...state,...p};dispatch("display-settings",state);dispatch("bingo-state",state);return}
     if(row.event_name==="music-game-state"&&["controller","music-controller"].includes(role)){dispatch(row.event_name,p);return}
