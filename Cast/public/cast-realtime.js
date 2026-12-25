@@ -63,7 +63,7 @@
       dispatch("bingo-state",state);
       dispatch(role==="controller"?"controller-initial-state":"initial-state",state);
       if(role==="viewer")dispatch("tv-lock-state",{locked:!!state.tvLocked});
-      if(role==="music-controller"&&songDb){
+      if(["controller","music-controller"].includes(role)&&songDb){
         const {data,error}=await songDb.from("cast_christmas_songs").select("id,title,artist,options,correct_index,category,audio_path,public_url,file_path,filename").eq("active",true).order("sort_order").order("title");
         if(error)throw error;
         dispatch("music-library",(data||[]).map(x=>({...x,correctIndex:x.correct_index,url:x.public_url||x.audio_path||x.file_path})));
@@ -83,16 +83,16 @@
       await send("bingo-winner",{name:winner,type,round:state.bingoRound||1});await send("display-settings",state);return;
     }
     if(name==="bingo-claim"&&role==="player"){await send(name,{...(payload||{}),__sender:id});return}
-    if(name==="music-game-start"&&role==="music-controller"){
+    if(name==="music-game-start"&&["controller","music-controller"].includes(role)){
       if(musicQuestionTimer)clearTimeout(musicQuestionTimer);musicQuestion=null;
       musicSession={code:String(Math.floor(100000+Math.random()*900000)),players:new Map()};
       const s={active:true,code:musicSession.code};await send("music-game-session",s);dispatch("music-game-session",s);await emitMusicState();return;
     }
-    if(name==="music-game-end"&&role==="music-controller"){
+    if(name==="music-game-end"&&["controller","music-controller"].includes(role)){
       if(musicQuestionTimer)clearTimeout(musicQuestionTimer);musicQuestionTimer=null;musicQuestion=null;musicSession=null;
       await send("music-game-ended",{});dispatch("music-game-ended",{});await emitMusicState();return;
     }
-    if(name==="music-game-question"&&role==="music-controller"&&musicSession){
+    if(name==="music-game-question"&&["controller","music-controller"].includes(role)&&musicSession){
       if(!songDb){dispatch("music-game-error",{message:"Song catalogue is not available."});return}
       const {data,error}=await songDb.from("cast_christmas_songs").select("id,title,options,correct_index,public_url,audio_path,file_path").eq("id",String(payload?.songId||"")).maybeSingle();
       if(error||!data){dispatch("music-game-error",{message:error?.message||"Song not found in the shared song library."});return}
@@ -103,7 +103,7 @@
       await send("music-game-question",{title:musicQuestion.title,url:musicQuestion.url,options:musicQuestion.options,duration,startedAt:musicQuestion.startedAt});
       musicQuestionTimer=setTimeout(finishMusicQuestion,duration*1000);await emitMusicState();return;
     }
-    if(name==="music-game-skip"&&role==="music-controller"){await finishMusicQuestion();return}
+    if(name==="music-game-skip"&&["controller","music-controller"].includes(role)){await finishMusicQuestion();return}
     if(name==="reset-display"&&role==="controller"){state={};await savePatch({});await send(name,{});return}
     await send(name,payload||{});
   }
@@ -129,7 +129,7 @@
     if(row.sender_id===id)return;
     if(p.recipient&&p.recipient!==id)return;
     if(row.event_name==="bingo-claim"&&role==="controller"){await processBingoClaim(p);return}
-    if(row.event_name==="music-game-join"&&role==="music-controller"){
+    if(row.event_name==="music-game-join"&&["controller","music-controller"].includes(role)){
       if(!musicSession||String(p.code||"")!==musicSession.code){await send("music-game-join-error",{recipient:row.sender_id,message:"That game code is not active. Scan the TV QR code again."});return}
       const playerId=row.sender_id||p.__sender;if(!playerId)return;
       const name=String(p.name||"Player").trim().slice(0,22)||"Player";
@@ -139,7 +139,7 @@
       if(musicQuestion)await send("music-game-question",{recipient:playerId,title:musicQuestion.title,url:musicQuestion.url,options:musicQuestion.options,duration:musicQuestion.duration,startedAt:musicQuestion.startedAt});
       return;
     }
-    if(row.event_name==="music-game-answer"&&role==="music-controller"){
+    if(row.event_name==="music-game-answer"&&["controller","music-controller"].includes(role)){
       const player=musicSession?.players.get(row.sender_id);if(!player||!musicQuestion||player.answered)return;
       const answer=Number(p.answerIndex);if(!Number.isInteger(answer)||answer<0||answer>3)return;
       player.answered=true;const elapsed=Math.max(0,Date.now()-musicQuestion.startedAt),correct=answer===musicQuestion.correctIndex;
@@ -148,7 +148,7 @@
       await send("music-game-score-update",publicMusicState().players);await emitMusicState();return;
     }
     if(row.event_name==="display-settings"){state={...state,...p};dispatch("display-settings",state);dispatch("bingo-state",state);return}
-    if(row.event_name==="music-game-state"&&role==="music-controller"){dispatch(row.event_name,p);return}
+    if(row.event_name==="music-game-state"&&["controller","music-controller"].includes(role)){dispatch(row.event_name,p);return}
     if(row.event_name==="bingo-winner"){dispatch("bingo-winner",p);return}
     if(row.event_name==="tv-lock"){dispatch("tv-lock-state",{locked:!!p.locked});return}
     dispatch(row.event_name,p);
