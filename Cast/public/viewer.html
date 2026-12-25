@@ -1111,15 +1111,19 @@ window.addEventListener("cast-tv-remote",e=>{if(e.detail==="ok"||e.detail==="bac
   <div class="cq-tv-question" id="cqTvQuestion">Get ready!</div>
   <div class="cq-tv-options" id="cqTvOptions"></div>
   <div class="cq-tv-timer" id="cqTvTimer">Choose your answer!</div>
+  <div id="cqTvJoin" style="display:none;margin:22px auto 0;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap"><div id="cqTvQr" style="background:#fff;padding:10px;border-radius:14px;width:132px;height:132px"></div><div style="text-align:left"><div style="font-size:clamp(17px,2vw,25px);font-weight:1000;color:#ffdf9b">SCAN TO PLAY</div><div style="font-size:clamp(13px,1.5vw,19px);margin-top:6px">Join on your phone</div><div id="cqTvCode" style="font-size:clamp(25px,3vw,38px);font-weight:1000;letter-spacing:.16em;margin-top:6px"></div><div id="cqTvPlayers" style="font-size:14px;margin-top:5px;color:#ccebd8">0 players joined</div></div></div>
  </div>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script id="cast-christmas-quiz-controller">
-(()=>{const root=document.getElementById("castChristmasQuiz"),count=document.getElementById("cqTvCount"),question=document.getElementById("cqTvQuestion"),options=document.getElementById("cqTvOptions"),timer=document.getElementById("cqTvTimer");let tick=null;
+(()=>{const root=document.getElementById("castChristmasQuiz"),count=document.getElementById("cqTvCount"),question=document.getElementById("cqTvQuestion"),options=document.getElementById("cqTvOptions"),timer=document.getElementById("cqTvTimer"),join=document.getElementById("cqTvJoin"),qr=document.getElementById("cqTvQr"),codeEl=document.getElementById("cqTvCode"),playersEl=document.getElementById("cqTvPlayers");let tick=null;
 function hide(){root.classList.remove("show");clearInterval(tick)}
+function session(d){if(!d||!d.active)return;join.style.display="flex";codeEl.textContent=d.code||"";qr.innerHTML="";const url=location.origin+"/christmas-join.html?code="+encodeURIComponent(d.code||"");if(window.QRCode)new QRCode(qr,{text:url,width:112,height:112,colorDark:"#10271f",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});playersEl.textContent="0 players joined"}
+function roster(d){const n=(d&&d.players||[]).length;playersEl.textContent=n+" player"+(n===1?"":"s")+" joined"}
 function show(d){if(!d||typeof d.question!=="string")return;clearInterval(tick);root.classList.add("show");count.textContent="QUESTION "+d.number+" OF "+d.total;question.textContent=d.question;options.innerHTML="";(d.options||[]).forEach((label,i)=>{const el=document.createElement("div");el.className="cq-tv-option";el.textContent=String.fromCharCode(65+i)+". "+label;el.dataset.index=i;options.append(el)});let left=Number(d.duration)||15;timer.textContent="Choose your answer · "+left+" seconds";tick=setInterval(()=>{left=Math.max(0,left-1);timer.textContent=left?"Choose your answer · "+left+" seconds":"Time is up!";if(!left)clearInterval(tick)},1000)}
 function reveal(d){if(!d)return;clearInterval(tick);[...options.children].forEach((el,i)=>{if(i===Number(d.correctIndex))el.classList.add("correct")});timer.textContent="Correct answer: "+String(d.answer||"")}
-function finish(){hide();root.classList.add("show");count.textContent="CAST CHRISTMAS QUIZ";question.textContent="Merry Christmas!";options.innerHTML="";timer.textContent="Thanks for playing!"}
-if(typeof socket!=="undefined"){socket.on("christmas-quiz-question",show);socket.on("christmas-quiz-reveal",reveal);socket.on("christmas-quiz-end",finish)}
+function finish(){hide();join.style.display="none";root.classList.add("show");count.textContent="CAST CHRISTMAS QUIZ";question.textContent="Merry Christmas!";options.innerHTML="";timer.textContent="Thanks for playing!"}
+if(typeof socket!=="undefined"){socket.on("christmas-quiz-question",show);socket.on("christmas-quiz-reveal",reveal);socket.on("christmas-quiz-end",finish);socket.on("christmas-player-session",session);socket.on("christmas-player-roster",roster);socket.on("christmas-player-ended",()=>{join.style.display="none"})}
 window.addEventListener("cast-tv-remote",e=>{if(e.detail==="back"||e.detail==="home")hide()});
 })();
 </script>
