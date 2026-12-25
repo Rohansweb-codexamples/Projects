@@ -3,5 +3,9 @@
   "framework": null,
   "buildCommand": null,
   "outputDirectory": "public",
-  "cleanUrls": false
+  "cleanUrls": false,
+  "rewrites": [
+    { "source": "/bingo-admin", "destination": "/bingo-admin.html" },
+    { "source": "/bingo", "destination": "/bingo.html" }
+  ]
 }
