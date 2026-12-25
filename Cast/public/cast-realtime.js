@@ -14,7 +14,7 @@
   let statePoll = null, eventPoll = null, lastEventId = 0, seen = new Set(), connected = false;
   let musicSession = null, musicQuestion = null, musicQuestionTimer = null;
   const publicMusicState = () => ({active:!!musicSession,code:musicSession?.code||"",players:musicSession?[...musicSession.players.values()].map(p=>({id:p.id,name:p.name,score:p.score,answered:p.answered})):[]});
-  const emitMusicState = async () => { const s=publicMusicState(); await send("music-game-state",s); }; 
+  const emitMusicState = async () => { const s=publicMusicState(); await send("music-game-state",s); dispatch("music-game-state",s); }; 
   const finishMusicQuestion = async () => {
     if(!musicQuestion||!musicSession)return;
     if(musicQuestionTimer)clearTimeout(musicQuestionTimer); musicQuestionTimer=null;
@@ -28,7 +28,7 @@
     (listeners.get("*") || []).forEach(fn => { try { fn({ event: name, payload }); } catch (e) { console.error(e); } });
   };
   const on = (name, fn) => { if (!listeners.has(name)) listeners.set(name, []); listeners.get(name).push(fn); return socket; };
-  const markConnected = () => { if (!connected) { connected = true; dispatch("connect"); dispatch("connection-status", {viewers:1,controllers:1}); } };
+  const markConnected = () => { if (!connected) { connected = true; dispatch("connect"); } };
   const markDisconnected = () => { if (connected) { connected = false; dispatch("disconnect"); } };
   const send = async (name, payload = {}) => {
     const { error } = await db.from("cast_events").insert({event_name:name,payload,sender_id:id,sender_role:role});
@@ -70,12 +70,12 @@
     if(name==="music-game-start" && role==="music-controller") {
       if(musicQuestionTimer)clearTimeout(musicQuestionTimer);
       musicQuestion=null; musicSession={code:String(Math.floor(100000+Math.random()*900000)),players:new Map()};
-      await send("music-game-session",{active:true,code:musicSession.code}); await emitMusicState(); return;
+      await send("music-game-session",{active:true,code:musicSession.code}); dispatch("music-game-session",{active:true,code:musicSession.code}); await emitMusicState(); return;
     }
     if(name==="music-game-end" && role==="music-controller") {
       if(musicQuestionTimer)clearTimeout(musicQuestionTimer);
       musicQuestionTimer=null;musicQuestion=null;musicSession=null;
-      await send("music-game-ended",{});await emitMusicState();return;
+      await send("music-game-ended",{});dispatch("music-game-ended",{});await emitMusicState();return;
     }
     if(name==="music-game-question" && role==="music-controller" && musicSession) {
       const {data,error}=await db.from("cast_christmas_songs").select("id,title,options,correct_index,public_url,audio_path,file_path").eq("id",String(payload?.songId||"")).maybeSingle();
@@ -175,12 +175,13 @@
       clearInterval(statePoll);clearInterval(eventPoll);
       statePoll=setInterval(pollSharedState,1100);
       eventPoll=setInterval(pollEvents,700);
-      channel=db.channel("cast-realtime-events")
+      channel=db.channel("cast-realtime-events",{config:{presence:{key:id}}})
+        .on("presence",{event:"sync"},()=>{const all=channel.presenceState();let viewers=0,controllers=0;Object.values(all).flat().forEach(p=>{if(p.role==="viewer")viewers++;if(p.role==="controller")controllers++;});dispatch("connection-status",{viewers,controllers});})
         .on("postgres_changes",{event:"INSERT",schema:"public",table:"cast_events"},({new:row})=>handleRow(row))
         .on("postgres_changes",{event:"UPDATE",schema:"public",table:"cast_state",filter:"id=eq.main"},({new:row})=>{
           if(row?.state){state=row.state;if(role!=="controller"){dispatch("display-settings",state);dispatch("bingo-state",state);}}
         })
-        .subscribe(status=>{if(status==="SUBSCRIBED")markConnected();});
+        .subscribe(async status=>{if(status==="SUBSCRIBED"){markConnected();try{await channel.track({id,role});}catch(e){console.warn("Cast presence unavailable:",e.message);}}});
       markConnected();
     } catch(e) {
       console.error("Cast transport failed to start:",e.message);
