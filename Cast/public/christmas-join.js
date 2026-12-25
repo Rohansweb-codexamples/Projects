@@ -1,0 +1,13 @@
+(()=>{const $=id=>document.getElementById(id);const socket=io();const params=new URLSearchParams(location.search);$("gameCode").value=params.get("code")||"";let joined=false,started=false,answered=false,score=0,tick=null;
+function notice(t){$("notice").textContent=t}
+function join(){if(started)return;const name=$("playerName").value.trim(),code=$("gameCode").value.trim();if(!name||!/^\d{6}$/.test(code)){$("joinNotice").textContent="Enter your name and the 6-digit code from the TV.";return}started=true;$("joinButton").disabled=true;socket.emit("identify","christmas-player");socket.emit("christmas-player-join",{name,code})}
+$("joinButton").onclick=join;
+socket.on("connect",()=>{if(started)socket.emit("identify","christmas-player")});
+if(params.get("code"))$("playerName").focus();
+socket.on("christmas-player-join-error",d=>{started=false;$("joinButton").disabled=false;$("joinNotice").textContent=d.message||"Could not join this game."});
+socket.on("christmas-player-joined",d=>{joined=true;$("joinPanel").classList.add("hidden");$("gamePanel").classList.remove("hidden");$("welcome").textContent="Playing as "+d.name;$("joinNotice").textContent="";notice("You're in! Get ready…")});
+socket.on("christmas-player-question",d=>{if(!joined)return;answered=false;$("questionNumber").textContent="Question "+d.number+" / "+d.total;$("question").textContent=d.question;$("choices").innerHTML="";(d.options||[]).forEach((label,i)=>{const b=document.createElement("button");b.className="choice";b.textContent=String.fromCharCode(65+i)+". "+label;b.onclick=()=>{if(answered)return;answered=true;socket.emit("christmas-player-answer",{answerIndex:i});[...$("choices").children].forEach(x=>x.disabled=true);b.classList.add("selected");notice("Answer sent!");};$("choices").append(b)});const end=Number(d.startedAt)+(Number(d.duration)||15)*1000;clearInterval(tick);const update=()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));$("timer").textContent=left?left+" seconds left":"Time is up";if(!left)clearInterval(tick)};update();tick=setInterval(update,250);notice("Choose your answer!")});
+socket.on("christmas-player-answer-received",d=>{score=Number(d.score)||score+Number(d.points||0);$("score").textContent=score;notice(d.correct?"Correct! +"+d.points+" points":"Not quite — keep going!")});
+socket.on("christmas-player-reveal",d=>{clearInterval(tick);notice("The answer was: "+String(d.answer||""))});
+socket.on("christmas-player-ended",()=>{clearInterval(tick);$("timer").textContent="Quiz finished";$("question").textContent="Merry Christmas!";$("choices").innerHTML="";notice("Final score: "+score+" points. Thanks for playing!")});
+})();
