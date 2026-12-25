@@ -42,6 +42,7 @@
   const emit = async (name, payload) => {
     if (name === "identify") {
       role = String(payload || "viewer");
+      if(channel&&connected){try{await channel.track({id,role});}catch(e){}}
       try {
         const {data,error}=await db.from("cast_state").select("state").eq("id","main").maybeSingle();
         if(error) throw error;
