@@ -18,6 +18,8 @@ function doGet(e) {
       result = { ok: true, service: "Cast Apps Script", version: CAST_VERSION, time: new Date().toISOString() };
     } else if (action === "poll") {
       result = castPoll_(Number(p.since || 0), Math.min(250, Math.max(1, Number(p.limit || 100))));
+    } else if (action === "latest") {
+      result = { ok: true, latestId: castLatestId_() };
     } else if (action === "state") {
       result = { ok: true, state: castGetState_() };
     } else {
