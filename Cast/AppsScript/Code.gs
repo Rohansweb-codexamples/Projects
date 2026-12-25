@@ -138,3 +138,10 @@ function setupCastDatabase() {
   Logger.log("Cast database ready: " + ss.getUrl());
   return ss.getUrl();
 }
+
+function castLatestId_() {
+  const sheet = castEventsSheet_();
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return 0;
+  return Number(sheet.getRange(lastRow, 1).getValue()) || 0;
+}
