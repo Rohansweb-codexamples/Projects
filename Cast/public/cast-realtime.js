@@ -27,17 +27,36 @@
     (listeners.get(name) || []).forEach(fn => { try { fn(payload); } catch (e) { console.error("Cast event handler:", name, e); } });
     (listeners.get("*") || []).forEach(fn => { try { fn({ event: name, payload }); } catch (e) { console.error(e); } });
   };
-  const on = (name, fn) => { if (!listeners.has(name)) listeners.set(name, []); listeners.get(name).push(fn); return socket; };
+  const on = (name, fn) => {
+    if (!listeners.has(name)) listeners.set(name, []);
+    listeners.get(name).push(fn);
+    // The Supabase connection can finish before the page registers its handlers.
+    // Replay connection state so legacy pages always identify their role.
+    if (name === "connect" && connected) queueMicrotask(() => { try { fn(); } catch (e) { console.error(e); } });
+    if (name === "connection-status" && connected) queueMicrotask(() => {
+      const all = channel?.presenceState?.() || {};
+      let viewers = 0, controllers = 0;
+      Object.values(all).flat().forEach(p => { if (p.role === "viewer") viewers++; if (p.role === "controller") controllers++; });
+      try { fn({viewers,controllers}); } catch (e) { console.error(e); }
+    });
+    return socket;
+  };
   const markConnected = () => { if (!connected) { connected = true; dispatch("connect"); } };
   const markDisconnected = () => { if (connected) { connected = false; dispatch("disconnect"); } };
   const send = async (name, payload = {}) => {
     const { error } = await db.from("cast_events").insert({event_name:name,payload,sender_id:id,sender_role:role});
-    if (error) { console.error("Cast event send failed:", error.message); dispatch("connection-error",{message:error.message}); }
+    if (error) {
+      console.error("Cast event send failed:", error.message);
+      dispatch("connection-error",{message:"Could not save "+name+": "+error.message});
+      return false;
+    }
+    return true;
   };
   const savePatch = async patch => {
     state = { ...state, ...(patch || {}) };
     const { error } = await db.from("cast_state").upsert({id:"main",state,updated_at:new Date().toISOString()});
-    if (error) { console.error("Cast state save failed:", error.message); dispatch("connection-error",{message:error.message}); throw error; }
+    if (error) { console.error("Cast state save failed:", error.message); dispatch("connection-error",{message:"Could not save Cast state: "+error.message}); throw error; }
+    return true;
   };
   const emit = async (name, payload) => {
     if (name === "identify") {
