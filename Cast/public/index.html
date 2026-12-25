@@ -255,7 +255,7 @@ input,select,textarea{accent-color:#6553c8}
 </div>
 <script>
 (()=>{
-const $=id=>document.getElementById(id),socket=window.CastControllerSocket;
+const $=id=>document.getElementById(id);let socket=null;
 const bank=[
 ["What colour is Rudolph's nose?","Red","Blue","Green","Gold",0],
 ["Which reindeer is famous for having a red nose?","Dasher","Rudolph","Comet","Cupid",1],
@@ -286,9 +286,29 @@ const bank=[
 ["Which king is visited by the three wise men in the Christmas story?","Herod","David","Solomon","Saul",0],
 ["What is the name of the day after Christmas Day in the UK?","St Stephen's Day","Boxing Day","New Year's Eve","Twelfth Night",1],
 ["Which singer released the hit 'All I Want for Christmas Is You'?","Kylie Minogue","Mariah Carey","Ariana Grande","Whitney Houston",1],
-["How many doors are on a traditional Advent calendar for December?","12","24","25","31",1]
+["How many doors are on a traditional Advent calendar for December?","12","24","25","31",1],
+["What is the name of the town where The Polar Express begins?","Grand Rapids","North Pole","Chicago","New York",0],
+["Which festive plant has bright red berries and prickly leaves?","Mistletoe","Holly","Ivy","Laurel",1],
+["What is the name of the little girl in The Nutcracker?","Clara","Anna","Elsa","Wendy",0],
+["Which Christmas song features a snowman named Parson Brown?","Frosty the Snowman","Winter Wonderland","Let It Snow","Sleigh Ride",1],
+["Where is Santa traditionally said to live?","Iceland","The North Pole","Greenland","Lapland",1],
+["Which ocean surrounds the North Pole?","Atlantic Ocean","Indian Ocean","Arctic Ocean","Pacific Ocean",2],
+["What is the name of the Grinch's mountain?","Mount Crumpit","Mount Snowdon","Mount Everest","Mount Holly",0],
+["What is often placed inside a British Christmas cracker?","A small toy or gift","A chocolate egg","A candle","A bauble",0],
+["Which spice is commonly used in gingerbread?","Paprika","Ginger","Basil","Cumin",1],
+["What colour are mistletoe berries?","Blue","Purple","White","Orange",2],
+["Which reindeer name means lightning in German?","Dasher","Blitzen","Cupid","Comet",1],
+["What is the name of the train in The Polar Express?","The Christmas Flyer","The Polar Express","The North Star","The Santa Special",1],
+["Which Christmas film features a department store Santa called Kris Kringle?","Miracle on 34th Street","Elf","The Holiday","Arthur Christmas",0],
+["What do the letters X and P in Xmas originally represent?","The Greek letters Chi and Rho","Extra presents","Cross and Peace","Christmas party",0],
+["In which month is the feast of St Nicholas celebrated?","November","December","January","October",1],
+["What is the traditional name for the evening before Epiphany?","Twelfth Night","Boxing Night","Winter Eve","Candlemas",0],
+["Which fruit is used to make a clove-studded pomander?","Apple","Lemon","Orange","Pear",2],
+["In Jingle Bells, what kind of sleigh is mentioned?","A one-horse open sleigh","A two-horse covered sleigh","A golden sleigh","A reindeer sleigh",0],
+["What is Santa's wife commonly called?","Mrs Claus","Mary Christmas","Holly Claus","Noelle",0],
+["Which Christmas ballet features the Sugar Plum Fairy?","The Nutcracker","Swan Lake","Giselle","Coppélia",0]
 ];
-let questions=[],index=0,timer=null,connected=!!socket?.connected,active=false,seconds=15;
+let questions=[],index=0,timer=null,connected=false,active=false,seconds=15;
 function status(t){$("cqStatus").textContent=t}
 function shuffled(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
 function progress(){ $("cqProgress").textContent=active?"Question "+Math.min(index+1,questions.length)+" of "+questions.length+" · Answers reveal automatically": "Ready to play · "+bank.length+" questions in the question bank"}
@@ -297,7 +317,7 @@ function finish(){clearTimeout(timer);active=false;socket.emit("christmas-quiz-e
 $("cqStart").onclick=()=>{if(!connected){status("Cast is still connecting. Refresh the controller and try again.");return}clearTimeout(timer);const count=Number($("cqCount").value)||10;seconds=Number($("cqPace").value)||15;questions=shuffled(bank).slice(0,count);index=0;active=true;$("cqStart").disabled=true;$("cqNext").disabled=false;$("cqEnd").disabled=false;sendQuestion()};
 $("cqNext").onclick=()=>{if(!active)return;clearTimeout(timer);const q=questions[index];if(q)socket.emit("christmas-quiz-reveal",{number:index+1,answer:q[1+q[5]],correctIndex:q[5],total:questions.length});index++;sendQuestion()};
 $("cqEnd").onclick=finish;
-if(socket){socket.on("connect",()=>{connected=true;status("Connected — ready to play.")});socket.on("disconnect",()=>{connected=false;status("Connection lost — reconnecting…")})}else status("Cast controller connection is unavailable.");
+function connectSocket(){socket=window.CastControllerSocket||null;if(!socket){status("Connecting to Cast controller…");setTimeout(connectSocket,250);return}connected=!!socket.connected;socket.on("connect",()=>{connected=true;status("Connected — ready to play.")});socket.on("disconnect",()=>{connected=false;status("Connection lost — reconnecting…")});status(connected?"Connected — ready to play.":"Waiting for Cast connection…")}connectSocket();
 })();
 </script>
 </section>
