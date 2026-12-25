@@ -62,6 +62,7 @@
   };
   const socket = {
     on, emit,
+    get connected(){ return connected; },
     disconnect(){ if(channel)db.removeChannel(channel);channel=null;clearInterval(statePoll);clearInterval(eventPoll);statePoll=eventPoll=null;markDisconnected(); },
     connect(){ start(); }
   };
