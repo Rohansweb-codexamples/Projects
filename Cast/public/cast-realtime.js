@@ -123,7 +123,8 @@
     await send("bingo-winner",{name,type:round===2?"One Row":"Full House",round});await send("display-settings",state);
   }
   async function handleRow(row){
-    if(!row||!row.id||seenEvents.has(String(row.id)))return;\n    seenEvents.add(String(row.id));if(seenEvents.size>2000){const keep=[...seenEvents].slice(-1000);seenEvents.clear();keep.forEach(x=>seenEvents.add(x));}
+    if(!row||!row.id||seenEvents.has(String(row.id)))return;
+    seenEvents.add(String(row.id));if(seenEvents.size>2000){const keep=[...seenEvents].slice(-1000);seenEvents.clear();keep.forEach(x=>seenEvents.add(x));}
     const p=row.payload||{};
     if(row.sender_id===id)return;
     if(p.recipient&&p.recipient!==id)return;
