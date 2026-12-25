@@ -1089,5 +1089,40 @@ window.addEventListener("cast-tv-remote",e=>{if(e.detail==="ok"||e.detail==="bac
 })();
 </script>
 
+
+<style id="cast-christmas-quiz-style">
+#castChristmasQuiz{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;padding:4vw;background:radial-gradient(circle at 12% 12%,#e74b4b 0,transparent 30%),radial-gradient(circle at 90% 85%,#1d8b57 0,transparent 34%),linear-gradient(135deg,#102c24,#153f32 55%,#09251d);color:#fff;font-family:Arial,sans-serif;text-align:center}
+#castChristmasQuiz.show{display:flex}
+#castChristmasQuiz .cq-tv-card{width:min(1100px,100%);padding:clamp(22px,4vw,54px);border:1px solid #ffffff45;border-radius:30px;background:#10271feF;box-shadow:0 25px 90px #0008}
+#castChristmasQuiz .cq-tv-brand{font-size:clamp(12px,1.6vw,20px);font-weight:1000;letter-spacing:.24em;color:#ffd98a}
+#castChristmasQuiz .cq-tv-count{margin:12px 0;color:#ccebd8;font-size:clamp(13px,1.7vw,20px);font-weight:800}
+#castChristmasQuiz .cq-tv-question{font-size:clamp(30px,5.5vw,68px);font-weight:1000;line-height:1.08;margin:18px 0 28px}
+#castChristmasQuiz .cq-tv-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#castChristmasQuiz .cq-tv-option{padding:clamp(13px,2vw,24px);border-radius:16px;background:#ffffff16;border:1px solid #ffffff35;font-size:clamp(16px,2.5vw,30px);font-weight:900}
+#castChristmasQuiz .cq-tv-option.correct{background:#1d9a58;border-color:#8ff0b6}
+#castChristmasQuiz .cq-tv-timer{margin-top:20px;font-size:clamp(14px,1.8vw,22px);font-weight:900;color:#ffdf9b}
+#castChristmasQuiz .cq-tv-finish{font-size:clamp(34px,7vw,86px);font-weight:1000;color:#ffdf9b}
+@media(max-width:600px){#castChristmasQuiz .cq-tv-options{grid-template-columns:1fr}#castChristmasQuiz .cq-tv-card{padding:20px}}
+</style>
+<div id="castChristmasQuiz" aria-live="assertive">
+ <div class="cq-tv-card">
+  <div class="cq-tv-brand">CAST · CHRISTMAS QUIZ</div>
+  <div class="cq-tv-count" id="cqTvCount">QUESTION 1</div>
+  <div class="cq-tv-question" id="cqTvQuestion">Get ready!</div>
+  <div class="cq-tv-options" id="cqTvOptions"></div>
+  <div class="cq-tv-timer" id="cqTvTimer">Choose your answer!</div>
+ </div>
+</div>
+<script id="cast-christmas-quiz-controller">
+(()=>{const root=document.getElementById("castChristmasQuiz"),count=document.getElementById("cqTvCount"),question=document.getElementById("cqTvQuestion"),options=document.getElementById("cqTvOptions"),timer=document.getElementById("cqTvTimer");let tick=null;
+function hide(){root.classList.remove("show");clearInterval(tick)}
+function show(d){if(!d||typeof d.question!=="string")return;clearInterval(tick);root.classList.add("show");count.textContent="QUESTION "+d.number+" OF "+d.total;question.textContent=d.question;options.innerHTML="";(d.options||[]).forEach((label,i)=>{const el=document.createElement("div");el.className="cq-tv-option";el.textContent=String.fromCharCode(65+i)+". "+label;el.dataset.index=i;options.append(el)});let left=Number(d.duration)||15;timer.textContent="Choose your answer · "+left+" seconds";tick=setInterval(()=>{left=Math.max(0,left-1);timer.textContent=left?"Choose your answer · "+left+" seconds":"Time is up!";if(!left)clearInterval(tick)},1000)}
+function reveal(d){if(!d)return;clearInterval(tick);[...options.children].forEach((el,i)=>{if(i===Number(d.correctIndex))el.classList.add("correct")});timer.textContent="Correct answer: "+String(d.answer||"")}
+function finish(){hide();root.classList.add("show");count.textContent="CAST CHRISTMAS QUIZ";question.textContent="Merry Christmas!";options.innerHTML="";timer.textContent="Thanks for playing!"}
+if(typeof socket!=="undefined"){socket.on("christmas-quiz-question",show);socket.on("christmas-quiz-reveal",reveal);socket.on("christmas-quiz-end",finish)}
+window.addEventListener("cast-tv-remote",e=>{if(e.detail==="back"||e.detail==="home")hide()});
+})();
+</script>
+
 </body>
 </html>
